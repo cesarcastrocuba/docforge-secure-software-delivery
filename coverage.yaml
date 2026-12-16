@@ -4,6 +4,6 @@
 #
 # Each entry leaves this list when a case here uses it.
 pending:
-  document_types: [exercise-plan]
+  document_types: []
   diagram_types: []
   styles: []

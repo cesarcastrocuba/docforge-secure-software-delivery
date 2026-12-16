@@ -1,0 +1,5 @@
+summary: "STRIDE per element of a background coding agent that reads issues and dependency documentation, with the injection the sandbox stopped in its second month."
+section: "10.6"
+shows:
+  - "A data-flow diagram with the sandbox and the untrusted runners as trust boundaries"
+  - "An attack tree of how an attacker would make the agent work for them, and the control on each leaf"

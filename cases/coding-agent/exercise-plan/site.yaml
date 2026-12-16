@@ -1,0 +1,5 @@
+summary: "A functional exercise in the staging organization with seeded injections in issues, a changelog, a README and a test fixture, to test the agent's boundaries and the response."
+section: "10.6"
+shows:
+  - "Objectives tied to capabilities and a master scenario events list generated from CSV files"
+  - "An inject that only a human reviewer can catch"

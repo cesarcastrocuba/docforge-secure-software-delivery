@@ -299,3 +299,58 @@ sources:
     publisher: "DocForge secure software delivery examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/library-flaw/assumptions.yaml"
+  - id: agent-handbook
+    title: "Secure Software Delivery Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/tag/v1.0.0"
+  - id: agent-handbook-10-1
+    title: "Secure Software Delivery Handbook, Section 10.1: Risks of code assistants and agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd"
+  - id: agent-handbook-10-2
+    title: "Secure Software Delivery Handbook, Section 10.2: Guardrails in the editor and pipeline"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd"
+  - id: agent-handbook-10-3
+    title: "Secure Software Delivery Handbook, Section 10.3: Context, prompt and credential hygiene"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd"
+  - id: agent-handbook-10-4
+    title: "Secure Software Delivery Handbook, Section 10.4: Provenance of generated code"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd"
+  - id: agent-handbook-10-6
+    title: "Secure Software Delivery Handbook, Section 10.6: Letting a coding agent open pull requests safely"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd"
+  - id: agent-handbook-15-2
+    title: "Secure Software Delivery Handbook, Section 15.2: Runner isolation and ephemeral builders"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: agent-handbook-15-6
+    title: "Secure Software Delivery Handbook, Section 15.6: Hardening the shared build platform"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: agent-owasp-llm
+    title: "OWASP Top 10 for LLM Applications 2025"
+    publisher: "OWASP GenAI Security Project"
+    date: "2024-11-18"
+    url: "https://genai.owasp.org/llm-top-10/"
+  - id: agent-hseep
+    title: "Homeland Security Exercise and Evaluation Program (HSEEP), 2020 doctrine"
+    publisher: "Federal Emergency Management Agency"
+    date: "2026-12-16"
+    url: "https://www.fema.gov/emergency-managers/national-preparedness/exercises/hseep"
+  - id: agent-assumptions
+    title: "Coding agent case: assumptions"
+    publisher: "DocForge secure software delivery examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/coding-agent/assumptions.yaml"
