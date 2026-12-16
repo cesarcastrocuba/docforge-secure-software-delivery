@@ -1,10 +1,9 @@
-# Document and diagram types these cases do not use. `docforge site coverage .`
-# fails when a type is neither covered by a document nor listed here, and when a
-# covered type stays listed.
+# Document and diagram types of the security pack these cases do not use yet.
+# `docforge site coverage .` fails when a type is neither covered by a document
+# nor listed here, and when a covered type stays listed.
 #
-# The software-level types and diagrams below belong to a single system, not to the
-# enterprise. The software architecture examples
-# (cesarcastrocuba/docforge-software-architecture) cover them.
+# Each entry leaves this list when a case here uses it.
 pending:
-  document_types: [api-guidelines, domain-model, quality-scenarios, tech-debt-register]
-  diagram_types: [class-diagram, context-map, er-diagram, module-dependencies, state-machine]
+  document_types: [control-matrix, security-requirements, threat-model, detection-spec, ir-playbook, exercise-plan, incident-report, disclosure-policy]
+  diagram_types: [sequence, attack-tree, coverage-matrix, dataflow, incident-timeline, swimlane, units]
+  styles: [classic, outline]
