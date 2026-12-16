@@ -54,3 +54,53 @@ sources:
     publisher: "DocForge secure software delivery examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/delivery-baseline/assumptions.yaml"
+  - id: cart-handbook
+    title: "Secure Software Delivery Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/tag/v1.0.0"
+  - id: cart-handbook-1-6
+    title: "Secure Software Delivery Handbook, Section 1.6: Baseline of the checkout delivery system"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch01-secure-software-delivery-foundations.qmd"
+  - id: cart-handbook-3-1
+    title: "Secure Software Delivery Handbook, Section 3.1: Sources of security requirements"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd"
+  - id: cart-handbook-3-6
+    title: "Secure Software Delivery Handbook, Section 3.6: Security requirements for saved carts"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd"
+  - id: cart-handbook-4-1
+    title: "Secure Software Delivery Handbook, Section 4.1: Lightweight and continuous threat modelling"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch04-threat-modelling-in-delivery-teams.qmd"
+  - id: cart-handbook-4-6
+    title: "Secure Software Delivery Handbook, Section 4.6: Threat modelling a change, not a system"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch04-threat-modelling-in-delivery-teams.qmd"
+  - id: cart-handbook-6-2
+    title: "Secure Software Delivery Handbook, Section 6.2: Risk-based review depth"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch06-secure-code-review.qmd"
+  - id: cart-handbook-6-6
+    title: "Secure Software Delivery Handbook, Section 6.6: Reviewing the refund flow"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch06-secure-code-review.qmd"
+  - id: cart-asvs
+    title: "OWASP Application Security Verification Standard 5.0.0"
+    publisher: "OWASP Foundation"
+    date: "2025-05-30"
+    url: "https://github.com/OWASP/ASVS/tree/master/5.0"
+  - id: cart-assumptions
+    title: "Saved carts case: illustrative assumptions (cases/saved-carts/assumptions.yaml)"
+    publisher: "DocForge secure software delivery examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/saved-carts/assumptions.yaml"

@@ -1,0 +1,5 @@
+summary: "The security requirements of saved carts traced to ASVS 5.0.0 level 2: what the platform already gives, what the feature adds, the acceptance criteria behind each, and the requirement the launch added."
+section: "3.6"
+shows:
+  - "Requirements by ASVS chapter, the requirements table and the open gaps generated from a CSV file"
+  - "Inherited requirements kept apart from the feature's own"
