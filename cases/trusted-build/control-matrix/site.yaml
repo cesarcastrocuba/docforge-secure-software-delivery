@@ -1,0 +1,5 @@
+summary: "Which SSDF tasks the trusted build path meets for every tier 1 image, which stay with the service teams, and the gaps."
+section: "13.6"
+shows:
+  - "A control matrix with a framework other than ISO/IEC 27001: SSDF task ids with NIST CSF 2.0 subcategories"
+  - "Exclusions, implementation status and a treatment plan generated from a CSV file"

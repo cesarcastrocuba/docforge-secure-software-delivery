@@ -104,3 +104,63 @@ sources:
     publisher: "DocForge secure software delivery examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/saved-carts/assumptions.yaml"
+  - id: tb-handbook
+    title: "Secure Software Delivery Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/tag/v1.0.0"
+  - id: tb-handbook-11-6
+    title: "Secure Software Delivery Handbook, Section 11.6: Mapping the checkout's supply chain"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch11-software-supply-chain-threats.qmd"
+  - id: tb-handbook-12-6
+    title: "Secure Software Delivery Handbook, Section 12.6: A curated registry for the storefront"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch12-dependency-management.qmd"
+  - id: tb-handbook-13-1
+    title: "Secure Software Delivery Handbook, Section 13.1: Hermetic and reproducible builds"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch13-build-integrity-and-provenance.qmd"
+  - id: tb-handbook-13-2
+    title: "Secure Software Delivery Handbook, Section 13.2: SLSA build levels"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch13-build-integrity-and-provenance.qmd"
+  - id: tb-handbook-13-4
+    title: "Secure Software Delivery Handbook, Section 13.4: Signing artifacts"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch13-build-integrity-and-provenance.qmd"
+  - id: tb-handbook-13-5
+    title: "Secure Software Delivery Handbook, Section 13.5: Verification at admission"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch13-build-integrity-and-provenance.qmd"
+  - id: tb-handbook-13-6
+    title: "Secure Software Delivery Handbook, Section 13.6: Reaching SLSA build level 3 for the order service"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch13-build-integrity-and-provenance.qmd"
+  - id: tb-handbook-14-6
+    title: "Secure Software Delivery Handbook, Section 14.6: Answering are we affected in one hour"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch14-sbom-vex-and-transparency.qmd"
+  - id: tb-slsa
+    title: "SLSA specification v1.0: build track"
+    publisher: "Open Source Security Foundation"
+    date: "2023-04-19"
+    url: "https://slsa.dev/spec/v1.0/levels"
+  - id: tb-ssdf
+    title: "NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1"
+    publisher: "National Institute of Standards and Technology"
+    date: "2022-02-03"
+    url: "https://csrc.nist.gov/pubs/sp/800/218/final"
+  - id: tb-assumptions
+    title: "Trusted build case: illustrative assumptions (cases/trusted-build/assumptions.yaml)"
+    publisher: "DocForge secure software delivery examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/trusted-build/assumptions.yaml"
