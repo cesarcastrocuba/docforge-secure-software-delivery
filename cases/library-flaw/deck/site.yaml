@@ -1,0 +1,5 @@
+summary: "Eleven slides on the library flaw response: twenty minutes instead of nine days, and the two gaps the speed hid."
+section: "20.6"
+shows:
+  - "An incident timeline from advisory to the last verified fix"
+  - "Conclusion titles that report the gaps as well as the result"

@@ -40,7 +40,7 @@ In order of weight:
 - Build time of the order service stays near today's 9 minutes; the team cannot accept slower builds before the sale [@tb-handbook-13-6]. A rise of a minute during the move is tolerated if caching brings it back before the sale preparation [@tb-assumptions].
 - One solution that other tier 1 services reuse, not one per repository [@tb-handbook-13-6].
 - Admission can check who built an image, from which repository and branch, not only that some signature is valid [@tb-handbook-13-5].
-- What the platform team of about six engineers can build and maintain [@tb-assumptions].
+- What the platform team of eight engineers, who also run the rest of the delivery platform, can build and maintain [@tb-assumptions].
 
 # Considered Options {#sec-considered_options}
 

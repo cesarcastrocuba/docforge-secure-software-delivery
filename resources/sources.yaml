@@ -214,3 +214,88 @@ sources:
     publisher: "DocForge secure software delivery examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/platform-tier-zero/assumptions.yaml"
+  - id: lib-handbook
+    title: "Secure Software Delivery Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/tag/v1.0.0"
+  - id: lib-handbook-14-6
+    title: "Secure Software Delivery Handbook, Section 14.6: Answering are we affected in one hour"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch14-sbom-vex-and-transparency.qmd"
+  - id: lib-handbook-20-2
+    title: "Secure Software Delivery Handbook, Section 20.2: Scoring and prioritization"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd"
+  - id: lib-handbook-20-3
+    title: "Secure Software Delivery Handbook, Section 20.3: Remediation targets and risk acceptance"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd"
+  - id: lib-handbook-20-4
+    title: "Secure Software Delivery Handbook, Section 20.4: Patching dependencies and base images at scale"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd"
+  - id: lib-handbook-20-6
+    title: "Secure Software Delivery Handbook, Section 20.6: A critical library flaw across 60 services"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd"
+  - id: lib-handbook-21-1
+    title: "Secure Software Delivery Handbook, Section 21.1: PSIRT services"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch21-product-security-incident-response-and-disclosure.qmd"
+  - id: lib-handbook-21-2
+    title: "Secure Software Delivery Handbook, Section 21.2: Coordinated vulnerability disclosure"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch21-product-security-incident-response-and-disclosure.qmd"
+  - id: lib-handbook-21-3
+    title: "Secure Software Delivery Handbook, Section 21.3: Advisories, CVE records and CSAF"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch21-product-security-incident-response-and-disclosure.qmd"
+  - id: lib-handbook-21-4
+    title: "Secure Software Delivery Handbook, Section 21.4: Reporting exploited vulnerabilities under the CRA"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch21-product-security-incident-response-and-disclosure.qmd"
+  - id: lib-handbook-21-5
+    title: "Secure Software Delivery Handbook, Section 21.5: Hand-off to incident response"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch21-product-security-incident-response-and-disclosure.qmd"
+  - id: lib-handbook-21-6
+    title: "Secure Software Delivery Handbook, Section 21.6: Disclosing a flaw in the retailer's mobile app"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch21-product-security-incident-response-and-disclosure.qmd"
+  - id: lib-ssvc
+    title: "Stakeholder-Specific Vulnerability Categorization (SSVC) guide"
+    publisher: "Cybersecurity and Infrastructure Security Agency"
+    date: "2022-11-10"
+    url: "https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc"
+  - id: lib-kev
+    title: "Known Exploited Vulnerabilities Catalog"
+    publisher: "Cybersecurity and Infrastructure Security Agency"
+    date: "2026-12-16"
+    url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  - id: lib-sp800-61
+    title: "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+    publisher: "National Institute of Standards and Technology"
+    date: "2025-04-03"
+    url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  - id: lib-cra
+    title: "Regulation (EU) 2024/2847 (Cyber Resilience Act)"
+    publisher: "European Parliament and Council of the European Union"
+    date: "2024-11-20"
+    url: "https://eur-lex.europa.eu/eli/reg/2024/2847/oj"
+  - id: lib-assumptions
+    title: "Library flaw case: assumptions"
+    publisher: "DocForge secure software delivery examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/library-flaw/assumptions.yaml"

@@ -1,0 +1,4 @@
+stage,target_days,note
+acknowledge,2,Working days; a person replies and gives you a case number
+triage,10,Working days; we tell you whether we reproduced it and how we classify it
+disclose,90,Default from your report; an advisory with a CVE identifier and a CSAF document goes out with the fix or when partners are ready

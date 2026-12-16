@@ -1,0 +1,9 @@
+time,event,kind,phase
+2026-07-20T07:30Z,Advisory with exploit code published,event,detect
+2026-07-20T08:25Z,SBOM query: 60 components,milestone,respond
+2026-07-20T11:00Z,Gateway rule deployed,action,respond
+2026-07-20T15:00Z,Platform file and four libraries released,action,respond
+2026-07-21T13:00Z,KEV listing: all 60 now Act,event,respond
+2026-07-21T13:50Z,14 internet-facing services fixed,milestone,recover
+2026-07-21T16:30Z,7 services found still vulnerable,event,recover
+2026-07-25T18:00Z,Last 2 fixed; incident closed,milestone,recover
