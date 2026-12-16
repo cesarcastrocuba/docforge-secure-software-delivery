@@ -164,3 +164,53 @@ sources:
     publisher: "DocForge secure software delivery examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/trusted-build/assumptions.yaml"
+  - id: plat-handbook
+    title: "Secure Software Delivery Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/tag/v1.0.0"
+  - id: plat-handbook-1-6
+    title: "Secure Software Delivery Handbook, Section 1.6: Baseline of the checkout delivery system"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch01-secure-software-delivery-foundations.qmd"
+  - id: plat-handbook-15-1
+    title: "Secure Software Delivery Handbook, Section 15.1: Threat model of a pipeline"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: plat-handbook-15-2
+    title: "Secure Software Delivery Handbook, Section 15.2: Runner isolation and ephemeral builders"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: plat-handbook-15-3
+    title: "Secure Software Delivery Handbook, Section 15.3: Pipeline identity and federation"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: plat-handbook-15-4
+    title: "Secure Software Delivery Handbook, Section 15.4: Protecting source control"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: plat-handbook-15-6
+    title: "Secure Software Delivery Handbook, Section 15.6: Hardening the shared build platform"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: plat-attack
+    title: "MITRE ATT&CK Enterprise matrix"
+    publisher: "The MITRE Corporation"
+    date: "2024-10-31"
+    url: "https://attack.mitre.org/"
+  - id: plat-sigma
+    title: "Sigma rules specification"
+    publisher: "SigmaHQ"
+    date: "2024-08-08"
+    url: "https://github.com/SigmaHQ/sigma-specification"
+  - id: plat-assumptions
+    title: "Platform tier 0 case: illustrative assumptions (cases/platform-tier-zero/assumptions.yaml)"
+    publisher: "DocForge secure software delivery examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/platform-tier-zero/assumptions.yaml"

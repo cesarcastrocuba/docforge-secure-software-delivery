@@ -1,0 +1,10 @@
+id,name,strategy,wave,depends_on,complexity,owner,target
+WL-01,Platform administrator accounts,replatform,1,,low,Platform team,Separate privileged accounts with hardware keys and a sealed break-glass account
+WL-02,Platform audit log,replatform,1,,low,Platform team,Streamed to the security operations platform with alerts on ruleset and administrator changes
+WL-03,Default job token,refactor,1,,medium,Platform team,Read-only by default with write scopes declared per workflow and later per job in the shared templates
+WL-04,Branch and workflow protection of 40 repositories,replatform,2,WL-01,medium,Platform team,Organization rulesets on default and release branches with platform approval for workflow and ownership files and a blocking workflow linter
+WL-05,Shared build and deployment templates,refactor,2,,medium,Platform team,Versioned templates that carry the new controls and are adopted repository by repository
+WL-06,Pull request builds,replatform,3,WL-04;WL-05,medium,Platform team,Untrusted ephemeral runner group with no secrets and no cloud roles
+WL-07,Shared stateful runners,retire,3,WL-06,medium,Platform team,Replaced by ephemeral trusted build runners and a deployment runner group restricted to the deployment template at a pinned commit
+WL-08,14 long-lived cloud credentials,retire,4,WL-04;WL-05;WL-07,high,Platform team,Federated roles generated from templates with trust policies on repository and branch and workflow and environment
+WL-09,Remaining pipeline secrets,replatform,5,WL-08,medium,Platform team,External secrets manager with an owner per secret and per-environment scopes and rotation

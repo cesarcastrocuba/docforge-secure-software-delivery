@@ -1,0 +1,15 @@
+id,description,expected,result,date
+C-01,Replay of the gift card import: a repository imported from another source control instance into the organization,alert,pass,2025-03-07
+C-02,A platform administrator deletes the organization ruleset in the test organization,alert,pass,2025-03-07
+C-03,An exclusion for one repository is added to the default-branch ruleset,alert,pass,2025-03-07
+C-04,A bypass actor is added to the workflow-file ruleset,alert,pass,2025-03-07
+C-05,The ruleset is switched from active to evaluate mode,alert,pass,2025-03-07
+C-06,A team creates a repository through the self-service template; the ruleset covers it,no-alert,pass,2025-03-07
+C-07,A repository is renamed inside the organization and coverage is unchanged,no-alert,pass,2025-03-07
+C-08,A repository is archived after its service is retired,no-alert,pass,2025-03-07
+C-09,The default-branch ruleset's target is narrowed from all repositories to a naming pattern,alert,pass,2025-03-07
+C-10,A repository is transferred into the organization from a personal account,alert,pass,2025-03-07
+C-11,A new ruleset is switched from evaluate to active mode,no-alert,pass,2025-03-07
+C-12,A repository is renamed to a name on the ruleset's exclusion list,alert,pass,2025-03-07
+C-13,An account is added to the team that is the bypass actor of the workflow-file ruleset,alert,pass,2025-03-07
+C-14,The test organization's audit stream is paused for one hour during working hours (companion rule),alert,pass,2025-03-07

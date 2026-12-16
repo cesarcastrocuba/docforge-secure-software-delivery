@@ -1,0 +1,5 @@
+summary: "A detection that alerts within minutes when a checkout repository leaves the protection baseline."
+section: "15.6"
+shows:
+  - "An alerting and detection strategy with ATT&CK techniques and a Sigma rule"
+  - "Validation cases generated from a CSV file, including a replay of the real gap"

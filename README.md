@@ -18,5 +18,6 @@ The cases are being written; this table lists each one as it is merged.
 | Case | The question | Documents |
 | --- | --- | --- |
 | [Baseline and plan of the secure delivery programme](cases/delivery-baseline/case.md) | Which paths can change what runs in checkout production, and what should a fixed budget fix first? | Threat model, gap analysis, roadmap, presentation |
+| [The delivery platform as tier 0](cases/platform-tier-zero/case.md) | How can the shared build and deployment platform get tier 0 controls without stopping 120 deployments a week? | Migration plan, detection specification, presentation |
 | [Secure design of saved carts](cases/saved-carts/case.md) | Which requirements and abuse cases does a shared-cart feature need, and can the work fit two sprints before the sale? | Threat model, security requirements, architecture review, presentation |
 | [Trusted builds for tier 1 services](cases/trusted-build/case.md) | How can a tier 1 service reach SLSA build level 3 without slower builds, in a way the next services can reuse? | Architecture decision record, reference architecture, control matrix, presentation |

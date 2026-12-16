@@ -1,0 +1,6 @@
+summary: "How the shared build and deployment platform of checkout became tier 0 in five waves, without stopping 120 deployments a week."
+section: "15.6"
+shows:
+  - "Platform components treated as workloads, with a strategy and a wave each, generated from a CSV file"
+  - "Baseline and target container diagrams, and the deployment sequence after federation"
+  - "Cutover, rollback per wave and an amendment after the import gap"
