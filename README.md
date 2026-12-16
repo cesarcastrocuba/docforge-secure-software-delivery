@@ -18,3 +18,4 @@ The cases are being written; this table lists each one as it is merged.
 | Case | The question | Documents |
 | --- | --- | --- |
 | [Baseline and plan of the secure delivery programme](cases/delivery-baseline/case.md) | Which paths can change what runs in checkout production, and what should a fixed budget fix first? | Threat model, gap analysis, roadmap, presentation |
+| [Secure design of saved carts](cases/saved-carts/case.md) | Which requirements and abuse cases does a shared-cart feature need, and can the work fit two sprints before the sale? | Threat model, security requirements, architecture review, presentation |

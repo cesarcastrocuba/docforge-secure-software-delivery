@@ -1,5 +1,5 @@
 summary: "The design review of saved carts before the build, and the review three months after launch that found the risk in an integration built by another team."
-section: "3.6, 6.6"
+section: "3.6, 6.2"
 shows:
   - "Findings, severities and an action plan generated from a CSV file"
   - "A review with two versions: before the build and after launch"

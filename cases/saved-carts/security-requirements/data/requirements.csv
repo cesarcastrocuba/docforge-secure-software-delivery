@@ -9,16 +9,18 @@ SC-07,V4.1.2,Only browser-facing endpoints redirect from HTTP to HTTPS,2,met,ins
 SC-08,V14.3.2,Responses with personal data are not cached by browsers,2,met,test,Storefront header tests,Platform team
 SC-09,V16.2.1,Log entries carry when; where; who and what,2,met,inspection,Structured logging in the service template,Platform team
 SC-10,V16.4.1,Logged values are encoded to prevent log injection,2,met,test,Service template logging tests,Platform team
-SC-11,V16.4.2,Logs cannot be read or changed by the services that write them,2,met,inspection,Central log platform access review,Platform team
+SC-11,V16.4.2,Logs are protected from unauthorized access and from changes; services can write but not read or alter them,2,met,inspection,Central log platform access review,Platform team
 SC-12,V16.5.1,Unexpected errors return a generic message,2,met,test,Service template error handler tests,Platform team
-SC-13,V1.2.1,Output is encoded for its context by the rendering framework,1,met,test,Storefront rendering tests; cart names covered by AC-11,Platform team
-SC-14,V8.2.2,Every saved cart request is checked against the owner in the checkout service,1,met,test,AC-05 and AC-06 call the service directly without the storefront,Checkout team
-SC-15,V8.2.3,The shared view contains items and quantities only and no personal field,2,met,test,AC-03 and AC-04 compare the shared response with an allow list of fields,Checkout team
-SC-16,V11.5.1,Share tokens are 128 random bits from a cryptographically secure generator and are stored only as hashes,2,met,test,AC-01 and AC-02,Checkout team
-SC-17,V2.3.2,Business limits hold for saved carts: 20 per customer; no stock reservation; re-pricing; promotions and quantity limits applied at conversion,2,met,test,AC-07 to AC-10,Checkout team
-SC-18,V2.4.1,Opening links and saving carts are limited per client and per account and invalid opens are alerted,2,met,test,AC-12 in the load test before the sale; alert on invalid-token rate,Checkout team
+SC-13,V1.2.1,Output is encoded for its context by the rendering framework,1,met,test,Storefront rendering tests,Platform team
+SC-14,V8.2.2,Access to a saved cart is limited to its owner or to a valid share token and is checked in the checkout service,1,met,test,AC-05 and AC-06 call the service directly without the storefront,Checkout team
+SC-15,V8.2.3,Each caller receives only the fields it may see; a link holder sees items and quantities only,2,met,test,AC-03 and AC-04 compare the shared response with an allow list of fields,Checkout team
+SC-16,V11.5.1,Values that must not be guessed are 128 random bits from a cryptographically secure generator,2,met,test,AC-01,Checkout team
+SC-17,V2.3.2,Business limits documented for the feature are enforced in the service,2,met,test,AC-07; AC-09 and AC-10,Checkout team
+SC-18,V2.4.1,Functions that can be called at volume have anti-automation controls,2,met,test,AC-12 in the load test before the sale; alert on invalid-token rate,Checkout team
 SC-19,V3.4.5,The shared cart page sends Referrer-Policy no-referrer,2,met,test,AC-13,Checkout team
-SC-20,V14.2.1,A share token travels in the URL only on first open and is then exchanged for a cookie and removed from the address bar and from logs,1,partial,inspection,AC-14 by log inspection; recorded design decision in the gaps section,Checkout team
-SC-21,V14.2.4,Saved carts are deleted after 90 days without use and links expire after 14 days,2,met,inspection,Monthly retention job report,Checkout team
-SC-22,V14.2.3,No share token is sent to a system outside the checkout team; integrations that carry a token are reviewed by the checkout team,2,met,review,Campaign changed to the signed-in cart page; integration review in the change template,Checkout team
-SC-23,V8.3.2,Revoking a link or closing an account stops the link at once,3,met,test,Revocation test calls the service directly,Checkout team
+SC-20,V14.2.1,A share token is not kept in the address bar or in logs: the page exchanges it by POST for a cart cookie,1,partial,inspection,AC-14 and AC-15; the token stays in the link and the first request; exception EX-01,Checkout team
+SC-21,V14.2.7,Saved carts are deleted after 90 days without use and share links expire after 14 days,3,met,test,AC-02; monthly retention job report,Checkout team
+SC-22,V8.3.2,Revoking a link or closing an account stops access at once on every open and every request with the cart cookie,3,met,test,AC-08 and AC-17 call the service directly,Checkout team
+SC-23,V2.2.1,Cart names are validated in the service as plain text of at most 40 characters,1,met,test,AC-11,Checkout team
+SC-24,V3.3.3,The cart cookie uses the __Host- prefix and the Secure and HttpOnly attributes with SameSite Strict,2,met,test,AC-16,Checkout team
+SC-25,V14.2.3,Share tokens are created only in the sharer's own session and are not sent to or stored by a system the sharer did not choose; integrations that carry one are reviewed by the checkout team,2,met,review,AC-18; campaign changed to the signed-in cart page,Checkout team

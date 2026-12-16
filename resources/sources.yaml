@@ -64,21 +64,31 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch01-secure-software-delivery-foundations.qmd"
-  - id: cart-handbook-2-6
-    title: "Secure Software Delivery Handbook, Section 2.6: From SAMM assessment to an 18-month plan"
+  - id: cart-handbook-3-1
+    title: "Secure Software Delivery Handbook, Section 3.1: Sources of security requirements"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
-    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd"
   - id: cart-handbook-3-6
     title: "Secure Software Delivery Handbook, Section 3.6: Security requirements for saved carts"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd"
+  - id: cart-handbook-4-1
+    title: "Secure Software Delivery Handbook, Section 4.1: Lightweight and continuous threat modelling"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch04-threat-modelling-in-delivery-teams.qmd"
   - id: cart-handbook-4-6
     title: "Secure Software Delivery Handbook, Section 4.6: Threat modelling a change, not a system"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch04-threat-modelling-in-delivery-teams.qmd"
+  - id: cart-handbook-6-2
+    title: "Secure Software Delivery Handbook, Section 6.2: Risk-based review depth"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch06-secure-code-review.qmd"
   - id: cart-handbook-6-6
     title: "Secure Software Delivery Handbook, Section 6.6: Reviewing the refund flow"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

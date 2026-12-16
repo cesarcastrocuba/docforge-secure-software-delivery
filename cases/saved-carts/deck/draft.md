@@ -1,5 +1,5 @@
 ---
-title: "Saved carts: secure in four person-days"
+title: "Saved carts: four person-days of security, one leak"
 subtitle: "What the requirements work bought, and the leak no review asked about"
 author: "Checkout champion"
 doc_type: "presentation"
@@ -12,7 +12,7 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Champions guild and engineering managers
-# Saved carts: secure in four person-days
+# Saved carts: four person-days of security, one leak
 What the requirements work bought, and the leak no review asked about
 
 Note:
@@ -36,11 +36,11 @@ Kicker: Why the feature was risky
 
 ## Prices
 - A cart can outlive its promotion
-- Conversion happens days later
+- Conversion is a new order later
 
 ## Stock
 - Carts could hold limited items
-- Bots work hardest in the sale
+- Saving in bulk could hoard them
 
 Source: [@cart-handbook, Section 3.6]
 
@@ -92,7 +92,7 @@ Kicker: The work
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The fraud analyst brought the stock and promotion cases; nobody in engineering had thought of saving carts in bulk to hold limited stock.
+The catalogue gave generic limits; the session turned them into feature rules such as 20 carts at most and re-pricing at conversion. The other seven abuse cases, which are the case's own, are in the threat model.
 
 ---
 
@@ -115,13 +115,13 @@ Kicker: Three design decisions
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The separate view came from the design review: the draft hid the owner's personal fields instead, which would have shared any field added later.
+The session required items and quantities only. In the case, the design review caught that the draft met the rule by hiding the owner's fields, which would have shared any field added later.
 
 ---
 
 <!-- layout: content -->
 Kicker: Results
-# Four person-days bought a quiet season
+# Four person-days stopped abuse of the feature itself
 
 - Security work: about 4 person-days against a 40-day feature
 - Penetration test before the sale: no issue in the feature
@@ -131,7 +131,7 @@ Kicker: Results
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-Most blocked attempts come from a small number of automated clients. Edge blocking is planned before the next sale.
+Most blocked attempts come from a small number of automated clients. Against 128-bit tokens they find nothing. The case plans edge blocking before the next sale.
 
 ---
 
@@ -144,21 +144,21 @@ Another team built on the feature
 <!-- layout: content -->
 <!-- condensed: keep -->
 Kicker: The campaign leak
-# A campaign put share tokens where hundreds of staff could read them
+# A campaign created share links and stored them where hundreds could read
 
 ```diagram
 type: incident-timeline
 id: fig-deck-leak
 title: "Share tokens in the email tracking system"
-alt: "Timeline. A month after launch, marketing starts a campaign that emails customers their saved carts with a buy now link. The email tool stores the links, tokens included, in the tracking system. A marketing analyst asks why tracking reports contain cart links. The checkout team revokes the exposed tokens the same day. The campaign is changed to link to the signed-in cart page. The catalogue adds a requirement that integrations carrying a capability token are reviewed by the token's owning team."
+alt: "Timeline. A month after launch, marketing starts a campaign that emails customers their saved carts with a buy now link. The marketing tool creates a share link for each customer and the links, tokens included, are stored in the email tracking system. A marketing analyst asks why tracking reports contain cart links. The checkout team revokes the exposed tokens the same day. The campaign is changed to link to the signed-in cart page. The catalogue adds a requirement that integrations carrying a capability token are reviewed by the token's owning team."
 phases:
   - {id: change, label: Change}
   - {id: detect, label: Detect}
   - {id: respond, label: Respond}
   - {id: recover, label: Recover}
 events:
-  - {id: start, time: "Day 0", label: Campaign emails saved carts, phase: change}
-  - {id: stored, time: "Day 0", label: Links with tokens stored for tracking, phase: change}
+  - {id: start, time: "Day 0", label: Tool creates a link per customer, phase: change}
+  - {id: stored, time: "Day 0", label: Links stored for email tracking, phase: change}
   - {id: asked, time: "Day 5", label: Analyst asks about cart links, kind: milestone, phase: detect}
   - {id: revoke, time: "Day 5", label: Exposed tokens revoked, kind: action, phase: respond}
   - {id: relink, time: "Day 6", label: Campaign links to signed-in cart, kind: action, phase: recover}
@@ -168,7 +168,7 @@ events:
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The days after the campaign start, and how the leak was noticed, are the case's reading. No exposed token was used to open a cart before it was revoked; the open records per token show it.
+The days, and how the leak was noticed, are the case's own. The open records could not tell a customer's click from a colleague's, so every exposed token was treated as used and revoked.
 
 ---
 
@@ -176,22 +176,22 @@ The days after the campaign start, and how the leak was noticed, are the case's 
 Kicker: What changed
 # Who builds on a feature is now a review question
 
-## Change template
-- Capability tokens trigger a model
-- Wherever the change is built
+## Catalogue rule
+- Token-carrying integrations
+- Reviewed by the owning team
 
-## Integrations
-- Token-carrying ones reviewed
-- By the team that owns the token
+## Campaign
+- Links to the signed-in cart
+- Carries no token
 
-## Reviews
-- One question on every tier 1 agenda
-- Who will use what this creates?
+## Share endpoint
+- Customer's own session only
+- No internal callers
 
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-Nothing in saved carts was wrong. The model had no flow out of the checkout team, so no review asked.
+The shared view held. What failed was the boundary: the model had no flow out of the checkout team, and in the case, the share endpoint also trusted internal callers.
 
 ---
 
