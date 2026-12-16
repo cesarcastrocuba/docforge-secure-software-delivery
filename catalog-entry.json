@@ -1,9 +1,9 @@
 {
   "name": "docforge-secure-software-delivery-examples",
   "title": "DocForge secure software delivery examples",
-  "family": "architecture",
+  "family": "security",
   "summary": "Worked secure software delivery cases from the Secure Software Delivery Handbook, with the documents a security team writes for each, built with DocForge.",
   "licence": "CC-BY-SA-4.0",
-  "docforge": "0.8.0",
+  "docforge": "0.9.0",
   "cases": []
 }
