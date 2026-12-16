@@ -1,0 +1,5 @@
+summary: "Twelve slides on the coding agent's first quarter: what it cost, what it returned, and the changelog injection the sandbox stopped."
+section: "10.6"
+shows:
+  - "An incident timeline of the injection, from the changelog to the added check"
+  - "Conclusion titles that separate blocked pipeline edits from attacks"

@@ -18,6 +18,7 @@ The cases are being written; this table lists each one as it is merged.
 | Case | The question | Documents |
 | --- | --- | --- |
 | [Baseline and plan of the secure delivery programme](cases/delivery-baseline/case.md) | Which paths can change what runs in checkout production, and what should a fixed budget fix first? | Threat model, gap analysis, roadmap, presentation |
+| [A coding agent that opens pull requests](cases/coding-agent/case.md) | Where should a background coding agent run, and with which permissions, so that an injected instruction gets nothing more than a reviewed pull request? | Threat model, architecture decision record, exercise plan, presentation |
 | [A critical library flaw across 60 components](cases/library-flaw/case.md) | How does the retailer find, protect and fix every affected component within its targets, and prove each fix? | Incident report, incident response playbook, vulnerability disclosure policy, presentation |
 | [The delivery platform as tier 0](cases/platform-tier-zero/case.md) | How can the shared build and deployment platform get tier 0 controls without stopping 120 deployments a week? | Migration plan, detection specification, presentation |
 | [Secure design of saved carts](cases/saved-carts/case.md) | Which requirements and abuse cases does a shared-cart feature need, and can the work fit two sprints before the sale? | Threat model, security requirements, architecture review, presentation |

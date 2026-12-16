@@ -1,0 +1,5 @@
+summary: "Why the agent runs in a disposable sandbox with its own two-hour token for one repository, rather than on developers' machines or in CI with the pipeline's token."
+section: "10.6"
+shows:
+  - "MADR with drivers ranked by weight and consequences that include what the agent cannot do"
+  - "A confirmation that tests each refusal before the first real task"
