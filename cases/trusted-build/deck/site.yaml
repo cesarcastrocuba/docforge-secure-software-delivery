@@ -1,0 +1,5 @@
+summary: "Thirteen slides for engineering managers on what SLSA build level 3 cost, what it changed and the policy gap found after enforcement."
+section: "13.6"
+shows:
+  - "A units chart of services moving to level 3 month by month"
+  - "Honest titles that report the gap as well as the result"

@@ -1,0 +1,49 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: trusted-build
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group as the reference retailer, as in the enterprise and security architecture cases"
+    used_in: [case, adr, reference-arch, control-matrix, deck]
+    why: "The security cases reuse the architecture trilogy's enterprise; the handbook leaves the retailer unnamed."
+    status: proposed
+  - id: calendar
+    value: "ADR 0001 accepted 16 May 2025; template built June to August, with the cache redesign during the move; reference architecture 1.0.0 on 20 June 2025; control matrix 1.0.0 on 19 September 2025; order service enforcing in production in September 2025, payments in November and checkout in December 2025; the returns namespace gap in November 2025; amendment, reference architecture 1.1.0 and control matrix 1.1.0 on 12 December 2025; presentation 23 January 2026"
+    used_in: [adr, reference-arch, control-matrix, deck]
+    why: "The handbook gives durations (within a year, four months, two months each, two months after enforcement), not dates."
+    status: proposed
+  - id: objectives
+    value: "build time no worse than about 10 minutes, a rise of a minute tolerated during the move; all three tier 1 namespaces enforcing by the end of 2025"
+    used_in: [case, adr]
+    why: "The handbook reports the build times and the order of adoption, not targets set beforehand."
+    status: proposed
+  - id: platform-team
+    value: "a platform team of about six engineers; template changes need two reviewers and a release; repositories update their pin through the dependency update tool"
+    used_in: [adr, reference-arch]
+    why: "The handbook says the platform team built and maintains the template, not its size or change process."
+    status: proposed
+  - id: confirmation
+    value: "the four confirmation checks of ADR 0001, including a test build with a malicious step"
+    used_in: [adr]
+    why: "The handbook describes the outcome, not how the decision was confirmed."
+    status: proposed
+  - id: solution-blocks
+    value: "the building blocks ABB-01 to ABB-09 and SBB-01 to SBB-09 as kinds of product, the transparency log, the five conformance criteria and their quarterly check, only the provenance job holding the identity token and signing every attestation with its predicate type; a private transparency log monitored by security operations; admission by digest; fail-closed admission with a two-person break-glass, exceptions over 30 days approved by the security design authority, level 2 and audit mode for other production services"
+    used_in: [reference-arch, deck]
+    why: "The handbook gives the template's design and the admission policy, and recommends failure behaviour be decided (13.5.4), without naming products or these rules."
+    status: proposed
+  - id: attack-tree
+    value: "the routes to a tampered image and their feasibility against the current design"
+    used_in: [reference-arch]
+    why: "The handbook describes the threats in prose (13.2, 13.5), not as a rated tree."
+    status: proposed
+  - id: ssdf-assessment
+    value: "the 17 SSDF tasks in scope and three excluded, their statuses, owners, evidence and CSF 2.0 subcategories; PS.1.1 partial because branch protection is set per repository; the gaps PO.4.2, PO.5.2, PS.1.1, PS.3.1, PW.6.1 and PW.6.2 with their treatments and due dates; laptops able to push to a personal registry namespace"
+    used_in: [control-matrix]
+    why: "The handbook describes the build path, not an SSDF assessment of it."
+    status: proposed
+  - id: adoption-months
+    value: "the months in the units chart: none enforcing from June to August, order in September, payments in November, checkout in December"
+    used_in: [deck]
+    why: "The handbook says within four months and within two months each."
+    status: proposed

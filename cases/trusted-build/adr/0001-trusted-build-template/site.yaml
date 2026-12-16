@@ -1,0 +1,5 @@
+summary: "Why tier 1 images are built by a reusable template that application steps cannot change, and signed keylessly."
+section: "13.6"
+shows:
+  - "A MADR 4.0.0 record with the handbook's three options and the chosen one"
+  - "Confirmation checks and an amendment after a policy gap"

@@ -1,0 +1,6 @@
+summary: "How a tier 1 image is built by a trusted template, signed keylessly and admitted only from the expected repository and branch."
+section: "13.6"
+shows:
+  - "Architecture and solution building blocks generated from a CSV file, with ABB coverage"
+  - "A container diagram of the build path in the outline style"
+  - "An attack tree of the routes to a tampered image"
