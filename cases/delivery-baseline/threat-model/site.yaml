@@ -1,0 +1,5 @@
+summary: "Every path from a change to checkout production, the threats on each and what the baseline found, after the first two months of fixes."
+section: "1.6, 1.2"
+shows:
+  - "A delivery system modelled as a data flow diagram, with STRIDE per element"
+  - "An attack tree of the ways to change what runs in production"

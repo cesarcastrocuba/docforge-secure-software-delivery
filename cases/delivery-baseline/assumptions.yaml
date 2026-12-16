@@ -1,0 +1,49 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: delivery-baseline
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group as the reference retailer, with the acquired chain closing on 1 November 2024, as in the enterprise and security architecture cases"
+    used_in: [case, deck]
+    why: "The security cases reuse the architecture trilogy's enterprise; the handbook leaves the retailer unnamed."
+    status: proposed
+  - id: calendar
+    value: "baseline 8 January to 9 February 2024; threat model 1.0.0 on 16 February and 1.1.0 on 10 May 2024; SAMM interviews 8 April to 3 May 2024; gap analysis 24 May 2024; roadmap 1.0.0 on 14 June and 1.1.0 on 11 October 2024; phases July 2024 to December 2025; reassessment January 2026; review 13 March 2026; competitor breach December 2023"
+    used_in: [case, threat-model, gap-analysis, roadmap, deck]
+    why: "The handbook gives durations (five weeks, four weeks, 18 months, two years), not calendar dates."
+    status: proposed
+  - id: threat-ratings
+    value: "the threats T-01 to T-12, their likelihood and impact ratings, the trust boundaries, the attack tree leaves and the order of the mitigations"
+    used_in: [threat-model]
+    why: "The handbook gives the baseline findings and the plan's order, not a rated threat list."
+    status: proposed
+  - id: samm-streams
+    value: "the nine target streams and their baseline scores per stream (0.5 or 1); deployment process scored 3 and secret management 1 inside secure deployment"
+    used_in: [gap-analysis, roadmap]
+    why: "The handbook gives the average 1.1, the practices at level 2 and below 1, nine targets and level 3 for secure build, not per-stream scores."
+    status: proposed
+  - id: gap-blocks
+    value: "the building blocks B-01 to B-22, their resolutions, the SSDF tasks each answers, and work packages WP-01 to WP-09 with their quarters, owners and gates"
+    used_in: [gap-analysis, roadmap]
+    why: "The handbook gives 22 stream-level gaps and six initiatives without listing blocks or packages."
+    status: proposed
+  - id: fix-target
+    value: "a target median under 10 days to fix a critical dependency vulnerability"
+    used_in: [case, roadmap]
+    why: "The handbook reports the result (9 days), not the target set at the start."
+    status: proposed
+  - id: legacy-registry
+    value: "the three credentials left after federation push images to a legacy registry that accepts only static keys, and retire with it in WP-06 (2025-Q2)"
+    used_in: [roadmap, deck]
+    why: "The handbook says federation finished the following quarter and that the last three credentials retired with the legacy registry; the case reconciles the two."
+    status: proposed
+  - id: programme-rules
+    value: "the annual sale freeze of six weeks; medium and low findings accepted by the team with an expiry; 0.1 million euros held as contingency for the third phase; champions' ten percent agreed by managers"
+    used_in: [roadmap, gap-analysis]
+    why: "The handbook gives the acceptance rule for high and critical findings and the plan's 1.1 million euros, not these operating details."
+    status: proposed
+  - id: acquired-coverage
+    value: "the acquired chain's repositories shown with no coverage of federation, protection, SBOM or provenance"
+    used_in: [deck]
+    why: "The handbook says their coverage was close to the original baseline, without values per control."
+    status: proposed
