@@ -1,0 +1,5 @@
+summary: "Twelve slides on hardening the delivery platform: the order of the waves, the cost, the purple team result and the import gap."
+section: "15.6"
+shows:
+  - "An incident timeline of the repository that came in outside the ruleset"
+  - "Conclusion titles that report the gap as well as the result"
