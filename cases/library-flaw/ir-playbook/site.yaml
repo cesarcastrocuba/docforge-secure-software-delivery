@@ -1,0 +1,5 @@
+summary: "The playbook for the next critical vulnerability in a shared component, rewritten after the event: closure on the deployed SBOM and a mitigation or acceptance for every Act component."
+section: "20.6"
+shows:
+  - "Seventeen steps by phase and by owner, generated from a CSV file"
+  - "A swimlane of the update path from the inventory query to a verified fix"

@@ -1,0 +1,5 @@
+summary: "The formal record of the response to a critical flaw in a shared JVM library: impact, timeline, root causes of the two gaps, and corrective actions."
+section: "20.6"
+shows:
+  - "An incident timeline and the notification decision generated from CSV files"
+  - "Targets against results, and a root cause section about the response, not only the flaw"

@@ -1,0 +1,5 @@
+summary: "Quillmere's vulnerability disclosure policy for the loyalty app, SDK and partner APIs, with statements on third-party component flaws and reporting under the Cyber Resilience Act."
+section: "21.2"
+shows:
+  - "A security.txt generated from the frontmatter and checked against RFC 9116"
+  - "Response timelines generated from a CSV file, separated from internal fix targets"

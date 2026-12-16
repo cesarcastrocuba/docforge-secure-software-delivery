@@ -18,7 +18,7 @@ assumptions:
     why: "The handbook reports the build times and the order of adoption, not targets set beforehand."
     status: proposed
   - id: platform-team
-    value: "a platform team of about six engineers; template changes need two reviewers and a release; repositories update their pin through the dependency update tool"
+    value: "the platform team of eight engineers, who also run the rest of the delivery platform (handbook 15.6); template changes need two reviewers and a release; repositories update their pin through the dependency update tool"
     used_in: [adr, reference-arch]
     why: "The handbook says the platform team built and maintains the template, not its size or change process."
     status: proposed
