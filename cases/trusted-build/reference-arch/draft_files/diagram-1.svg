@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 915.6 307.2" width="915.6pt" height="307.2pt" role="img">
+<title>Diagram</title>
+<desc>The service repository calls the trusted build template by commit hash. The template runs an isolated build job on a fresh hosted runner, which fetches packages from the curated registry using the lock file and builds without network access, then pushes the image to the internal container registry. The provenance job inside the template gets a short-lived certificate from the keyless signing service with the template's workload identity and stores signed provenance in the registry. Admission in the tier 1 namespace verifies the signer, repository and branch before a workload starts.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="260.8" y="7.4" width="410.0" height="141.8" fill="none" stroke="#1565C0" stroke-width="1.25" stroke-dasharray="5 3"/>
+<line x1="180.0" y1="70.0" x2="273.4" y2="70.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="273.4,70.0 265.4,74.0 265.4,66.0" fill="#424242"/>
+<polyline points="273.4,101.0 252.8,101.0 252.8,215.2 273.4,215.2" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="273.4,215.2 265.4,219.2 265.4,211.2" fill="#424242"/>
+<line x1="180.0" y1="221.2" x2="273.4" y2="221.2" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="273.4,221.2 265.4,225.2 265.4,217.2" fill="#424242"/>
+<line x1="433.4" y1="215.2" x2="498.2" y2="215.2" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="498.2,215.2 490.2,219.2 490.2,211.2" fill="#424242"/>
+<line x1="433.4" y1="70.0" x2="498.2" y2="70.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="498.2,70.0 490.2,74.0 490.2,66.0" fill="#424242"/>
+<line x1="658.2" y1="70.0" x2="735.6" y2="70.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="735.6,70.0 727.6,74.0 727.6,66.0" fill="#424242"/>
+<line x1="578.2" y1="120.0" x2="578.2" y2="165.2" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="578.2,165.2 574.2,157.2 582.2,157.2" fill="#424242"/>
+<line x1="658.2" y1="215.2" x2="735.6" y2="215.2" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="735.6,215.2 727.6,219.2 727.6,211.2" fill="#424242"/>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="100.0" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Service repository</text>
+<text x="100.0" y="69.0" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: Main branch</text>
+<text x="100.0" y="80.2" font-size="9.0" text-anchor="middle" fill="#1565C0">protected]</text>
+<text x="100.0" y="91.5" font-size="9.0" text-anchor="middle" fill="#1565C0">Calls the template by commit</text>
+<rect x="273.4" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="353.4" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Build template</text>
+<text x="353.4" y="69.0" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: Reusable workflow]</text>
+<text x="353.4" y="80.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Steps the repository cannot</text>
+<text x="353.4" y="91.5" font-size="9.0" text-anchor="middle" fill="#1565C0">change</text>
+<rect x="498.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="578.2" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Provenance job</text>
+<text x="578.2" y="74.6" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: Workload identity]</text>
+<text x="578.2" y="85.9" font-size="9.0" text-anchor="middle" fill="#1565C0">Generates and signs provenance</text>
+<rect x="735.6" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="815.6" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Keyless signing service</text>
+<text x="815.6" y="69.0" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Software System]</text>
+<text x="815.6" y="80.2" font-size="9.0" text-anchor="middle" fill="#B71C1C">Certificates for minutes;</text>
+<text x="815.6" y="91.5" font-size="9.0" text-anchor="middle" fill="#B71C1C">transparency log</text>
+<path d="M 20.0,177.2 L 20.0,253.2 A 80.0,12.0 0 0 0 180.0,253.2 L 180.0,177.2 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="100.0" cy="177.2" rx="80.0" ry="12.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="100.0" y="208.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Curated registry</text>
+<text x="100.0" y="220.6" font-size="9.0" text-anchor="middle" fill="#1565C0">[Database: Proxy with</text>
+<text x="100.0" y="231.9" font-size="9.0" text-anchor="middle" fill="#1565C0">policies]</text>
+<text x="100.0" y="243.1" font-size="9.0" text-anchor="middle" fill="#1565C0">Three-day hold; blocks</text>
+<text x="100.0" y="254.4" font-size="9.0" text-anchor="middle" fill="#1565C0">malicious versions</text>
+<rect x="273.4" y="165.2" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="353.4" y="202.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Isolated build job</text>
+<text x="353.4" y="214.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: Ephemeral hosted</text>
+<text x="353.4" y="225.5" font-size="9.0" text-anchor="middle" fill="#1565C0">runner]</text>
+<text x="353.4" y="236.8" font-size="9.0" text-anchor="middle" fill="#1565C0">No network while building</text>
+<path d="M 498.2,177.2 L 498.2,253.2 A 80.0,12.0 0 0 0 658.2,253.2 L 658.2,177.2 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="578.2" cy="177.2" rx="80.0" ry="12.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="578.2" y="214.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Container registry</text>
+<text x="578.2" y="226.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Database: OCI]</text>
+<text x="578.2" y="237.5" font-size="9.0" text-anchor="middle" fill="#1565C0">Images, signatures,</text>
+<text x="578.2" y="248.8" font-size="9.0" text-anchor="middle" fill="#1565C0">attestations</text>
+<rect x="735.6" y="165.2" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="815.6" y="202.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Admission policy</text>
+<text x="815.6" y="214.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: Per tier 1</text>
+<text x="815.6" y="225.5" font-size="9.0" text-anchor="middle" fill="#1565C0">namespace]</text>
+<text x="815.6" y="236.8" font-size="9.0" text-anchor="middle" fill="#1565C0">Signer, repository, branch</text>
+<rect x="192.0" y="55.0" width="56.8" height="30.0" fill="#FFFFFF"/>
+<text x="220.4" y="64.0" font-size="8.0" text-anchor="middle" fill="#444444">Calls by</text>
+<text x="220.4" y="74.0" font-size="8.0" text-anchor="middle" fill="#444444">commit hash</text>
+<text x="220.4" y="82.4" font-size="6.4" text-anchor="middle" fill="#444444">[Workflow call]</text>
+<rect x="242.0" y="156.1" width="21.6" height="20.0" fill="#FFFFFF"/>
+<text x="252.8" y="165.1" font-size="8.0" text-anchor="middle" fill="#444444">Runs</text>
+<text x="252.8" y="173.5" font-size="6.4" text-anchor="middle" fill="#444444">[Job]</text>
+<rect x="200.5" y="210.2" width="52.4" height="22.0" fill="#FFFFFF"/>
+<text x="226.7" y="219.2" font-size="8.0" text-anchor="middle" fill="#444444">Packages by</text>
+<text x="226.7" y="229.2" font-size="8.0" text-anchor="middle" fill="#444444">lock file</text>
+<rect x="450.6" y="204.2" width="30.4" height="22.0" fill="#FFFFFF"/>
+<text x="465.8" y="213.2" font-size="8.0" text-anchor="middle" fill="#444444">Image</text>
+<text x="465.8" y="223.2" font-size="8.0" text-anchor="middle" fill="#444444">digest</text>
+<rect x="432.9" y="55.0" width="49.8" height="30.0" fill="#FFFFFF"/>
+<text x="457.8" y="64.0" font-size="8.0" text-anchor="middle" fill="#444444">Digest and</text>
+<text x="457.8" y="74.0" font-size="8.0" text-anchor="middle" fill="#444444">source</text>
+<text x="457.8" y="82.4" font-size="6.4" text-anchor="middle" fill="#444444">[Job outputs]</text>
+<rect x="683.6" y="59.0" width="39.2" height="22.0" fill="#FFFFFF"/>
+<text x="703.2" y="68.0" font-size="8.0" text-anchor="middle" fill="#444444">Identity</text>
+<text x="703.2" y="78.0" font-size="8.0" text-anchor="middle" fill="#444444">token</text>
+<rect x="538.8" y="128.6" width="78.8" height="12.0" fill="#FFFFFF"/>
+<text x="578.2" y="137.6" font-size="8.0" text-anchor="middle" fill="#444444">Signed provenance</text>
+<rect x="668.5" y="204.2" width="56.8" height="22.0" fill="#FFFFFF"/>
+<text x="696.9" y="213.2" font-size="8.0" text-anchor="middle" fill="#444444">Image and</text>
+<text x="696.9" y="223.2" font-size="8.0" text-anchor="middle" fill="#444444">attestations</text>
+<rect x="264.8" y="121.0" width="162.4" height="23.2" fill="#FFFFFF"/>
+<text x="266.8" y="133.2" font-size="9.0" text-anchor="start" fill="#1565C0">Trusted template (platform team)</text>
+<text x="266.8" y="143.2" font-size="8.0" text-anchor="start" fill="#1565C0">[Software System]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="273.2" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="51.0" y="283.2" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="106.6" y="273.2" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="137.6" y="283.2" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<path d="M 259.2,276.8 L 259.2,283.8 A 13.0,3.5 0 0 0 285.2,283.8 L 285.2,276.8 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="272.2" cy="276.8" rx="13.0" ry="3.5" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="290.2" y="283.2" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="341.4" y="274.2" width="26.0" height="12.0" fill="none" stroke="#1565C0" stroke-width="1.25" stroke-dasharray="5 3"/>
+<text x="372.4" y="283.2" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="423.6" y1="280.2" x2="449.6" y2="280.2" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="449.6,280.2 441.6,284.2 441.6,276.2" fill="#424242"/>
+<text x="454.6" y="283.2" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>
