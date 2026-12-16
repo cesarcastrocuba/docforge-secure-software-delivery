@@ -1,0 +1,24 @@
+id,asvs,requirement,level,status,verification,evidence,owner
+SC-01,V7.2.1,Session tokens are verified by the platform's session service and never by the client,1,met,test,Service template session tests,Platform team
+SC-02,V7.2.4,A new session token is issued at every sign-in and re-authentication,1,met,test,Service template session tests,Platform team
+SC-03,V3.3.4,Session cookies are HttpOnly,2,met,test,Storefront header tests,Platform team
+SC-04,V3.3.2,Session cookies carry a SameSite value chosen for their purpose,2,met,test,Storefront header tests,Platform team
+SC-05,V3.4.3,Every storefront page sends a content security policy,2,met,test,Storefront header tests; the shared cart page has its own policy with no third-party script sources,Platform team
+SC-06,V3.4.4,Responses send X-Content-Type-Options nosniff,2,met,test,Storefront header tests,Platform team
+SC-07,V4.1.2,Only browser-facing endpoints redirect from HTTP to HTTPS,2,met,inspection,Edge configuration scan,Platform team
+SC-08,V14.3.2,Responses with personal data are not cached by browsers,2,met,test,Storefront header tests,Platform team
+SC-09,V16.2.1,Log entries carry when; where; who and what,2,met,inspection,Structured logging in the service template,Platform team
+SC-10,V16.4.1,Logged values are encoded to prevent log injection,2,met,test,Service template logging tests,Platform team
+SC-11,V16.4.2,Logs cannot be read or changed by the services that write them,2,met,inspection,Central log platform access review,Platform team
+SC-12,V16.5.1,Unexpected errors return a generic message,2,met,test,Service template error handler tests,Platform team
+SC-13,V1.2.1,Output is encoded for its context by the rendering framework,1,met,test,Storefront rendering tests; cart names covered by AC-11,Platform team
+SC-14,V8.2.2,Every saved cart request is checked against the owner in the checkout service,1,met,test,AC-05 and AC-06 call the service directly without the storefront,Checkout team
+SC-15,V8.2.3,The shared view contains items and quantities only and no personal field,2,met,test,AC-03 and AC-04 compare the shared response with an allow list of fields,Checkout team
+SC-16,V11.5.1,Share tokens are 128 random bits from a cryptographically secure generator and are stored only as hashes,2,met,test,AC-01 and AC-02,Checkout team
+SC-17,V2.3.2,Business limits hold for saved carts: 20 per customer; no stock reservation; re-pricing; promotions and quantity limits applied at conversion,2,met,test,AC-07 to AC-10,Checkout team
+SC-18,V2.4.1,Opening links and saving carts are limited per client and per account and invalid opens are alerted,2,met,test,AC-12 in the load test before the sale; alert on invalid-token rate,Checkout team
+SC-19,V3.4.5,The shared cart page sends Referrer-Policy no-referrer,2,met,test,AC-13,Checkout team
+SC-20,V14.2.1,A share token travels in the URL only on first open and is then exchanged for a cookie and removed from the address bar and from logs,1,partial,inspection,AC-14 by log inspection; recorded design decision in the gaps section,Checkout team
+SC-21,V14.2.4,Saved carts are deleted after 90 days without use and links expire after 14 days,2,met,inspection,Monthly retention job report,Checkout team
+SC-22,V14.2.3,No share token is sent to a system outside the checkout team; integrations that carry a token are reviewed by the checkout team,2,met,review,Campaign changed to the signed-in cart page; integration review in the change template,Checkout team
+SC-23,V8.3.2,Revoking a link or closing an account stops the link at once,3,met,test,Revocation test calls the service directly,Checkout team

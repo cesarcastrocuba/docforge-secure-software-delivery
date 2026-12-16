@@ -1,0 +1,54 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: saved-carts
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group as the reference retailer, as in the enterprise and security architecture cases"
+    used_in: [case, threat-model, security-requirements, arch-review, deck]
+    why: "The security cases reuse the architecture trilogy's enterprise; the handbook leaves the retailer unnamed."
+    status: proposed
+  - id: calendar
+    value: "kick-off 15 September 2025; abuse case session 17 September; threat model 1.0.0 on 19 September; security requirements 1.0.0 on 22 September; design review 24 September 2025; launch 3 November 2025; sale season from mid-November; campaign about 3 December 2025 (a month after launch); threat model and requirements 1.1.0 on 12 December 2025; review 1.1.0 on 6 February 2026; presentation 20 February 2026"
+    used_in: [case, threat-model, security-requirements, arch-review, deck]
+    why: "The handbook gives durations (two sprints, eight weeks, a month after launch, three months), not calendar dates."
+    status: proposed
+  - id: objectives
+    value: "security effort under 10% of the feature estimate; at least 80% of acceptance criteria automated"
+    used_in: [case]
+    why: "The handbook reports four person-days against 40 and 12 of 14 criteria automated, not the targets set beforehand."
+    status: proposed
+  - id: feature-limits
+    value: "cart names at most 40 characters without markup; saved carts kept 90 days; a one-hour cache of revocation in the first design"
+    used_in: [security-requirements, arch-review]
+    why: "The handbook gives the 128-bit tokens, the 14-day expiry and the 20-cart limit only."
+    status: proposed
+  - id: threat-ratings
+    value: "the threats T-01 to T-14 with their STRIDE category, likelihood, impact and residual risk; the data flow diagram, its zones and trust boundaries; the attack tree leaves and their feasibility; the abuse case table beyond the four cases the handbook names"
+    used_in: [threat-model]
+    why: "The handbook lists four of the eleven abuse cases and the controls, not a rated threat list or a diagram."
+    status: proposed
+  - id: requirements-mapping
+    value: "the requirements SC-01 to SC-23 and their ASVS 5.0.0 ids, levels, verification methods and owners; which 13 the platform meets; SC-22 added in version 1.1; SC-20 partial by design decision; the acceptance criteria AC-01 to AC-14 beyond the five the handbook names; the two manual criteria (load test and log inspection); a fifteenth criterion for the integration review in version 1.1"
+    used_in: [security-requirements, threat-model]
+    why: "The handbook gives the counts (18 requirements, 13 met, 14 criteria, 12 automated) and five criteria, not the list or its ASVS mapping."
+    status: proposed
+  - id: token-exchange
+    value: "the share token is exchanged on first open for a cookie scoped to the cart, sent with no-referrer and dropped from logs; only the token hash is stored"
+    used_in: [threat-model, security-requirements, arch-review]
+    why: "The handbook gives random 128-bit tokens that expire; how the token is handled after the first open is the case's design."
+    status: proposed
+  - id: review-findings
+    value: "the review method and its 30-minute length; findings AR-01 to AR-09 with their severity, owners and due dates; the sequence of opening a shared cart; the load test at three times the expected rate"
+    used_in: [arch-review]
+    why: "The handbook says the design was reviewed, not what the review found."
+    status: proposed
+  - id: leak-timeline
+    value: "the campaign leak noticed on day 5 when a marketing analyst asked why tracking reports contained cart links; tokens revoked the same day; campaign relinked on day 6; catalogue rule on day 9; no exposed token was used to open a cart before it was revoked, according to the open records per token"
+    used_in: [threat-model, arch-review, deck]
+    why: "The handbook gives the leak, the revocation, the relink and the new catalogue rule, not when or how the leak was found or whether a token was used."
+    status: proposed
+  - id: edge-blocking
+    value: "edge blocking of clients after a threshold of invalid opens, owned by the platform team and due 31 March 2026, before the next sale; sharer notification accepted until 30 June 2026"
+    used_in: [arch-review, deck]
+    why: "The handbook reports about 2,000 blocked attempts a week from a few automated clients, not a plan to block them earlier."
+    status: proposed

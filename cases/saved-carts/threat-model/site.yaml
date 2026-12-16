@@ -1,0 +1,5 @@
+summary: "A change threat model of saved carts on the checkout service's living model: sharing, pricing and stock abuse, and the leak an integration by another team caused after launch."
+section: "3.6, 4.6"
+shows:
+  - "A data-flow diagram of the change, a threat table and a risk matrix generated from a CSV file"
+  - "Abuse cases traced to threats and an attack tree with the control on each leaf"

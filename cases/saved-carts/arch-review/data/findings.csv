@@ -1,0 +1,10 @@
+id,title,severity,quality_attribute,status,owner,due,recommendation
+AR-01,The shared view is the owner's view with personal fields hidden,high,Security,mitigated,Checkout team,2025-10-03,Build the shared view from an allow list of item fields so that a field added later is not shared by default
+AR-02,The saved cart stores the price it was saved at and conversion reuses it,high,Security,mitigated,Checkout team,2025-10-03,Store items and quantities only and price the cart as a new order at conversion
+AR-03,Limits on link opens exist only in the storefront,high,Availability,mitigated,Checkout team,2025-10-10,Enforce per-account limits in the checkout service and per-client limits at the edge; alert on the invalid-token rate
+AR-04,The token stays in the address bar and in access logs and can leave through the Referer header,medium,Security,mitigated,Checkout team,2025-10-10,Exchange the token on first open for a cookie scoped to the cart; send no-referrer; drop tokens from logs
+AR-05,Revocation waits for a one-hour cache to expire,medium,Security,mitigated,Checkout team,2025-10-10,Check revocation and account status in the service on every open
+AR-06,No load profile for saved cart reads during the sale,medium,Performance,mitigated,Checkout team,2025-10-24,Add saved cart reads and link opens to the pre-sale load test at three times the expected rate
+AR-07,Integrations built by other teams can carry share tokens and no rule says who reviews them,high,Security,mitigated,Head of product security,2025-12-12,Add capability tokens to the change template's trigger questions and require the owning team's review for any integration that carries one
+AR-08,About 2000 invalid-token opens a week come from a small number of automated clients,medium,Availability,open,Platform team,2026-03-31,Block clients at the edge after a threshold of invalid opens and share the block list with the bot management service
+AR-09,A sharer is not told when a link is opened from many clients,low,Security,accepted,Checkout product owner,2026-06-30,Notify the sharer when a link is opened from more than a set number of clients and offer to revoke it
