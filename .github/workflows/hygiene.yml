@@ -1,0 +1,26 @@
+name: hygiene
+
+# The common tier of the SDLC baseline, shared by every repository of the project.
+# Source: https://github.com/cesarcastrocuba/coreforge/blob/main/sdlc/README.md
+# Dependabot keeps the pinned commit current. Findings fail the job (`enforce: true`).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: hygiene-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    permissions:
+      contents: read
+    uses: cesarcastrocuba/coreforge/.github/workflows/reusable-hygiene.yml@c4ab4f01ca9819c9e5212117caf9191abb1bcae2 # v0.19.0
+    with:
+      # Documentation checks (PLAT-DEC-008): report-only for a week, then true.
+      docs-enforce: false
+      enforce: true

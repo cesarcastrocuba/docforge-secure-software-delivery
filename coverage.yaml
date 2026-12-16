@@ -1,0 +1,10 @@
+# Document and diagram types these cases do not use. `docforge site coverage .`
+# fails when a type is neither covered by a document nor listed here, and when a
+# covered type stays listed.
+#
+# The software-level types and diagrams below belong to a single system, not to the
+# enterprise. The software architecture examples
+# (cesarcastrocuba/docforge-software-architecture) cover them.
+pending:
+  document_types: [api-guidelines, domain-model, quality-scenarios, tech-debt-register]
+  diagram_types: [class-diagram, context-map, er-diagram, module-dependencies, state-machine]

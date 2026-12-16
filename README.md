@@ -1,0 +1,19 @@
+# DocForge secure software delivery examples
+
+Worked secure software delivery cases from the *Secure Software Delivery Handbook*, each with the documents a security team writes
+for it, built with [DocForge](https://github.com/cesarcastrocuba/docforge) and its
+Architecture package.
+
+Every case happens in the handbook's reference retailer, Quillmere Retail Group, the same
+fictitious company as the
+[enterprise](https://github.com/cesarcastrocuba/docforge-enterprise-architecture),
+[solutions](https://github.com/cesarcastrocuba/docforge-solutions-architecture) and
+[software architecture](https://github.com/cesarcastrocuba/docforge-software-architecture)
+examples, so the documents of one case are the context of the next.
+
+## Cases
+
+The cases are being written; this table lists each one as it is merged.
+
+| Case | The question | Documents |
+| --- | --- | --- |
