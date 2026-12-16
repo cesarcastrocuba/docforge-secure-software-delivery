@@ -5,6 +5,6 @@
   "summary": "Worked secure software delivery cases from the Secure Software Delivery Handbook, with the documents a security team writes for each, built with DocForge.",
   "site_url": "https://cesarcastrocuba.github.io/docforge-secure-software-delivery/",
   "licence": "CC-BY-SA-4.0",
-  "docforge": "0.9.1",
+  "docforge": "0.9.2",
   "cases": []
 }
