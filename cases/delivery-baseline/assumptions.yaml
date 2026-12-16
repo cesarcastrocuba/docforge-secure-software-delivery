@@ -13,37 +13,42 @@ assumptions:
     why: "The handbook gives durations (five weeks, four weeks, 18 months, two years), not calendar dates."
     status: proposed
   - id: threat-ratings
-    value: "the threats T-01 to T-12, their likelihood and impact ratings, the trust boundaries, the attack tree leaves and the order of the mitigations"
+    value: "the threats T-01 to T-14, their likelihood and impact ratings, the zones and trust boundaries, the attack tree leaves, the order of the mitigations, the two quick wins done in March 2024, and the risk acceptances (T-01 interim until 30 September 2024, the rest until the roadmap and then per phase gate)"
     used_in: [threat-model]
     why: "The handbook gives the baseline findings and the plan's order, not a rated threat list."
     status: proposed
   - id: samm-streams
-    value: "the nine target streams and their baseline scores per stream (0.5 or 1); deployment process scored 3 and secret management 1 inside secure deployment"
+    value: "the nine target streams and their baseline scores per stream (0.5, 1 or 1.5); deployment process 2.5 and secret management 1.5 inside secure deployment"
     used_in: [gap-analysis, roadmap]
     why: "The handbook gives the average 1.1, the practices at level 2 and below 1, nine targets and level 3 for secure build, not per-stream scores."
     status: proposed
   - id: gap-blocks
-    value: "the building blocks B-01 to B-22, their resolutions, the SSDF tasks each answers, and work packages WP-01 to WP-09 with their quarters, owners and gates"
+    value: "the building blocks B-01 to B-23, their resolutions and dependencies, the SSDF practices each answers with their status and planned dates, RV.3 left without a block, and work packages WP-01 to WP-09 with their quarters, owners and gates"
     used_in: [gap-analysis, roadmap]
     why: "The handbook gives 22 stream-level gaps and six initiatives without listing blocks or packages."
     status: proposed
   - id: fix-target
-    value: "a target median under 10 days to fix a critical dependency vulnerability"
+    value: "a target median under 10 days to fix a critical dependency vulnerability in checkout production"
     used_in: [case, roadmap]
     why: "The handbook reports the result (9 days), not the target set at the start."
     status: proposed
   - id: legacy-registry
-    value: "the three credentials left after federation push images to a legacy registry that accepts only static keys, and retire with it in WP-06 (2025-Q2)"
+    value: "the three credentials left after federation push images to a legacy image registry that accepts only static keys; they retire when image pushes move to a registry that accepts federated credentials in WP-06 (2025-Q2)"
     used_in: [roadmap, deck]
     why: "The handbook says federation finished the following quarter and that the last three credentials retired with the legacy registry; the case reconciles the two."
     status: proposed
   - id: programme-rules
-    value: "the annual sale freeze of six weeks; medium and low findings accepted by the team with an expiry; 0.1 million euros held as contingency for the third phase; champions' ten percent agreed by managers"
+    value: "the annual sale freeze from mid-November to the end of December; medium and low findings accepted by the team with an expiry; 0.1 million euros held as contingency for the third phase; the checkout's 0.6 million euros funded inside the 1.1 million plan; curated registry live in January 2025; the loyalty platform on the same pipeline platform and registries; the acquired systems' risk in roadmap 1.1"
     used_in: [roadmap, gap-analysis]
     why: "The handbook gives the acceptance rule for high and critical findings and the plan's 1.1 million euros, not these operating details."
     status: proposed
   - id: acquired-coverage
-    value: "the acquired chain's repositories shown with no coverage of federation, protection, SBOM or provenance"
+    value: "the acquired chain's repositories shown with partial branch protection and no federation, SBOM or provenance; the third-year owner and June dates"
     used_in: [deck]
     why: "The handbook says their coverage was close to the original baseline, without values per control."
+    status: proposed
+  - id: cost-comparison
+    value: "the reading that the 1.4 million euros for checkout over two years and the 1.1 million euro plan for the product line over 18 months differ in scope and period"
+    used_in: [deck]
+    why: "The handbook gives both figures in different sections without reconciling them."
     status: proposed

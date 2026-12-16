@@ -2,9 +2,9 @@ id,name,plateau,start,end,depends_on,owner
 WP-01,Federated short-lived credentials and ephemeral runners,P1 Paths under control,2024-Q1,2024-Q3,,Platform engineering
 WP-02,Branch and workflow protection with break-glass and a responsibility matrix,P1 Paths under control,2024-Q3,2024-Q4,,Platform engineering
 WP-08,Service inventory with owners and risk tiers,P1 Paths under control,2024-Q3,2024-Q3,,Engineering managers
+WP-03,Fifth specialist and champions with a training platform,P1 Paths under control,2024-Q3,2024-Q4,,Head of product security
 WP-04,Findings in one place and remediation targets,P1 Paths under control,2024-Q3,2025-Q1,,Product security
-WP-03,Fifth specialist and champions with a training platform,P2 Practices in teams,2024-Q3,2025-Q2,,Head of product security
-WP-05,Threat assessment and security requirements by risk tier,P2 Practices in teams,2025-Q1,2025-Q4,WP-08,Product security
-WP-06,Curated registry and dependency policy as code,P2 Practices in teams,2025-Q1,2025-Q2,WP-02,Platform engineering
-WP-07,SBOM and provenance at SLSA Build Level 3,P3 Evidence of what ships,2025-Q2,2025-Q4,WP-01;WP-02;WP-06,Platform engineering
-WP-09,Programme measures and reassessment,P3 Evidence of what ships,2024-Q3,2025-Q4,,Head of product security
+WP-05,Threat assessment and security requirements by risk tier,P2 Practices in teams,2025-Q1,2025-Q4,WP-03;WP-08,Product security
+WP-06,Curated dependency registry and federated image registry,P2 Practices in teams,2025-Q1,2025-Q2,WP-01,Platform engineering
+WP-07,SBOM and provenance at SLSA Build Level 3 for checkout and loyalty,P3 Evidence of what ships,2025-Q3,2025-Q4,WP-01;WP-02;WP-06,Platform engineering
+WP-09,Programme measures and reassessment,P3 Evidence of what ships,2024-Q4,2025-Q4,WP-08,Head of product security

@@ -75,7 +75,7 @@ Every weakness of the baseline has a value today
 <!-- layout: content -->
 <!-- condensed: keep -->
 Kicker: Scorecard
-# Every baseline weakness is closed, and delivery is faster
+# Checkout's baseline weaknesses are closed except provenance for two services
 
 | Measure | Baseline | Now |
 | :--- | :--- | :--- |
@@ -85,18 +85,19 @@ Kicker: Scorecard
 | SBOM for checkout production images | None | All |
 | Provenance at SLSA Build Level 3 | None | Order, payments, checkout |
 | Median days to fix a critical dependency flaw | 31 | 9 |
+| Dependency policy | A wiki page | Three-page policy, internal registry |
 | Lead time from merge to production | Three days | Under four hours |
 
 Source: [@base-handbook, Section 23.6]
 
 Note:
-Delivery held at about 120 deployments a week throughout. The last three long-lived credentials went when the legacy registry was retired.
+Delivery held at about 120 deployments a week throughout. The last three long-lived credentials went when the legacy registry was retired. Provenance covers order, payments and checkout; storefront and customer accounts follow this year. These values cover the 40 repositories in the service catalogue only.
 
 ---
 
 <!-- layout: cards -->
 Kicker: What it bought
-# The programme already pays back in saved effort and fewer escapes
+# Measured so far: 70 person-days saved and 10 fewer escapes a year
 
 ## Saved effort
 - Critical library flaw: 12 person-days, not 60
@@ -113,7 +114,7 @@ Kicker: What it bought
 Source: [@base-handbook, Section 23.6]
 
 Note:
-Over two years the checkout programme cost about 1.4 million euros, mostly platform and product security time, plus external testing and the bug bounty.
+We do not claim payback yet: the savings we can measure are small next to the cost on the next slide. The bigger benefit, the breach that did not happen, cannot be measured.
 
 ---
 
@@ -122,15 +123,38 @@ Kicker: SAMM reassessment
 # The product line met eight of its nine maturity targets
 
 - Average across streams: 1.1 at baseline, 1.8 at the reassessment
-- Level 3 reached in the build process, for the payment service
+- Build process at level 3 for the payment service
 - Threat assessment reached 1.5 against a target of 2
-- SSDF attestation for the loyalty platform signed without exceptions
-- Median time to fix critical findings: 34 days to 9
+- Loyalty SSDF attestation signed without exceptions
+- Median time to fix critical findings across the product line: 34 days to 9
 
 Source: [@base-handbook, Section 2.6]
 
 Note:
 Threat assessment is the one target we missed. Champions run it, and it is the practice that slips first when teams are busy. It stays a target for the third year.
+
+---
+
+
+<!-- layout: comparison -->
+Kicker: What it cost
+# Checkout's programme cost more than the plan because it ran longer and wider
+
+| Figure | Scope | Period |
+| :--- | :--- | :--- |
+| About 1.1 million euros planned | Product line, people time included | 18 months |
+| About 1.4 million euros spent {.highlight} | Checkout, plus external testing and the bug bounty | Two years |
+
+Source: [@base-handbook, Sections 2.6 and 23.6]
+
+Note:
+The two figures are not the same scope. The plan covered the product line's practices for 18 months; the checkout figure adds external testing, the bug bounty and the six months after the plan. We will report both on one basis from the third year.
+
+---
+
+<!-- layout: section -->
+# What we missed
+Measures that went green without less risk
 
 ---
 
@@ -153,31 +177,26 @@ Both measures went green without any reduction in risk. Each headline measure no
 
 ---
 
-<!-- layout: section -->
-# What we missed
-The scorecard counted only what the catalogue listed
-
----
-
 <!-- layout: content -->
 <!-- condensed: keep -->
 Kicker: Coverage by repository group
-# The acquired chain's 15 repositories were never counted
+# The acquired chain's repositories were never counted
 
 ```diagram
 type: coverage-matrix
 id: fig-deck-coverage
 title: "Delivery controls by repository group"
-alt: "Coverage matrix. Checkout's 40 repositories in the service catalogue have full coverage of federated credentials, branch and workflow protection and SBOMs, and partial coverage of provenance at Build Level 3, which covers order, payments and checkout. The acquired chain's e-commerce systems, about 15 repositories with their own pipelines, were never added to the catalogue; their coverage is close to the original baseline and is shown as none."
+legend: none
+alt: "Coverage matrix. Checkout's 40 repositories in the service catalogue have full coverage of federated credentials, branch and workflow protection and SBOMs, and partial coverage of provenance at Build Level 3, which covers order, payments and checkout. The acquired chain's e-commerce systems, about 15 repositories with their own pipelines, were never added to the catalogue; their coverage is close to the original baseline: partial branch protection and none of the other controls."
 columns:
-  - {id: checkout, label: "Checkout, 40", items: [{label: Federation, coverage: full}, {label: Branch protection, coverage: full}, {label: SBOM, coverage: full}, {label: Provenance, coverage: partial}]}
-  - {id: acquired, label: "Acquired, about 15", items: [{label: Federation, coverage: none}, {label: Branch protection, coverage: none}, {label: SBOM, coverage: none}, {label: Provenance, coverage: none}]}
+  - {id: checkout, label: "Checkout, 40 repositories", items: [{label: Federation, coverage: full}, {label: Branch protection, coverage: full}, {label: SBOM, coverage: full}, {label: Provenance, coverage: partial}]}
+  - {id: acquired, label: "Acquired, about 15", items: [{label: Federation, coverage: none}, {label: Branch protection, coverage: partial}, {label: SBOM, coverage: none}, {label: Provenance, coverage: none}]}
 ```
 
 Source: [@base-handbook, Section 23.6]
 
 Note:
-Every coverage measure was computed over the 40 checkout repositories in the service catalogue. The acquired chain joined after the acquisition, and its systems were never added. Their coverage is close to the original baseline; we show it as none until each control is measured.
+Every coverage measure was computed over the 40 checkout repositories in the service catalogue. The acquired chain joined after the acquisition, and its systems were never added. Their coverage is close to the original baseline, so the matrix shows what that baseline had: partial branch protection and nothing else. We will replace it with measured values.
 
 ---
 
@@ -187,7 +206,7 @@ Kicker: Proposal for the third year
 
 ## Count it
 - Acquired systems on the scorecard
-- Their own baseline, measured
+- Their baseline measured by end of June
 
 ## Close it
 - Paved road for their pipelines
@@ -200,7 +219,7 @@ Kicker: Proposal for the third year
 Source: [@base-handbook, Section 23.6]
 
 Note:
-The order repeats the one that worked for checkout: credentials and protection first, then registry and provenance.
+The order repeats the one that worked for checkout: credentials and protection first, then registry and provenance. The head of platform engineering owns it; the cost comes to the budget review in June with the measured baseline.
 
 ---
 

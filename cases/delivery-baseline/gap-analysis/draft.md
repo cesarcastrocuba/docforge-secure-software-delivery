@@ -27,7 +27,7 @@ document_control:
     - version: "1.0.0"
       date: "2024-05-24"
       author: "Head of product security"
-      changes: "Gaps from the SAMM assessment and the checkout delivery baseline, grouped into nine work packages for the roadmap"
+      changes: "Gaps from the SAMM assessment and the checkout delivery baseline, grouped into nine work packages for the roadmap, with the SSDF plan of action for the loyalty platform"
 ---
 
 # Purpose and Scope {#sec-purpose_scope}
@@ -42,7 +42,7 @@ The SAMM scores per stream, the choice of the nine target streams and the dates 
 
 ## How the assessment was run {#sec-assessment}
 
-Two product security specialists and an external facilitator interviewed 38 people over four weeks, from 8 April to 3 May 2024: engineering managers, developers from every team, platform engineers, the product owners of checkout and loyalty, and the incident manager [@base-handbook-2-6]. Every positive answer needed one example of evidence, such as a pipeline configuration, a test report or a ticket, and each stream was scored at the level whose basics were met, not at the level of its most advanced tool. The assessment cost about 80 person-days, the interviewees' time included [@base-handbook-2-6].
+Two product security specialists and an external facilitator interviewed 38 people over four weeks, from 8 April to 3 May 2024: engineering managers, developers from every team, platform engineers, the product owners of checkout and loyalty, and the incident manager [@base-handbook-2-6]. Every positive answer needed one example of evidence, such as a pipeline configuration, a test report or a ticket, and each stream was scored at the level whose basics were met, not at the level of its most advanced tool [@base-handbook-2-2]. The assessment cost about 80 person-days, the interviewees' time included [@base-handbook-2-6].
 
 The baseline of the checkout delivery system used a different method. It traced every path by which a change can reach production, from an engineer's commit to a running pod, and recorded who controls each step [@base-handbook-1-6]. Its threat model is the companion of this document. Where the two methods disagreed, the baseline won, because it was checked against the systems themselves. For example, secret management was scored from the 14 long-lived cloud credentials the baseline found, and not from the interviews, which described a secrets manager that the pipelines did not use.
 
@@ -50,7 +50,7 @@ The three options for building the plan were adopting the activities most common
 
 # Baseline Architecture {#sec-baseline}
 
-The product line averaged 1.1 across SAMM streams. It reached level 2 in secure deployment and security testing, where the platform team had invested, and stayed below level 1 in threat assessment, security requirements and defect management [@base-handbook-2-6]. The scores hide a dependency: security tests existed, but none was derived from a requirement or a threat, so the strongest practice rested on the weakest ones.
+The product line averaged 1.1 across SAMM streams. It reached level 2 in secure deployment and security testing, where the platform team had invested, and stayed below level 1 in threat assessment, security requirements and defect management [@base-handbook-2-6]. The scores hide a dependency: security tests existed, but none was derived from a requirement or a threat, so the strongest practice rested on the weakest ones [@base-handbook-2-2].
 
 The delivery baseline showed the same pattern in the checkout's own system [@base-handbook-1-6]:
 
@@ -69,25 +69,25 @@ The target is the product line at the end of the 18-month plan, on 31 December 2
 
 # SAMM Results and Targets {#sec-samm-result}
 
-Targets were set for nine streams: level 2 for most of them, and level 3 for the build process because the payment service runs on it [@base-handbook-2-6]. Level 3 was not set anywhere else. The assessment recorded 22 stream-level gaps across these streams and the other practices [@base-handbook-2-6]; the table shows only the target streams.
+Targets were set for nine streams: level 2 for most of them, and level 3 for the build process, because the payment service's build needs provenance that cannot be forged [@base-handbook-2-6]. Level 3 was not set anywhere else. Between the nine streams and their targets the assessment counted 22 stream-level gaps, each an activity of a target level that was not yet in place [@base-handbook-2-4]. The other streams keep their current level for this plan.
 
 | Practice | Stream | Baseline | Target | Reason for the target | Blocks |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| Strategy and metrics | Measure and improve | 0.5 | 2 | The board's question needs measures that are reviewed | B-21 |
-| Policy and compliance | Policy and standards | 0.5 | 2 | SSDF attestation; the wiki policy is not enforced | B-07, B-08 |
-| Education and guidance | Organization and culture | 0.5 | 2 | Four specialists cannot reach 16 teams | B-02, B-22 |
-| Threat assessment | Threat modeling | 0.5 | 2 | Changes to payment paths are not modelled | B-04, B-20 |
-| Security requirements | Software requirements | 0.5 | 2 | Tests have nothing to be derived from | B-05 |
-| Secure build | Build process | 1 | 3 | The payment service; no provenance | B-11, B-14, B-15 |
-| Secure build | Software dependencies | 1 | 2 | No SBOM; public registries used directly | B-10, B-16 |
-| Secure deployment | Secret management | 1 | 2 | 14 long-lived credentials to production | B-13, B-14 |
-| Defect management | Defect tracking | 0.5 | 2 | Median 31 days; findings spread across tools | B-06, B-09 |
+| Strategy and metrics | Measure and improve | 0.5 | 2 | The board's question needs measures that are reviewed | B-06, B-20 |
+| Policy and compliance | Policy and standards | 0.5 | 2 | SSDF attestation; the wiki policy is not enforced | B-07, B-15 |
+| Education and guidance | Organization and culture | 0.5 | 2 | Four specialists cannot reach 16 teams | B-02, B-23 |
+| Threat assessment | Threat modeling | 0.5 | 2 | Changes to payment paths are not modelled | B-03, B-19 |
+| Security requirements | Software requirements | 0.5 | 2 | Tests have nothing to be derived from | B-04 |
+| Secure build | Build process | 1 | 3 | The payment service; no provenance | B-10, B-13, B-14 |
+| Secure build | Software dependencies | 1 | 2 | No SBOM; public registries used directly | B-09, B-15 |
+| Secure deployment | Secret management | 1.5 | 2 | 14 long-lived credentials to production | B-12, B-13, B-21 |
+| Defect management | Defect tracking | 0.5 | 2 | Median 34 days for critical findings; findings spread across tools | B-05, B-08 |
 
 : Baseline and target per SAMM stream (scores per stream are illustrative) {#tbl-samm}
 
-No target was met at the baseline. Security testing was left at level 2. Adding test types before tests can be derived from requirements and threats would only produce more findings that nobody owns [@base-handbook-2-6].
+No target was met at the baseline. Security testing was left at level 2. Adding test types before tests can be derived from requirements and threats would only produce more findings that nobody owns [@base-handbook-2-2].
 
-The secure deployment practice scored 2 overall. Deployment automation scored high: 120 deployments a week through one pipeline [@base-handbook-1-6]. Secret management scored 1. The practice score is an average of the two streams, and it hid the credentials that the threat model ranks first.
+The secure deployment practice scored 2 overall [@base-handbook-2-6]. The deployment process stream scored 2.5: every service deploys through an automated process with approvals, but nothing verifies the integrity of what is deployed, so level 3 was not met. Secret management scored 1.5: secrets are kept out of code and injected by the pipeline, but they are long-lived and never rotated [@base-handbook-1-6]. The practice score is the average of the two streams, and it hid the credentials that the threat model ranks first.
 
 # Gap Matrices {#sec-gap_matrix}
 
@@ -101,9 +101,31 @@ The secure deployment practice scored 2 overall. Deployment automation scored hi
 
 Two blocks carry over unchanged. The shared service template already provides authentication and structured logging. Security testing in the pipelines already runs; it changes only when requirements give it something to test against.
 
-The dependencies set the order. Federation (B-14) comes before the long-lived credentials (B-13) and the shared runners (B-18) can be removed. Branch and workflow protection (B-17) comes before provenance (B-11), because provenance signed by a build that anyone can edit proves only that the build ran. Findings in one place (B-09) come before remediation targets (B-06), because a target cannot be measured without them. Threat assessment and requirements need the inventory with risk tiers (B-20) to know which services need them.
+The dependencies set the order. Federation (B-13) comes before the long-lived credentials (B-12) can be retired, and ephemeral runners (B-14) before the shared runners (B-17) can be removed. Branch and workflow protection (B-16) comes before provenance (B-10), because provenance from a build that anyone can edit proves only that the build ran. Provenance also needs signing keys that no build step can read: at the baseline the only keys in pipelines were registry push keys, and nothing was signed. The legacy image registry accepts only static push keys, so it is replaced by a registry that accepts federated pushes (B-21) before SBOMs are stored with images. Findings in one place (B-08) come before remediation targets (B-05), because a target cannot be measured without them. Threat assessment and requirements need the champions (B-02) and the inventory with risk tiers (B-19) to know which services need them.
 
-The SSDF view comes from the same blocks [@base-ssdf]. B-17 answers PS.1 (protect all forms of code). B-10 and B-11 answer PS.2 and PS.3 (release integrity and provenance data for each release). B-14, B-15 and B-18 answer PO.5 (secure development environments). B-16 answers PW.4 (reuse well-secured software). B-06 and B-09 answer RV.1 and RV.2. The partner receives a dated plan of action for each SSDF task that is not yet met, instead of an attestation with exceptions [@base-handbook-2-6].
+## Plan of action for the SSDF attestation {#sec-ssdf}
+
+The loyalty platform builds and deploys on the same pipeline platform and registries as the checkout, so the same blocks close its SSDF gaps [@base-ssdf]. The partner receives this table, with a date for each practice not yet met, instead of an attestation with exceptions [@base-handbook-2-6].
+
+| SSDF practice | Status at the baseline | Blocks | Planned by |
+| :--- | :--- | :--- | :--- |
+| PO.1 Define security requirements | Not met | B-04 | June 2025 |
+| PO.2 Roles, responsibilities and training | Not met | B-02, B-06, B-23 | December 2024 |
+| PO.3 Supporting toolchains | Partly met | B-08, B-15 | June 2025 |
+| PO.5 Secure development environments | Not met | B-13, B-14, B-17 | September 2024 |
+| PS.1 Protect all forms of code | Partly met | B-16 | December 2024 |
+| PS.2 Release integrity verification | Not met | B-10 | December 2025 |
+| PS.3 Archive and protect each release, with provenance data (PS.3.2) | Not met | B-09, B-10 | December 2025 |
+| PW.1 Design to meet requirements and mitigate risks | Not met | B-03 | December 2025 |
+| PW.4 Reuse well-secured software | Not met | B-07, B-15 | June 2025 |
+| PW.8 Test executable code | Met | B-18 | — |
+| RV.1 Identify and confirm vulnerabilities | Partly met | B-08 | March 2025 |
+| RV.2 Assess, prioritize and remediate | Not met | B-05 | March 2025 |
+| RV.3 Analyze root causes | Not met | None yet | Reassessment, January 2026 |
+
+: SSDF practices, the blocks that close them and the planned dates {#tbl-ssdf}
+
+RV.3 has no block: root-cause analysis of recurring findings needs the findings in one place first, and the steering group decides at the reassessment whether it becomes a work package [@base-assumptions].
 
 # Stakeholder Concerns and Impact {#sec-impact}
 
@@ -111,15 +133,15 @@ The checkout engineering managers asked that no control slow the 120 weekly depl
 
 The head of platform engineering asked who owns the work. The platform team owns the blocks of WP-01, WP-02, WP-06 and WP-07. The fifth product security specialist works with platform engineering on them, instead of reviewing teams' code.
 
-Team leads were cautious about champions without protected time. Managers agree each champion's ten percent before the champion is named, and the champions' time is part of the budget [@base-handbook-2-6].
+Team leads were cautious about champions without protected time. Managers agree each champion's ten percent before the champion is named [@base-handbook-2-5], and the champions' time is part of the budget [@base-handbook-2-6].
 
-The loyalty platform owner needs dates for the partner. The SSDF tasks of PS.2 and PS.3 close last, in the third phase, so the plan of action shows that date.
+The loyalty platform owner needs dates for the partner. PS.2 and PS.3 close last, in the third phase: provenance starts with the checkout's payment path and reaches loyalty images by December 2025.
 
 # Transition and Next Steps {#sec-next_steps}
 
-The 18-month plan costs about 1.1 million euros of the 1.2 million budget, people time included. The money pays for the fifth specialist, the champions' protected time, platform engineering for the security defaults and a training platform [@base-handbook-2-6]. The checkout's remediation of its delivery threats is funded from the same plan and not on top of it.
+The 18-month plan costs about 1.1 million euros of the 1.2 million budget, people time included. The money pays for the fifth specialist, the champions' protected time, platform engineering for the security defaults and a training platform [@base-handbook-2-6]. The checkout's delivery controls, about 0.6 million euros in the threat model, are funded inside this plan, not on top of it [@base-assumptions].
 
-The roadmap groups the nine work packages into six initiatives over three phases of six months [@base-handbook-2-6]:
+The roadmap groups the nine work packages into six initiatives over three phases of six months [@base-handbook-2-4]:
 
 1. inventory and risk tiers (WP-08);
 2. platform security defaults (WP-01, WP-02, WP-06, WP-07);
@@ -128,9 +150,9 @@ The roadmap groups the nine work packages into six initiatives over three phases
 5. champions and training (WP-03);
 6. measurement (WP-09).
 
-Federation and protection start first because the threat model ranks them first. Threat assessment starts in the second phase, once the champions exist to run it.
+Federation and protection start first because the threat model ranks them first. Threat assessment starts in the second phase, once the champions named in the first phase can run it.
 
-The steering group will review four measures each quarter [@base-handbook-2-6]:
+The existing engineering steering group, chaired by the chief technology officer, will review four measures each quarter [@base-handbook-2-4]:
 
 - the assessed SAMM score of each target stream;
 - the share of services on the paved road;

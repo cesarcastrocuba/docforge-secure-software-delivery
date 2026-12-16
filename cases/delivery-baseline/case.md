@@ -67,7 +67,7 @@ control, and what should the programme fix first with a fixed budget and without
 | No standing keys to production | Pipeline identities without a short-lived federated credential | 14 *(handbook 1.6)* | 0 |
 | Every path reviewed | Repositories with branch and workflow protection | 27 of 40 *(handbook 1.6)* | 40 of 40 |
 | Know what was shipped | Production artefacts with provenance | None *(handbook 1.6)* | All of checkout |
-| Fix fast | Median days to fix a critical dependency vulnerability | 31 *(handbook 1.6)* | Under 10 *(assumed)* |
+| Fix fast | Median days to fix a critical dependency vulnerability in checkout production | 31 *(handbook 1.6)* | Under 10 *(assumed)* |
 | Practices at target | SAMM targets met | 0 of 9 | 9 of 9 *(handbook 2.6)* |
 
 ## 6. Scope
@@ -141,6 +141,6 @@ acquired chain's 15 repositories had never been counted *(handbook 23.6)*.
 
 ## Provenance
 
-The figures come from Sections 1.2, 1.6, 2.6 and 23.6 of the *Secure Software Delivery
-Handbook* v1.0.0. The acquired chain and its closing date of 1 November 2024 are those of
+The figures come from Sections 1.2, 1.6, 2.2, 2.4, 2.5, 2.6 and 23.6 of the *Secure Software
+Delivery Handbook* v1.0.0. The acquired chain and its closing date of 1 November 2024 are those of
 the enterprise architecture and security architecture cases.
