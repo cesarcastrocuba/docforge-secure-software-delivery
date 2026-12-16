@@ -1,0 +1,5 @@
+summary: "The commerce product line's development practices against risk-based SAMM targets, with the checkout delivery baseline, as building blocks to develop or retire."
+section: "2.6, 1.6"
+shows:
+  - "A TOGAF gap analysis generated from a CSV of building blocks"
+  - "SAMM practice scores and targets as the reason for each gap"

@@ -4,6 +4,6 @@
 #
 # Each entry leaves this list when a case here uses it.
 pending:
-  document_types: [control-matrix, security-requirements, threat-model, detection-spec, ir-playbook, exercise-plan, incident-report, disclosure-policy]
-  diagram_types: [sequence, attack-tree, coverage-matrix, dataflow, incident-timeline, swimlane, units]
-  styles: [classic, outline]
+  document_types: [control-matrix, security-requirements, detection-spec, ir-playbook, exercise-plan, incident-report, disclosure-policy]
+  diagram_types: [sequence, incident-timeline, units]
+  styles: [outline]

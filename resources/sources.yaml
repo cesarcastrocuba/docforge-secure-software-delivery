@@ -1,1 +1,56 @@
 sources:
+  - id: base-handbook
+    title: "Secure Software Delivery Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/tag/v1.0.0"
+  - id: base-handbook-1-2
+    title: "Secure Software Delivery Handbook, Section 1.2: The delivery system as an attack surface"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch01-secure-software-delivery-foundations.qmd"
+  - id: base-handbook-1-6
+    title: "Secure Software Delivery Handbook, Section 1.6: Baseline of the checkout delivery system"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch01-secure-software-delivery-foundations.qmd"
+  - id: base-handbook-2-6
+    title: "Secure Software Delivery Handbook, Section 2.6: From SAMM assessment to an 18-month plan"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
+  - id: base-handbook-2-2
+    title: "Secure Software Delivery Handbook, Section 2.2: OWASP SAMM"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
+  - id: base-handbook-2-4
+    title: "Secure Software Delivery Handbook, Section 2.4: Building the programme roadmap"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
+  - id: base-handbook-2-5
+    title: "Secure Software Delivery Handbook, Section 2.5: Security champions and enablement"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
+  - id: base-handbook-23-6
+    title: "Secure Software Delivery Handbook, Section 23.6: Two years of the programme in numbers"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch23-measuring-and-scaling-secure-delivery.qmd"
+  - id: base-samm
+    title: "OWASP Software Assurance Maturity Model (SAMM) v2"
+    publisher: "OWASP Foundation"
+    date: "2026-12-16"
+    url: "https://owaspsamm.org/model/"
+  - id: base-ssdf
+    title: "NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1"
+    publisher: "National Institute of Standards and Technology"
+    date: "2022-02-03"
+    url: "https://csrc.nist.gov/pubs/sp/800/218/final"
+  - id: base-assumptions
+    title: "Delivery baseline case: illustrative assumptions (cases/delivery-baseline/assumptions.yaml)"
+    publisher: "DocForge secure software delivery examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/delivery-baseline/assumptions.yaml"

@@ -1,0 +1,29 @@
+{
+  "index.html": [
+    "README.md",
+    "cases/delivery-baseline"
+  ],
+  "site/delivery-baseline/deck.html": [
+    "cases/delivery-baseline/deck"
+  ],
+  "site/delivery-baseline/gap-analysis.html": [
+    "cases/delivery-baseline/gap-analysis"
+  ],
+  "site/delivery-baseline/index.html": [
+    "cases/delivery-baseline"
+  ],
+  "site/delivery-baseline/roadmap.html": [
+    "cases/delivery-baseline/roadmap"
+  ],
+  "site/delivery-baseline/threat-model.html": [
+    "cases/delivery-baseline/threat-model"
+  ],
+  "site/overview.html": [
+    "README.md",
+    "cases/delivery-baseline"
+  ],
+  "site/types.html": [
+    "README.md",
+    "cases/delivery-baseline"
+  ]
+}
