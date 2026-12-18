@@ -3,7 +3,9 @@
 # nor listed here, and when a covered type stays listed.
 #
 # Each entry leaves this list when a case here uses it.
+# mindmap arrived with DocForge 0.10.0 for the learning pack's study pages; no case of
+# this repository draws one.
 pending:
   document_types: []
-  diagram_types: []
+  diagram_types: [mindmap]
   styles: []
