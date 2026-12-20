@@ -1,0 +1,49 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: open-model-search
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group as the reference retailer; about 180,000 products on the website, about 40,000 of them listed by about 600 marketplace sellers; about 1.4 million searches a day; about 11 percent of searches returned nothing with keyword search"
+    used_in: [case, adr, security-requirements, control-matrix, deck]
+    why: "The handbook names the three open models and the marketplace interface, not the catalogue or search volumes."
+    status: proposed
+  - id: calendar
+    value: "ADR 0001 accepted 16 January 2026; abuse case session in February 2026 with eight abuse cases; security requirements 1.0.0 on 6 March 2026, 1.1.0 on 8 May 2026 and 1.1.1 on 15 May 2026 with exception EX-01 until 31 December 2026; canary with 5 percent of traffic from 13 April 2026; hidden-term finding 22 April 2026; all traffic from 18 May 2026; candidate upgrade blocked by the gate 3 June 2026; control matrix 12 June 2026; presentation to the product security council 10 July 2026"
+    used_in: [case, adr, security-requirements, control-matrix, deck]
+    why: "The handbook gives no dates for product use of the model."
+    status: proposed
+  - id: design
+    value: "hybrid ranking that blends the keyword score with vector similarity; the embedding model is an open model under the Apache 2.0 licence, already in the registry as the search-embeddings model of internal tools; its licence reviewed at admission; a model change is a configuration change reviewed by two engineers; served on the platform's inference nodes without network egress; the query service loads only the registry entry pinned by SHA-256 in its release configuration; queries capped at 256 tokens; descriptions embedded up to their first 200 tokens; at most three listings per seller in the top ten, enforced by the ranking service from 15 May 2026; p95 latency budget 150 ms; keyword-only results when the model service fails or exceeds its budget; the product index is rebuilt nightly and updated within 15 minutes of a listing change"
+    used_in: [case, adr, security-requirements, control-matrix, deck]
+    why: "The handbook describes registries and pinning in general, not the search design."
+    status: proposed
+  - id: eval-suite
+    value: "the evaluation suite: about 4,000 judged queries for relevance, about 300 adversarial cases (hidden text, invisible characters, repeated popular terms, misleading titles, oversized descriptions), and a gate that a candidate must not lower relevance by more than 1 percent or let more than 2 percent of adversarial listings into the top ten; adversarial cases grew to about 520 after the April finding; it runs on any change to the model, the index pipeline or the ranking blend"
+    used_in: [adr, security-requirements, control-matrix, deck]
+    why: "The handbook recommends evaluation before approval, not this suite."
+    status: proposed
+  - id: hidden-terms
+    value: "on 22 April 2026 merchandising found 212 listings from three marketplace sellers in the top ten for popular unrelated queries; each description opened with a block of popular search terms hidden by styling, inside the model's input window, with zero-width characters breaking the terms so the seller portal's term check missed them; the listings came through the marketplace listings API, which bypasses the portal; keyword search had ranked them low because its field weights favoured titles; the listings were suppressed the same day and the sellers warned under the marketplace rules; indexing now strips hidden and invisible text and caps the description length embedded; the same check run over the whole catalogue found hidden term blocks in about 1,100 more listings from 41 sellers that had not reached a top ten, all cleaned by 30 April; registry write access limited to two data science maintainers with a second maintainer's approval for every new entry; the model's publisher does not sign releases, so the registry's admission service is to sign entries after scanning"
+    used_in: [case, security-requirements, control-matrix, deck]
+    why: "The handbook describes no incident in search; the case adds one to show index poisoning by seller text."
+    status: proposed
+  - id: upgrade-blocked
+    value: "on 3 June 2026 a candidate model version improved relevance by about 4 percent but let 61 percent of the adversarial listings back into the top ten; the gate blocked it; data science is testing it with the description cap applied"
+    used_in: [case, control-matrix, deck]
+    why: "The handbook says a model change can change behaviour without a code change; the event is the case's."
+    status: proposed
+  - id: query-logs
+    value: "query logs kept 90 days with the customer identifier replaced by a session pseudonym, for relevance analysis only; the queries are not used for training; about 0.3 percent of queries contain an email address, phone number or order number, which logging masks; queries can also hold names"
+    used_in: [adr, security-requirements, control-matrix]
+    why: "The handbook does not describe search logs."
+    status: proposed
+  - id: outcomes
+    value: "searches with no result fell from about 11 percent to about 3 percent; the weekly audit of top-ten results for the 500 most popular queries found no hidden-text listing after 18 May; serving cost about 6,500 euros a month; data science wants to fine-tune on click data during 2026"
+    used_in: [case, adr, deck]
+    why: "The handbook gives no results for product search."
+    status: proposed
+  - id: control-status
+    value: "the SSDF and SP 800-218A task statuses of the search model pipeline in June 2026, their owners, evidence and the gaps (signatures for model files, monitoring of the experiment environment, data integrity for a future fine-tune, a red-team pass by the external tester) and their dates"
+    used_in: [control-matrix, deck]
+    why: "The handbook gives the practices, not their status at the retailer."
+    status: proposed

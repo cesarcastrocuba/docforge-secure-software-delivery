@@ -1,0 +1,6 @@
+summary: "Which tasks of the SSDF and of its profile for AI models, NIST SP 800-218A, the search model pipeline meets a month after going to all traffic, and what is left."
+section: "10.5, 14.1"
+shows:
+  - "A control matrix against NIST SP 800-218A, with the tasks the profile adds for AI models"
+  - "A coverage matrix of the OWASP risks for LLM applications that apply to an embedding model"
+  - "Gaps with owners and dates: model signing, the experiment environment, data for a future fine-tune"

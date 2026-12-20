@@ -1,0 +1,6 @@
+summary: "The security requirements of semantic product search traced to ASVS 5.0.0: model source and pinning, the evaluation gate, hidden seller text, resource limits and query logs, and what the April finding added."
+section: "10.5, 3.2"
+shows:
+  - "Model supply chain requirements expressed through the ASVS dependency and component requirements"
+  - "Abuse cases by marketplace sellers turned into indexing and ranking requirements"
+  - "Requirements and gaps generated from a CSV file"

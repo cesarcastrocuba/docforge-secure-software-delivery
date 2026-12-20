@@ -1,0 +1,5 @@
+summary: "Why product search serves the registry's open embedding model itself, pinned by checksum and released only through an evaluation gate, rather than calling a provider's embedding service or fine-tuning its own model."
+section: "10.5"
+shows:
+  - "MADR for a model dependency: source, format, pinning, licence and evaluation as decision drivers"
+  - "A sequence diagram of how a model version reaches production through the gate"
