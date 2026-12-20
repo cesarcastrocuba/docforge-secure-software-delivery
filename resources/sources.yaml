@@ -354,3 +354,43 @@ sources:
     publisher: "DocForge secure software delivery examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/coding-agent/assumptions.yaml"
+  - id: srch-handbook
+    title: "Secure Software Delivery Handbook, release v1.1.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/tag/v1.1.0"
+  - id: srch-handbook-3-2
+    title: "Secure Software Delivery Handbook, Section 3.2: Requirements in the backlog and the definition of done"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.1.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd"
+  - id: srch-handbook-10-5
+    title: "Secure Software Delivery Handbook, Section 10.5: The model and dataset supply chain"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.1.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd"
+  - id: srch-handbook-14-1
+    title: "Secure Software Delivery Handbook, Section 14.1: SBOM formats"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.1.0/manuscript/chapters/ch14-sbom-vex-and-transparency.qmd"
+  - id: srch-sp800-218a
+    title: "NIST SP 800-218A: Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile"
+    publisher: "National Institute of Standards and Technology"
+    date: "2024-07-26"
+    url: "https://doi.org/10.6028/NIST.SP.800-218A"
+  - id: srch-owasp-llm
+    title: "OWASP Top 10 for LLM Applications 2025"
+    publisher: "OWASP GenAI Security Project"
+    date: "2024-11-18"
+    url: "https://genai.owasp.org/llm-top-10/"
+  - id: srch-asvs
+    title: "OWASP Application Security Verification Standard 5.0.0"
+    publisher: "OWASP Foundation"
+    date: "2025-05-30"
+    url: "https://github.com/OWASP/ASVS/tree/master/5.0"
+  - id: srch-assumptions
+    title: "Open model in product search case: assumptions"
+    publisher: "DocForge secure software delivery examples"
+    date: "2026-12-20"
+    url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/open-model-search/assumptions.yaml"

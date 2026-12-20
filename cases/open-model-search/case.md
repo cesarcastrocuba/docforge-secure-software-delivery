@@ -1,0 +1,125 @@
+---
+title: An open model in product search
+summary: The search team moves product search onto the open embedding model from the internal model registry, pinned by checksum and gated by an evaluation suite; in the canary, marketplace listings stuffed with hidden query terms climb the rankings, and the gate later stops a model upgrade that would have let them back.
+source:
+  title: Secure Software Delivery Handbook (release v1.1.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.1.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd
+  section: "10.5"
+---
+# An open model in product search
+
+This is the brief the search team and product security work from. Facts marked
+*(handbook 10.5)* or similar come from the section of the *Secure Software Delivery
+Handbook* named in brackets; figures marked *(assumed)* are illustrative and listed in
+`assumptions.yaml`.
+
+## 1. Enterprise and background
+
+Quillmere Retail Group's data science team already uses three open models in internal
+tools: one for product description generation, one for search embeddings and one for
+classifying customer messages. The platform team runs an internal model registry that
+accepts only safetensors files, with checksums recorded in a machine learning bill of
+materials *(handbook 10.5)*. When the order service opened an interface to marketplace partners, its requirements were
+reviewed with product security *(handbook 3.2)*. About 600 marketplace sellers now list
+about 40,000 of the 180,000 products on the website, through the seller portal or a
+marketplace listings API *(assumed)*.
+
+Product search still matches keywords. Customers who type "something warm for a toddler"
+or a misspelt brand find little, and about 11 percent of searches return nothing
+*(assumed)*.
+
+## 2. Business context and drivers
+
+- **Search that understands.** The search team wants semantic search: queries and products
+  turned into vectors by the embedding model and matched by meaning, blended with the
+  keyword score *(assumed)*.
+- **The first open model facing customers.** Until now the open models served staff tools.
+  A model in product search runs on every customer query and ranks text that sellers write
+  *(assumed)*.
+- **Models are dependencies.** A model replaced in a registry, or a fine-tuned model built
+  from an unapproved base, can change product behaviour without any code change
+  *(handbook 10.5)*; so can a new version adopted without evaluation *(assumed)*.
+
+## 3. Current state
+
+| Area | Before the change |
+| --- | --- |
+| Model registry | Safetensors only, checksums in the ML-BOM *(handbook 10.5)* |
+| Embedding model | Used in internal tools; no product use *(handbook 10.5)* |
+| Search | Keyword engine; about 1.4 million searches a day *(assumed)* |
+| Marketplace listings | Seller-written titles and descriptions, checked for prohibited products, not for ranking abuse *(assumed)* |
+| Model changes | Data science updates registry entries; no gate on product use *(assumed)* |
+
+## 4. The problem
+
+*How can an open model rank what customers see, when sellers write part of the text it
+reads, and a new version of the model can change every ranking without a line of code
+changing?*
+
+## 5. Objectives and success measures
+
+| Objective | Measure | Target |
+| --- | --- | --- |
+| Better search | Searches with no result | Below 4 percent *(assumed)* |
+| Known model | Model files in production that are not the registry's pinned version | None |
+| Gated change | Model, index or ranking changes released without passing the evaluation suite | None |
+| Fair ranking | Listings that reach the top ten for unrelated queries through hidden text | None found by the weekly audit *(assumed)* |
+| Availability | Search when the model service fails | Keyword results, never an error page |
+
+## 6. Scope
+
+In scope: the embedding model and its registry entry, the indexing pipeline, the query
+service, the evaluation suite and the release gate. Out of scope: the keyword engine itself,
+recommendations and the internal tools that use the other two open models.
+
+## 7. Stakeholders
+
+| Stakeholder | Interest |
+| --- | --- |
+| Head of search | Owns the feature and its relevance |
+| Data science | Model choice, evaluation, upgrades |
+| Platform team | Model registry, serving, pipeline gate |
+| Product security | Requirements, decision review, control matrix |
+| Marketplace team | Seller rules and enforcement |
+| Data protection officer | Query logs |
+
+## 8. What is asked of the team
+
+1. An **architecture decision record** on where the model comes from and how it is pinned.
+2. **Security requirements** for semantic search.
+3. A **control matrix** against the SSDF profile for AI models, NIST SP 800-218A.
+4. A **presentation** of the rollout to the product security council.
+
+## How the documents answer the brief
+
+| Document | Answers |
+| --- | --- |
+| Architecture decision record 0001 | Request 1 |
+| Security requirements | Request 2 |
+| Control matrix | Request 3 |
+| Presentation | Request 4 |
+
+## Trade-offs accepted
+
+The team chose to serve the registry's open model itself, pinned by checksum, over an
+embedding service from a model provider, which would send every query outside the
+retailer, and over fine-tuning its own model on click data, which would need controls on
+training data that do not exist yet *(assumed)*. The handbook lists those controls
+*(handbook 10.5)*. The cost is serving the model and
+evaluating every change in-house.
+
+## Epilogue: what happened
+
+This section is written after the fact; the brief above is what the team started from.
+The canary started on 13 April 2026 with 5 percent of traffic. On 22 April, nine days in, merchandising
+found 212 listings from three marketplace sellers in the top ten for popular queries they
+had nothing to do with: their descriptions carried long hidden lists of search terms. The
+team removed hidden text at indexing, added the listings as adversarial cases to the
+evaluation suite and went to all traffic on 18 May. On 3 June the gate stopped a candidate
+model upgrade that improved relevance but let most of those cases back into the top ten.
+Searches with no result fell to about 3 percent *(assumed)*.
+
+## Provenance
+
+The facts come from Sections 3.2, 10.5 and 14.1 of the *Secure Software Delivery Handbook*
+v1.1.0, NIST SP 800-218A and OWASP ASVS 5.0.0; the rest is listed in `assumptions.yaml`.
