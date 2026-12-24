@@ -8,9 +8,9 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the handbook leaves the retailer unnamed."
     status: proposed
   - id: calendar
-    value: "plan 1.0.0 on 22 March 2024; waves from April to September 2024 (wave 1 April, wave 2 May to June, wave 3 July, wave 4 August, wave 5 September); acceptance on 11 October 2024; sale freeze from mid-November; gift card import in early January 2025; plan 1.2.0 and detection 1.0.0 on 24 January 2025; detection 1.1.0 on 14 March 2025 after validation on 7 March; purple team in the first half of 2025; presentation 11 July 2025. The baseline case groups the same work in its own work packages WP-01 and WP-02 on a different calendar."
-    used_in: [migration-plan, detection-spec, deck]
-    why: "The handbook gives two quarters, three months after completion, four days and the year after, not dates."
+    value: "plan 1.0.0 on 22 March 2024; waves from April to September 2024 (wave 1 April, wave 2 May to June, wave 3 July, wave 4 August, wave 5 September); acceptance on 11 October 2024; sale freeze from mid-November; the three legacy-registry credentials revoked on 14 November 2024; gift card import on 13 January 2025, found on 17 January; plan 1.2.0 and detection 1.0.0 on 24 January 2025; detection 1.1.0 on 14 March 2025 after validation on 7 March; purple team in May 2025; presentation 11 July 2025. The baseline case's roadmap carries the same work in its packages WP-01 (runners and federation) and WP-02 (rulesets), and the new image registry in WP-06."
+    used_in: [case, migration-plan, detection-spec, deck]
+    why: "The handbook gives two quarters, three months after completion, four days and the year after, not dates. It says that no long-lived cloud credential remained at the end (15.6) and that three remained for a legacy registry until the following quarter (15.3); the case accepts the plan with those three as an exception."
     status: proposed
   - id: workloads
     value: "the nine platform components WL-01 to WL-09, their 7 R strategies, waves, dependencies and complexity; six platform administrators"
@@ -23,7 +23,7 @@ assumptions:
     why: "The handbook says the stages ran with no outage, and names runner groups, egress controls, environment protection rules and the workflow linter (15.2 to 15.4), not how each was cut over or reversed."
     status: proposed
   - id: detection
-    value: "detection DET-0107, its event selection and action names, the coverage comparison and the bypass-team membership check, the Sigma rule, a few alerts a month, the companion hour-without-events rule, that it replaces the wave 1 ruleset alert, the fourteen validation cases and their dates, the response steps including the full secret scan and workflow review of imported repositories, and the playbook for a compromised delivery platform account"
+    value: "detection DET-0107, its event selection and action names, the coverage comparison and the bypass-team membership check, the Sigma rule, a few alerts a month, the companion hour-without-events rule, that it replaces the wave 1 ruleset alert, the fifteen validation cases and their dates, the response steps including the full secret scan and workflow review of imported repositories, and the playbook for a compromised delivery platform account"
     used_in: [migration-plan, detection-spec, deck]
     why: "The handbook recommends alerts on ruleset and administrator changes (15.4.5) and reports the four-day gap, not a detection."
     status: proposed

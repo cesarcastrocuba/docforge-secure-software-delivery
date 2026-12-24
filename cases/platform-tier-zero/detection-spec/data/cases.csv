@@ -13,3 +13,4 @@ C-11,A new ruleset is switched from evaluate to active mode,no-alert,pass,2025-0
 C-12,A repository is renamed to a name on the ruleset's exclusion list,alert,pass,2025-03-07
 C-13,An account is added to the team that is the bypass actor of the workflow-file ruleset,alert,pass,2025-03-07
 C-14,The test organization's audit stream is paused for one hour during working hours (companion rule),alert,pass,2025-03-07
+C-15,The required approval is removed from the default-branch ruleset while the ruleset stays active,alert,pass,2025-03-07

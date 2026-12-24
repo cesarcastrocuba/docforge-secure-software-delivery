@@ -80,19 +80,19 @@ Kicker: The order
 - Privileged administrators; audit log; read-only job token
 - Organization rulesets on branches and workflow files
 - Pull request builds without secrets; ephemeral runner groups
-- Federated roles replace the 14 cloud keys
+- Federated roles replace stored cloud keys
 - Remaining secrets to an external manager
 
 Source: [@plat-handbook, Section 15.6]
 
 Note:
-Federated roles name the repository, the protected branch, the workflow and the environment, so they could only come after branches were protected.
+Federated roles name the repository, the protected branch, the workflow and the environment, so they could only come after branches were protected. Eleven of the 14 keys were replaced this way in August and September.
 
 ---
 
 <!-- layout: cards -->
 Kicker: Results
-# Every acceptance criterion held, and delivery never stopped
+# Four of five criteria held at acceptance, the fifth a month later
 
 ## Cost
 - About 110 platform days
@@ -104,12 +104,12 @@ Kicker: Results
 
 ## Controls
 - Rulesets on all 40 repositories
-- No long-lived cloud keys
+- Last cloud keys gone in November
 
 Source: [@plat-handbook, Section 15.6]
 
 Note:
-All runners are ephemeral, pull request builds have no secrets, and security operations receives the platform's audit log.
+All runners are ephemeral, pull request builds have no secrets, and security operations receives the platform's audit log. The late criterion was the cloud keys: in October three of the 14 were still needed by a legacy image registry that accepts only static keys. They were accepted as an exception for five weeks and revoked on 14 November.
 
 ---
 

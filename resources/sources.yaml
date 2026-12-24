@@ -199,6 +199,11 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: plat-handbook-15-5
+    title: "Secure Software Delivery Handbook, Section 15.5: Secrets in pipelines"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
   - id: plat-handbook-15-6
     title: "Secure Software Delivery Handbook, Section 15.6: Hardening the shared build platform"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

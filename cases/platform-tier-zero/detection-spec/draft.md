@@ -32,12 +32,12 @@ document_control:
     - version: "1.1.0"
       date: "2025-03-14"
       author: "Detection engineering"
-      changes: "Fourteen validation cases passed; coverage difference added for repository events and bypass team membership; tightening changes filtered; status stable"
+      changes: "Fifteen validation cases passed; coverage difference added for repository events and bypass team membership; changes to a ruleset's rules added; tightening changes filtered; status stable"
 ---
 
 # Goal {#sec-goal}
 
-Detect, within minutes, any change that leaves a checkout repository outside the organization's protection baseline: a ruleset that is deleted, weakened, switched to evaluate mode or given an exclusion or a bypass actor, and a repository imported or transferred into the organization. The baseline requires pull requests, one independent approval, the baseline workflow checks and no force pushes on default and release branches, and platform approval for workflow and ownership files [@plat-handbook-15-4].
+Detect, within minutes, any change that leaves a checkout repository outside the organization's protection baseline: a ruleset that is deleted, loses one of its rules, is switched to evaluate mode or is given an exclusion or a bypass actor, and a repository imported or transferred into the organization. The baseline requires pull requests, one independent approval, the baseline workflow checks and no force pushes on default and release branches, and platform approval for workflow and ownership files [@plat-handbook-15-4].
 
 <!-- standards -->
 
@@ -51,7 +51,7 @@ Weakening a ruleset is MITRE ATT&CK technique T1562.001, Impair Defenses: Disabl
 
 The platform's audit log streams to the security operations platform [@plat-handbook-15-6]. The detection selects three kinds of event:
 
-1. **Ruleset events**: a ruleset deleted, its enforcement changed, its target or exclusions changed, or a bypass actor added. Changes that only tighten protection (enforcement from evaluate to active, an exclusion removed) are filtered out.
+1. **Ruleset events**: a ruleset deleted, its enforcement, its rules, its target or its exclusions changed, or a bypass actor added. Changes that only tighten protection (enforcement from evaluate to active, an exclusion removed) are filtered out.
 2. **Repository arrivals**: a repository imported from another source control instance, or transferred into the organization from outside it. These always alert, whatever the coverage, because the history they bring was never reviewed here.
 3. **Repository and membership changes that can move coverage**: a repository renamed, its custom properties or its visibility changed, and an account added to a team that is a bypass actor of a ruleset.
 
@@ -93,6 +93,7 @@ detection:
     action:
       - ruleset.delete
       - ruleset.enforcement_change
+      - ruleset.rules_change
       - ruleset.target_change
       - ruleset.exclusion_add
       - ruleset.bypass_actor_add
@@ -121,7 +122,7 @@ The alert carries the actor, the repository or ruleset, the change ticket refere
 
 # Blind Spots and Assumptions {#sec-blind_spots_and_assumptions}
 
-- The detection assumes the audit stream is complete. A gap in the stream is a blind spot; a companion rule on the security operations platform alerts on an hour without platform audit events during working hours (case C-14) [@plat-assumptions].
+- The detection assumes the audit stream is complete. A gap in the stream is a blind spot; a companion rule on the security operations platform alerts on an hour without platform audit events during working hours (case C-14) [@plat-assumptions]. At night and at weekends the platform can be quiet for longer than an hour, so a stream that stops on Friday evening is noticed on Monday morning. The weekly policy check is the second line for that case.
 - The coverage comparison depends on the platform API. If the call fails, the event alerts anyway, marked as not enriched.
 - It does not see protection that never existed outside the organization: a repository on an acquired company's own instance is invisible until it is imported. The acquired systems are inventoried separately.
 - It does not see a long-lived token copied into a workflow, the second half of the gift card gap. Secret scanning on push and the cloud's credential report cover that.
@@ -129,7 +130,7 @@ The alert carries the actor, the repository or ruleset, the change ticket refere
 
 # False Positives {#sec-false_positives}
 
-The common benign event is a planned change by the platform team: a ruleset updated through the platform change process, or an import approved as part of an acquisition. These still alert, because the analyst cannot tell an approved change from an unapproved one without the change record. The alert shows the ticket reference when the event's comment carries one, and the analyst closes it against the change record. Renaming a repository or changing its properties usually leaves coverage as it was; those events are selected but stay silent unless the comparison shows a loss (cases C-07 and C-12). Archiving a repository is not selected (case C-08). Tightening a ruleset is filtered out (case C-11).
+The common benign event is a planned change by the platform team: a ruleset updated through the platform change process, or an import approved as part of an acquisition. These still alert, because the analyst cannot tell an approved change from an unapproved one without the change record. The alert shows the ticket reference when the event's comment carries one, and the analyst closes it against the change record. Renaming a repository or changing its properties usually leaves coverage as it was; those events are selected but stay silent unless the comparison shows a loss (cases C-07 and C-12). Archiving a repository is not selected (case C-08). Switching a ruleset to active mode is filtered out (case C-11). Every change to a ruleset's rules alerts, also one that adds a rule, because the event does not say in which direction the change goes.
 
 # Validation {#sec-validation}
 
