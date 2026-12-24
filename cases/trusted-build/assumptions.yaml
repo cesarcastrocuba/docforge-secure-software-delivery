@@ -23,13 +23,13 @@ assumptions:
     why: "The handbook reports the build times and the order of adoption, not targets set beforehand."
     status: proposed
   - id: platform-team
-    value: "the platform team of eight engineers, who also run the rest of the delivery platform (handbook 15.6); template changes need two reviewers and a release; repositories update their pin through the dependency update tool"
+    value: "the platform team of eight engineers, who also run the rest of the delivery platform (handbook 15.6); template changes need two reviewers and a release; repositories update their pin through the dependency update tool; admission accepts the current template release and the one before it for 30 days; a flawed release is withdrawn from the list of accepted releases at once, its images are found through their provenance and rebuilt, and running workloads are not stopped by the withdrawal"
     used_in: [adr, reference-arch]
     why: "The handbook says the platform team built and maintains the template, not its size or change process."
     status: proposed
   - id: confirmation
-    value: "the four confirmation checks of ADR 0001, including a test build with a malicious step"
-    used_in: [adr]
+    value: "the four confirmation checks of ADR 0001, including a test build with a malicious step; all four passed and were reported to the security design authority on 18 September 2025"
+    used_in: [adr, control-matrix]
     why: "The handbook describes the outcome, not how the decision was confirmed."
     status: proposed
   - id: solution-blocks
@@ -43,7 +43,7 @@ assumptions:
     why: "The handbook describes the threats in prose (13.2, 13.5), not as a rated tree."
     status: proposed
   - id: ssdf-assessment
-    value: "the 17 SSDF tasks in scope and three excluded, their statuses, owners, evidence and CSF 2.0 subcategories; PS.1.1 partial because nothing checks a service's repository against the ruleset exclusion and bypass lists when it moves to the template; the template release of 30 January 2026 with hardening defaults; the gaps PO.4.2, PO.5.2, PS.1.1, PS.3.1, PW.6.1 and PW.6.2 with their treatments and due dates; laptops able to push to a personal registry namespace"
+    value: "the 17 SSDF tasks in scope and three excluded, their statuses, owners, evidence and CSF 2.0 subcategories; PS.1.1 partial because nothing checks a service's repository against the ruleset exclusion and bypass lists when it moves to the template; the template release of 30 January 2026 with hardening defaults; the gaps PO.4.2, PO.5.2, PS.1.1, PS.3.1, PW.6.1 and PW.6.2 with their treatments and due dates; laptops able to push to a personal registry namespace; PO.5.2, PS.1.1 and PS.3.1 also open for the loyalty platform and closed on 31 March 2026, before its SSDF attestation of 17 April"
     used_in: [control-matrix]
     why: "The handbook describes the build path, not an SSDF assessment of it."
     status: proposed

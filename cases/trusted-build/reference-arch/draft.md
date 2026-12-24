@@ -137,7 +137,7 @@ Each building block states a capability; the solution building blocks in @sec-so
 
 # Solution Building Blocks {#sec-solution_building_blocks}
 
-The handbook leaves products open, and so does this document: each solution building block names a kind of product, not a vendor [@tb-assumptions]. The order service's former build path is listed as retired so that a service's conformance can be checked against what it replaces.
+Each solution building block names a kind of product, not a vendor, so that a service can conform with whatever product the platform team runs [@tb-assumptions]. The order service's former build path is listed as retired so that a service's conformance can be checked against what it replaces.
 
 <!-- reference-sbbs -->
 
@@ -200,7 +200,7 @@ Feasibility is rated against the current design, with its controls. The image fr
 
 # Constraints {#sec-constraints}
 
-- Repositories must call a released version of the template by commit hash. Admission accepts only signer identities at released template commits, so a build from a template branch produces images no tier 1 namespace admits.
+- Repositories must call a released version of the template by commit hash. Admission accepts only signer identities at template commits on the list of accepted releases (@sec-governance), so a build from a template branch produces images no tier 1 namespace admits.
 - A build step that needs the network during the build phase is not allowed; downloads move to the fetch step and into the lock file.
 - The template runs only on hosted runners, and no build job may push to the container registry; the provenance job does.
 
@@ -218,4 +218,8 @@ The platform team checks the five criteria when a service moves and every quarte
 
 # Governance {#sec-governance}
 
-The platform team owns the template and the policy generator. A change to either needs two reviewers from the platform team and a release; repositories update their pin through the dependency update tool. The security design authority approves changes to the admission checks and any exception longer than 30 days [@tb-assumptions]. This document is reviewed with each new tier 1 service and at least every six months; the next review is due by 12 June 2026.
+The platform team owns the template and the policy generator. A change to either needs two reviewers from the platform team and a release; repositories update their pin through the dependency update tool.
+
+Each namespace's policy takes its accepted template commits from one list of released versions, which the generator writes. A new release is added to the list before the update tool opens the pull requests that move the pins. The release before it stays accepted for 30 days, so services move at their own pace and an image built the week before can still be redeployed. A release with a security flaw is withdrawn: its commit leaves the list at once, the inventory lists the images whose provenance names it, and those services rebuild on the fixed release. Admission checks new workloads only, so pods already running continue until their replacement is ready; a pod rescheduled in between is refused, which makes the rebuild urgent. If tier 1 capacity is at risk, the two-person break-glass admits a named digest until the rebuild is done [@tb-assumptions].
+
+The security design authority approves changes to the admission checks and any exception longer than 30 days [@tb-assumptions]. This document is reviewed with each new tier 1 service and at least every six months; the next review is due by 12 June 2026.

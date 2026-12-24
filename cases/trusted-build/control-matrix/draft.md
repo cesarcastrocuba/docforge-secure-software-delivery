@@ -55,7 +55,7 @@ The platform team listed the SSDF tasks that the build path touches: 17 of them.
 
 : Evidence behind the statuses {#tbl-sources}
 
-A task is **implemented** when the build path, or the platform and product security teams that own it, perform it for every tier 1 image without action by the service team, and the evidence comes from their own records; **partial** when it covers part of the task or part of the services; **planned** when the work is scheduled but not done. Statuses, owners and evidence are the case's own; the handbook gives the build path, not an SSDF assessment of it [@tb-assumptions].
+A task is **implemented** when the build path, or the platform and product security teams that own it, perform it for every tier 1 image without action by the service team, and the evidence comes from their own records; **partial** when it covers part of the task or part of the services; **planned** when the work is scheduled but not done. Product security checked each status against its evidence before approval [@tb-assumptions].
 
 # Statement of Applicability {#sec-statement_of_applicability}
 
@@ -79,6 +79,8 @@ Eleven of the 17 tasks are implemented. Nine of them are performed by the templa
 
 PO.5.1 includes the caches. During the move, before production enforcement, they were redesigned as content-addressed, integrity-checked caches separated for pull requests, so a pull request build cannot write what a main branch build later reads; level 3 allows no shared writable caches [@tb-handbook-13-6] [@tb-handbook-13-2]. PS.1.1 is partial. Provenance names a repository and a branch, and since January 2025 organization rulesets protect the default branch of every repository unless it is on an explicit exclusion list [@tb-handbook-15-6]. Nobody yet checks that a repository moving to the template is off that list, or who may bypass its rules, and the provenance does not say so either [@tb-assumptions].
 
+The four confirmation checks of ADR 0001 were run before production enforcement and reported to the security design authority on 18 September 2025. The order service's image carried both attestations and the old signing key was revoked. The malicious test step got no identity token and could not change the provenance. Staging refused the image from another repository and the one built on a laptop. Two weeks of normal builds averaged about 8 minutes, against a limit of about 10 [@tb-assumptions].
+
 PO.4.1 was implemented in version 1.0, and the returns namespace showed that a criterion written down is not a criterion enforced. A copy of the order policy that matched only the organization and the template admitted, in staging, an order service image built from another repository's personal branch [@tb-handbook-13-6]. The criteria were right; the copy dropped two of them. Version 1.1 records the fix under PO.4.1: policies come from a generator in which the repository and branch are mandatory, and each policy is tested with images it must refuse.
 
 # Gaps and Treatment {#sec-gaps_and_treatment}
@@ -93,7 +95,7 @@ PO.4.1 was implemented in version 1.0, and the returns namespace showed that a c
 
 : Gaps and treatment {#tbl-treatment}
 
-The treatments and due dates are the case's own [@tb-assumptions]. None of the gaps stops a tier 1 service from reaching build level 3: they concern evidence, endpoints and defaults around the build, not the build's integrity.
+Loyalty builds on the same platform and registry, so PO.5.2, PS.1.1 and PS.3.1 are also open for the SSDF attestation that a partner expects for loyalty. The chief technology officer signs it only after the three are closed, and their treatment covers the loyalty repositories and images as well [@tb-assumptions]. None of the gaps stops a tier 1 service from reaching build level 3: they concern evidence, endpoints and defaults around the build, not the build's integrity.
 
 # Approval {#sec-approval}
 

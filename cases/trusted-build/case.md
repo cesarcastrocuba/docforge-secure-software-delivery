@@ -125,7 +125,8 @@ legitimate deployment and two images built locally. Two months after enforcement
 admission policy that matched the template identity but not the repository admitted an
 order service image built from another repository into the returns namespace in staging;
 the platform team made the repository and branch mandatory in a policy generator
-*(handbook 13.6)*.
+*(handbook 13.6)*. The three build path gaps due in March 2026 were closed on 31 March, which
+also cleared the way for the loyalty platform's SSDF attestation in April *(assumed)*.
 
 ## Provenance
 
