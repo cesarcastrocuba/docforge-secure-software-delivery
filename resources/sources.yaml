@@ -159,6 +159,16 @@ sources:
     publisher: "Open Source Security Foundation"
     date: "2023-04-19"
     url: "https://slsa.dev/spec/v1.0/levels"
+  - id: tb-handbook-15-6
+    title: "Secure Software Delivery Handbook, Section 15.6: Hardening the shared build platform"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: tb-slsa-1-2
+    title: "Announcing SLSA v1.2"
+    publisher: "Open Source Security Foundation"
+    date: "2025-11-24"
+    url: "https://slsa.dev/blog/2025/11/announce-slsa-v1.2"
   - id: tb-ssdf
     title: "NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1"
     publisher: "National Institute of Standards and Technology"

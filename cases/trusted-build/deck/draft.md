@@ -16,7 +16,7 @@ Kicker: Engineering managers of the checkout product line
 What the build template cost, what it bought, and what a copied policy taught us
 
 Note:
-The order, payments and checkout services now build through one template and run only images it signed. Build level 3 covers the build only: source review and the dependencies themselves come from branch protection and the curated registry [@tb-handbook, Section 13.6].
+The order, payments and checkout services now build through one template and run only images it signed. Build level 3 covers the build only: source review and the dependencies themselves come from branch protection and the curated registry (handbook, Section 13.6).
 
 ---
 
@@ -32,11 +32,11 @@ Kicker: The order service before the template
 
 ## Signing
 - A long-lived key
-- Stored as a pipeline secret
+- Handed to every build
 
-## Runner
-- Shared and self-hosted
-- Kept state between jobs
+## Isolation
+- Own pipeline per repository
+- One cache for all builds
 
 ## Pace
 - About 25 deploys a week
@@ -45,7 +45,7 @@ Kicker: The order service before the template
 Source: [@tb-handbook, Section 13.6]
 
 Note:
-At level 2 a malicious dependency running in the build can change the output or the provenance. Level 3 puts provenance out of its reach.
+In 2024 the service also shared a self-hosted runner that kept state between jobs. The platform hardening replaced it and moved the key to a secrets manager, but the build job still received the key. At level 2 a malicious dependency running in the build can change the output or the provenance. Level 3 puts provenance out of its reach.
 
 ---
 
@@ -98,7 +98,7 @@ Dependencies come from the internal registry by lock file and the build phase ha
 
 <!-- layout: content -->
 Kicker: Adoption
-# All three tier 1 services enforce provenance by December
+# All three tier 1 services enforced provenance before the sale freeze
 
 ```diagram
 type: units
@@ -107,13 +107,13 @@ title: "Tier 1 namespaces enforcing build level 3 provenance"
 unit: "one service"
 note: "month of production enforcement"
 steps: ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-series: [{label: "Admission enforced", counts: [0, 0, 0, 1, 1, 2, 3]}, {label: "Not yet", counts: [3, 3, 3, 2, 2, 1, 0]}]
+series: [{label: "Admission enforced", counts: [0, 0, 0, 1, 2, 3, 3]}, {label: "Not yet", counts: [3, 3, 3, 2, 1, 0, 0]}]
 ```
 
 Source: [@tb-handbook, Section 13.6]
 
 Note:
-The order service reached level 3 within four months of the decision; payments and checkout followed within two months each. The months are the case's own reading of those durations.
+The order service reached level 3 within four months of the decision; payments and checkout followed within two months each. Checkout was last, on 12 November, days before the freeze.
 
 ---
 
@@ -199,10 +199,10 @@ Kicker: Still open
 Source: [@tb-assumptions]
 
 Note:
-The control matrix lists the owners and due dates, from the end of January to the next template release. The fifth gap is the quarterly check of service branch protection.
+The control matrix lists the owners and due dates: refusal reports and the template release with secure defaults by the end of January, the rest by the end of March. The fifth gap is the check that no tier 1 repository is excluded from the branch rulesets.
 
 ---
 
 <!-- layout: closing -->
 # Check who built it, not only that it is signed
-Next: the remaining production services move from audit mode to the template
+Next: storefront, customer accounts and loyalty, still at level 2 in audit mode

@@ -16,7 +16,7 @@ Kicker: Champions guild and engineering managers
 What the requirements work bought, and the leak no review asked about
 
 Note:
-Saved carts went live before the sale. This is what the security work cost, what it found, and the one thing we got wrong, so that other teams can reuse the method [@cart-handbook, Section 3.6].
+Saved carts went live before the sale. This is what the security work cost, what it found, and the one thing we got wrong, so that other teams can reuse the method (handbook, Section 3.6).
 
 ---
 

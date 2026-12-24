@@ -16,7 +16,7 @@ Kicker: Leadership team review
 What the programme changed, what it cost and what our measures missed
 
 Note:
-Leadership asked for results, costs, remaining gaps and a proposal for the third year [@base-handbook, Section 23.6]. Two years count from July 2024, when the roadmap started. We show each baseline weakness with its value today, then the gap we found while preparing this review.
+Leadership asked for results, costs, remaining gaps and a proposal for the third year (handbook, Section 23.6). Two years count from July 2024, when the roadmap started. We show each baseline weakness with its value today, then the gap we found while preparing this review.
 
 ---
 

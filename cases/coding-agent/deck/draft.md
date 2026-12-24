@@ -16,7 +16,7 @@ Kicker: Engineering managers and product security
 520 pull requests, nine blocked pipeline edits and one injection the sandbox stopped
 
 Note:
-Since March a background coding agent has taken routine issues in the 40 checkout repositories. This is what it cost, what it returned, and what happened the one time something it read tried to turn it against us [@agent-handbook, Section 10.6].
+Since March a background coding agent has taken routine issues in the 40 checkout repositories. This is what it cost, what it returned, and what happened the one time something it read tried to turn it against us (handbook, Section 10.6).
 
 ---
 
