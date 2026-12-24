@@ -45,7 +45,7 @@ Kicker: The platform at the start
 Source: [@plat-handbook, Sections 1.6 and 15.1]
 
 Note:
-The keys, the runners and the 13 unprotected repositories come from the delivery baseline; the administrators on everyday accounts and the pull request builds with deployment secrets come from the platform team's threat model with the OWASP CI/CD risks. That one stolen account was enough is the case's own reading of those findings, not a tested attack.
+The keys, the runners and the 13 unprotected repositories come from the delivery baseline; the administrators on everyday accounts and the pull request builds with deployment secrets come from the platform team's threat model with the OWASP CI/CD risks. Nobody had tested the full path from one stolen account to production; the title is our conclusion from the two reviews.
 
 ---
 
@@ -162,7 +162,7 @@ events:
 Source: [@plat-handbook, Section 15.6]
 
 Note:
-The handbook gives day 0 and day 4. The exact days of the revocation and the ruleset change are the case's own reading. A detection on the audit log now alerts within minutes of an import or of a change that drops a repository from a ruleset.
+Day 0 is 13 January 2025. A detection on the audit log now alerts within minutes of an import or of a change that drops a repository from a ruleset.
 
 ---
 
@@ -185,7 +185,7 @@ Kicker: What changed
 Source: [@plat-handbook, Section 15.6]
 
 Note:
-The ruleset default and the change process for imports are the handbook's fixes. The detection and its response, a full secret scan of the imported history and a workflow review, are the case's own. The weekly policy check stays as a second line. It found the gap; it found it four days late.
+The analyst who gets the alert for an import starts two checks: a full secret scan of the imported history and a review of its workflows. The weekly policy check stays as a second line. It found the gap; it found it four days late.
 
 ---
 

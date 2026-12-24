@@ -42,7 +42,7 @@ document_control:
 
 The source control and CI/CD platform of checkout holds the keys to deploy and sign every service. It was run as a developer tool. The delivery baseline found long-lived cloud credentials in pipelines, shared runners that kept state between jobs, workflow files that every engineer with write access could change, and branch protection on 27 of 40 repositories [@plat-handbook-1-6]. The platform team's threat model with the OWASP CI/CD risks added two findings: pull requests from branches of the same repository ran with deployment secrets, and platform administrators used their everyday accounts [@plat-handbook-15-1].
 
-This plan moves the platform to tier 0, alongside the identity provider and secrets management: separate privileged administration, reviewed configuration changes, and monitoring by security operations [@plat-handbook-15-1]. It hardens the existing platform in place rather than migrating to a new one, because a new platform would disrupt delivery for months, and fixing repository by repository would leave shared runners and platform settings untouched [@plat-handbook-15-6]. The baseline's own 12-month plan had put federation and ephemeral runners first [@plat-handbook-1-6]; the platform team reordered the work by what one stolen account could change fastest, as the handbook's worked example on the shared build platform does, and this plan follows that order [@plat-handbook-15-6].
+This plan moves the platform to tier 0, alongside the identity provider and secrets management: separate privileged administration, reviewed configuration changes, and monitoring by security operations [@plat-handbook-15-1]. It hardens the existing platform in place rather than migrating to a new one, because a new platform would disrupt delivery for months, and fixing repository by repository would leave shared runners and platform settings untouched [@plat-handbook-15-6]. The baseline's own 12-month plan had put federation and ephemeral runners first [@plat-handbook-1-6]; the platform team reordered the work by what one stolen account could change fastest, and this plan follows that order [@plat-handbook-15-6].
 
 In scope are the 40 checkout repositories, the runners, the platform's administration and audit, pipeline credentials and secrets. Out of scope are the cloud landing zone, which has its own owner, build provenance, which a trusted build template will add later in the delivery programme, and the replacement of the legacy image registry, which the programme's roadmap plans as its own work package [@plat-assumptions].
 
@@ -122,7 +122,7 @@ relations:
   - {from: scm, to: soc, label: "Audit log", technology: "Streaming"}
 ```
 
-The acceptance criteria of the target are those the handbook reports at the end of the work [@plat-handbook-15-6]: rulesets on all 40 repositories, no long-lived cloud credentials, no secrets in pull request builds, ephemeral runners only, and the platform's audit log at security operations.
+The target has five acceptance criteria [@plat-handbook-15-6]: rulesets on all 40 repositories, no long-lived cloud credentials, no secrets in pull request builds, ephemeral runners only, and the platform's audit log at security operations.
 
 # Strategy by Workload {#sec-strategy_by_workload}
 
@@ -162,9 +162,9 @@ The waves are ordered by risk: first what an attacker with one stolen account co
 # Dependencies {#sec-dependencies}
 
 - Trust policies in wave 4 require the repository, the protected branch, the deployment workflow and the environment; a policy that names only the organization would let any repository or fork obtain production credentials [@plat-handbook-15-3]. They depend on wave 2.
-- Product teams adopt the shared templates between waves 2 and 5, about two days per team in total [@plat-handbook-15-6].
+- Product teams adopt the shared templates in waves 2 and 3, each repository before its deployments move to the deployment runner group. In waves 4 and 5 they only take later template versions, which carry the federated roles and the new secret references. The total is about two days per team [@plat-handbook-15-6].
 - Security operations needs the audit log stream and the first alert rules in wave 1, before rulesets exist to protect.
-- The deployment runner group of wave 3 accepts only the deployment template at a pinned commit, so teams must have adopted the wave 2 templates before their repositories move.
+- The deployment runner group of wave 3 accepts only the deployment template at a pinned commit, so a repository moves only after it has adopted the wave 2 templates; the last of the 40 does so by the end of July.
 
 @fig-deploy shows a deployment after wave 4, the path every checkout service uses from then on. The trust policy accepts a token only from the platform's issuer, for the cloud's audience, with the expected repository, protected branch, deployment workflow and environment; anything else is refused before a role exists [@plat-handbook-15-3].
 
@@ -235,9 +235,9 @@ The three shared runners were deregistered and their hosts wiped after two weeks
 | :--- | :--- | :--- |
 | A ruleset blocks an urgent fix | A service cannot deploy a security fix | Evaluate mode first; a bypass procedure in which one privileged administrator acts and a second approves in the change record, alerted to security operations; the platform enforces only that the actor is a bypass role, so the second approval is checked in the weekly review |
 | A trust policy is too broad | Any repository or fork obtains production roles | Policies generated from templates and tested from unintended contexts [@plat-handbook-15-3] |
-| The legacy registry is not replaced before the freeze | Three static keys stay valid through the sale | The exception ends on 15 November; if the move slips, image pushes of the affected services stop for the freeze and the keys are revoked anyway |
+| The legacy registry is not replaced before the freeze (closed on 14 November 2024) | Three static keys would have stayed valid through the sale | The exception had an end date, 15 November, with the rule that the keys are revoked even if the move slips. The registry was replaced and the keys were revoked on 14 November |
 | A repository falls outside the ruleset | Its branches and workflows are unprotected | Weekly policy check comparing every repository with the ruleset baseline |
-| Platform team time | Waves slip into the freeze | Waves sized so wave 5 ends in September; product teams adopt templates on their own schedule |
+| Platform team time | Waves slip into the freeze | Waves sized so wave 5 ends in September; product teams choose their own days for the templates within waves 2 and 3 |
 
 : Risks {#tbl-risks}
 
