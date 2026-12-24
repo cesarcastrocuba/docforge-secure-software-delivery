@@ -74,7 +74,6 @@ Kicker: Day by day
 ```diagram
 type: incident-timeline
 id: fig-deck-response
-min_text: 9
 title: "From advisory to the last verified fix"
 alt: "Timeline. Day 1 morning: the advisory is published with exploit code; 20 minutes after the incident is declared the SBOM query finds 60 affected components; within three hours a gateway rule protects the 14 internet-facing services. Day 2: the 14 internet-facing services are fixed within 30 hours, and a runtime scan finds 7 services wrongly shown as fixed. Day 4: 58 of 60 components are fixed and verified. Day 6: the last 2 are fixed after a framework upgrade."
 phases: [{id: detect, label: Detect}, {id: respond, label: Respond}, {id: recover, label: Recover}]

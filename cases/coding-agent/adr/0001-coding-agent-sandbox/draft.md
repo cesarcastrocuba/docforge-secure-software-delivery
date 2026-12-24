@@ -35,7 +35,7 @@ Where should the agent run, and with which identity and permissions, so that the
 
 In order of weight:
 
-- The agent never holds a secret it could be tricked into sending out, and cannot reach a host that would receive it [@agent-handbook-10-3].
+- The agent holds no long-lived secret it could be tricked into sending out, and reaches as few hosts as possible [@agent-handbook-10-3].
 - The agent cannot change what judges its own work: workflow, ownership and instructions files, branch protection, approvals [@agent-handbook-10-2].
 - Every change is attributable to the agent, to a session and to the human who asked for it [@agent-handbook-10-4].
 - The agent builds and tests exactly as the pipeline does, so its pull requests pass for the right reasons.
@@ -49,21 +49,22 @@ In order of weight:
 
 # Decision Outcome {#sec-decision_outcome}
 
-Chosen option: "Managed sandbox, own identity, restricted paths", because it is the only option in which a successful injection reaches neither a secret nor the workflow that checks the agent's change [@agent-handbook-10-6].
+Chosen option: "Managed sandbox, own identity, restricted paths", because it is the only option in which a successful injection reaches neither a long-lived secret nor the workflow that checks the agent's change [@agent-handbook-10-6].
 
 - **Sandbox.** Each task runs in a disposable container built from the pipeline's toolchain image, with egress to source control, the internal package mirror and the approved model endpoint only. Command and network logs go to security operations [@agent-handbook-10-6] [@agent-handbook-10-2].
 - **Identity.** A dedicated agent identity gets a token for one repository, valid for two hours, that can push to branches with the agent prefix and open pull requests, but cannot approve, merge, change branch protection or read pipeline secrets [@agent-handbook-10-6]. Auto-merge is disabled for agent pull requests, and the rulesets dismiss stale approvals and require approval of the latest push, so nothing the agent pushes after an approval lands unreviewed [@agent-assumptions].
 - **Pipeline.** A check rejects agent pull requests that change workflow files, ownership files or instructions files. Agent pull requests run without secrets and are labelled [@agent-handbook-10-6].
-- **Tools.** The agent may use two tool servers, the internal documentation search and the issue tracker in read-only mode; neither makes external calls [@agent-handbook-10-3].
+- **Tools.** The agent may use two tools in read-only mode, the internal documentation search and the issue tracker [@agent-handbook-10-3]. Both run inside the sandbox: the search on a snapshot of the index in the image, the issue tracker through the source control platform. They add no host to the allow list [@agent-assumptions].
 - **People.** Only issues created or approved by team members can be assigned to the agent. An agent pull request needs approval from a human other than the person who assigned the issue, who remains the author of record [@agent-handbook-10-6] [@agent-handbook-10-4].
 
 ## Consequences {#sec-consequences}
 
-- Good, because a prompt injection that succeeds produces at worst a pull request on an agent branch, built without secrets, that a second human must approve.
+- Good, because an injected change can reach checkout only as a pull request on an agent branch, built without secrets, that a second human must approve.
 - Good, because the agent uses a distinct identity, so its actions are separate from any developer's in the audit log and the platform's rulesets apply to it like to any other identity [@agent-handbook-10-2].
 - Good, because the sandbox image is the pipeline's image, so a change that passes in the sandbox passes in the pipeline for the same reasons.
 - Bad, because the platform team builds and maintains the sandbox, the identity and the checks; the build is estimated at about a quarter of part-time work for a few engineers [@agent-assumptions].
 - Bad, because an agent that cannot touch workflow files cannot finish tasks whose real fix is in the pipeline; an engineer has to take those over.
+- Bad, because one of the three reachable hosts, the source control platform, accepts uploads from any account. An injected script could copy the repository's code there. The threat model tracks this, and the platform team will look for a proxy that accepts traffic only for the retailer's own organization [@agent-assumptions].
 - Neutral, because model and compute costs recur every month and must be weighed against the capacity returned; the decision is reviewed after the first quarter.
 
 ## Confirmation {#sec-confirmation}
@@ -92,10 +93,10 @@ The agent runs as a pipeline job with the permissions pipelines already have.
 
 A disposable sandbox per task, an agent identity limited to branches, and sensitive paths blocked.
 
-- Good, because it narrows the combination of untrusted input, sensitive data and external communication that exfiltration needs: no long-lived secret, one repository for two hours, three reachable hosts [@agent-handbook-10-3]. It does not remove it: the agent still holds the repository's code, and the source control platform accepts uploads from anyone with an account.
+- Good, because it narrows the combination of untrusted input, sensitive data and external communication that exfiltration needs: no long-lived secret, one repository for two hours, three reachable hosts [@agent-handbook-10-3]. It does not remove it, as the consequences record.
 - Good, because every limit is enforced by the platform, not by the agent's instructions.
 - Bad, because it costs platform effort to build and maintain [@agent-handbook-10-6].
 
 # More Information {#sec-more_information}
 
-The threat model of the agent, version 1.0 of 23 January 2026, lists the threats this decision answers; it was approved two weeks before this decision. The decision is revisited if the agent is given any task outside the 40 checkout repositories, any write permission beyond agent branches, or any connected tool beyond the two read-only tool servers [@agent-handbook-10-3].
+The threat model of the agent, version 1.0 of 23 January 2026, lists the threats this decision answers; it was approved two weeks before this decision. The decision is revisited if the agent is given any task outside the 40 checkout repositories, any write permission beyond agent branches, or any connected tool beyond the two read-only tools [@agent-handbook-10-3].

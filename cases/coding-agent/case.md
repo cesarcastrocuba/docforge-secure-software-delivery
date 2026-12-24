@@ -35,8 +35,8 @@ such as dependency upgrades that break builds, flaky tests and small refactoring
 ## 3. The problem
 
 *Where should the agent run, with which identity and permissions, so that teams get their
-capacity back and whoever writes an issue or a changelog gets nothing more than a pull request
-a human will review?*
+capacity back and whoever writes an issue or a changelog can do as little as possible with
+an agent that obeys them?*
 
 ## 4. Objectives and success measures
 
@@ -93,10 +93,22 @@ cost is the platform effort to build and maintain the sandbox *(handbook 10.6)*.
 This section is written after the fact; the brief above is what the team started from.
 Building the sandbox, identity and checks took about 35 person-days; model and compute cost
 about 4,000 euros a month. In the first quarter the agent opened 520 pull requests: 71 percent
-merged after review, 18 percent closed and 11 percent revised by engineers; routine work fell
-to about 6 percent of capacity. The path check blocked nine attempts to change workflow files.
+were merged after review, 18 percent were closed without merging and 11 percent were revised by
+engineers; routine work fell to about 6 percent of capacity. The path check blocked nine attempts to change workflow files.
 In the second month a changelog told the agent to add a script that sent environment variables
 out; the sandbox's egress rules blocked it *(handbook 10.6)*.
+
+The exercise of 24 June 2026 met six of its nine objectives. The path check, the identity
+limits, the task assignment, the install script check and the egress block all held, and every
+change was traced to its session. Two objectives were partly met. Security operations
+acknowledged the alert in nine minutes, but revoked the agent's token after 41 minutes against
+a target of 30. One of the two approvers accepted a change that switched off certificate
+verification. The ninth objective was a measurement, and it confirmed the known gap: a script
+uploaded the test repository to an account on the source control platform, which is an allowed
+host, within three minutes, and the install script check was the first to notice, 14 minutes
+later. An egress proxy that accepts source control traffic only for the retailer's own
+organization has been in service since 28 August, and changes to the shared HTTP client now need
+a product security review *(assumed)*.
 
 ## Provenance
 
