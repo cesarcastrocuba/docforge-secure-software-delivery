@@ -122,7 +122,7 @@ Kicker: No gateway inside
 Source: [@lib-assumptions]
 
 Note:
-The target is 48 hours to mitigate an Act finding, or a recorded risk acceptance when that cannot be met. No status post showed that the seven had passed it. The playbook now counts overdue components and names their owners.
+The target is 48 hours to mitigate an Act finding, or a recorded risk acceptance when that cannot be met. No status post showed that the seven had passed it. The playbook now counts overdue components, names their owners and gives a tier 1 approval 24 hours before the head of engineering decides.
 
 ---
 

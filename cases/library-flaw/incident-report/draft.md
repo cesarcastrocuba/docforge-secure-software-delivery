@@ -110,7 +110,7 @@ The vulnerability itself is in third-party code and outside the retailer's contr
 
 **Why seven services looked fixed and were not.** The closure rule accepted the declared dependency version as evidence. A version override in a shared internal library silently undid the platform file's fix in every service that used it [@lib-handbook-20-4]. Only the resolved version in the built artefact, as recorded in its SBOM, shows that a fix has landed [@lib-handbook-20-4]. The runtime scan that caught it was a second line, not part of the closure rule.
 
-**Why the internal components had no mitigation.** The remediation targets assume that every Act finding can be mitigated within 48 hours. For internet-facing services the gateway makes that true. For internal components the only mitigations were disabling features or isolating services, and the playbook named neither, so the response relied on the fix alone [@lib-handbook-20-3]. For 37 components the fix came inside 48 hours. For seven it came a few hours late, and for the two on an old framework it took four days.
+**Why the internal components had no mitigation.** The remediation targets assume that every Act finding can be mitigated within 48 hours. For internet-facing services the gateway makes that true. For internal components the only mitigations were disabling features or isolating services, and the playbook named neither, so the response relied on the fix alone [@lib-handbook-20-3]. For 37 components the fix came inside 48 hours. For the two on an old framework it took four days. For seven it came a few hours late: their tier 1 owners had received the pull requests while the components were still Attend, with 30 days to fix, and nothing gave the approval a due time when they became Act [@lib-assumptions].
 
 **What worked, and why.** The inventory answered in 20 minutes because build-time SBOMs covered every production image and were linked to running workloads, and the runbook had been rehearsed [@lib-handbook-14-6]. The fix reached 58 components in four days because one platform file and four internal libraries carried it, and update tooling did the rest [@lib-handbook-20-6].
 
@@ -136,7 +136,7 @@ The Cyber Resilience Act did not apply: the affected components are services the
 | CA-03 | Internal libraries publish their own SBOMs so dependants inherit accurate component data | Internal library owners | 30 September 2026 | In progress |
 | CA-04 | Name interim mitigations for internal components (feature switch, network policy) in each tier 1 service's runbook | Engineering managers | 30 October 2026 | Planned |
 | CA-05 | Upgrade the remaining services on the old framework version | Engineering managers | 18 December 2026 | Planned |
-| CA-06 | Playbook PB-07 version 2.0 with the closure rule, the override check, the internal mitigation decision, a status count of Act items past 48 hours and the trigger on public reports of exploitation | Product security | 21 August 2026 | In progress |
+| CA-06 | Playbook PB-07 version 2.0 with the closure rule, the override check, the internal mitigation decision, a status count of Act items past 48 hours, a 24-hour due time for tier 1 approvals and the trigger on public reports of exploitation | Product security | 21 August 2026 | In progress |
 
 : Corrective actions {#tbl-corrective-actions}
 

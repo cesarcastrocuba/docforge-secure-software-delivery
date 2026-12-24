@@ -30,7 +30,7 @@ document_control:
     - version: "2.0.0"
       date: "2026-08-21"
       author: "Product security"
-      changes: "After INC-2026-031: closure only on the SBOM of the deployed image; overrides of platform-managed libraries rejected; interim mitigation or risk acceptance for components with no gateway; a status count of Act components past 48 hours; the SSVC outcome table printed in full; credible exploitation reports count as active without waiting for the catalogue; hand-over to the security incident process"
+      changes: "After INC-2026-031: closure only on the SBOM of the deployed image; overrides of platform-managed libraries rejected; interim mitigation or risk acceptance for components with no gateway; a status count of Act components past 48 hours; a 24-hour due time for tier 1 approvals; the SSVC outcome table printed in full; credible exploitation reports count as active without waiting for the catalogue; hand-over to the security incident process"
 ---
 
 # Scope and Trigger {#sec-scope_and_trigger}
@@ -61,7 +61,7 @@ Severity follows the most urgent SSVC decision among the affected components, no
 
 ## The SSVC outcomes {#sec-ssvc-outcomes}
 
-The tree is adapted from CISA's [@lib-ssvc]. It keeps the four outcomes, adds exposure as a decision point and uses the service tier for mission impact [@lib-handbook-20-2]. @tbl-ssvc is the whole tree: the incident lead finds the row from the advisory, which is the same for every component, and the column from the service catalogue. The outcomes are the retailer's own and are stricter than CISA's when exploitation is active [@lib-assumptions].
+The tree is adapted from CISA's [@lib-ssvc]. It keeps the four outcomes, adds exposure as a decision point and uses the service tier for mission impact [@lib-handbook-20-2]. @tbl-ssvc is the whole tree: the incident lead finds the row from the advisory, which is the same for every component, and the column from the service catalogue. The outcomes are the retailer's own; when exploitation is active, none is more lenient than CISA's [@lib-assumptions].
 
 | Exploitation | Automatable | Technical impact | Open, tier 1 | Open, tier 2 or 3 | Controlled, tier 1 | Controlled, tier 2 or 3 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -74,7 +74,7 @@ The tree is adapted from CISA's [@lib-ssvc]. It keeps the four outcomes, adds ex
 | Proof of concept | Yes | Partial | Attend | Track* | Track* | Track |
 | Proof of concept | Yes | Total | Act | Act | Attend | Attend |
 | Active | No | Partial | Act | Attend | Attend | Attend |
-| Active | Yes | Partial | Act | Act | Attend | Attend |
+| Active | Yes | Partial | Act | Act | Act | Attend |
 | Active | Yes or no | Total | Act | Act | Act | Act |
 
 : SSVC outcome by exploitation, automatable, technical impact, exposure and tier {#tbl-ssvc}
