@@ -13,8 +13,8 @@ assumptions:
     why: "The handbook gives durations (two sprints, eight weeks, a month after launch, three months), not calendar dates."
     status: proposed
   - id: objectives
-    value: "security effort under 10% of the feature estimate; at least 80% of acceptance criteria automated"
-    used_in: [case]
+    value: "requirements and threat modelling effort under 10% of the feature estimate; at least 80% of acceptance criteria automated; the four person-days cover the abuse case session, the requirements, the threat model and the acceptance criteria; the design review and its six fixes about three person-days more, inside the feature estimate; the load test and the penetration test part of the sale preparation of the whole checkout and not counted"
+    used_in: [case, arch-review, deck]
     why: "The handbook reports four person-days against 40 and 12 of 14 criteria automated, not the targets set beforehand."
     status: proposed
   - id: feature-limits

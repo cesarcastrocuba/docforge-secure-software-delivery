@@ -1,5 +1,5 @@
 ---
-title: "Saved carts: four person-days of security, one leak"
+title: "Saved carts: four person-days of requirements, one leak"
 subtitle: "What the requirements work bought, and the leak no review asked about"
 author: "Checkout champion"
 doc_type: "presentation"
@@ -12,7 +12,7 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Champions guild and engineering managers
-# Saved carts: four person-days of security, one leak
+# Saved carts: four person-days of requirements, one leak
 What the requirements work bought, and the leak no review asked about
 
 Note:
@@ -121,9 +121,9 @@ The session required items and quantities only. The design review caught that th
 
 <!-- layout: content -->
 Kicker: Results
-# Four person-days stopped abuse of the feature itself
+# The requirements work stopped abuse of the feature itself
 
-- Security work: about 4 person-days, 10% of a 40-day feature
+- Requirements work: about 4 person-days, 10% of a 40-day feature
 - Penetration test before the sale: no issue in the feature
 - First three months: no abuse recorded by the fraud team
 - About 2,000 attempts a week to open invalid links, blocked
@@ -131,7 +131,7 @@ Kicker: Results
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-Most blocked attempts come from a small number of automated clients. Against 128-bit tokens they find nothing. Edge blocking is planned before the next sale. Our target was under 10%, so we missed it by a hair.
+Most blocked attempts come from a small number of automated clients. Against 128-bit tokens they find nothing. Edge blocking is planned before the next sale. Our target was under 10%, so we missed it by a hair. The four days are the abuse case session, the requirements, the threat model and the criteria. The design review and its six fixes took about three more, inside the feature's estimate. The load test and the penetration test cover all of checkout before the sale and are not counted.
 
 ---
 

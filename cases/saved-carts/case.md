@@ -1,6 +1,6 @@
 ---
 title: Secure design of saved carts
-summary: The checkout team gives a new sharing feature its security requirements, threat model and design review in four person-days, ships it before the sale, and then finds that the weakest point was an integration built by another team.
+summary: The checkout team gives a new sharing feature its security requirements and threat model in four person-days, reviews the design before the build, ships it before the sale, and then finds that the weakest point was an integration built by another team.
 source:
   title: Secure Software Delivery Handbook (release v1.0.0)
   url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd
@@ -51,7 +51,7 @@ without missing the sale?*
 
 | Objective | Measure | Target |
 | --- | --- | --- |
-| Proportionate effort | Person-days of security work against the 40-day feature | Under 10% *(assumed)* |
+| Proportionate effort | Person-days of requirements and threat modelling work against the 40-day feature | Under 10% *(assumed)* |
 | Every risk tested | Acceptance criteria automated as tests | At least 80% *(assumed)* |
 | No exposed addresses | Personal data reachable through a share link | None |
 | No abuse in season | Confirmed fraud through saved carts in the first three months | None |
@@ -112,7 +112,10 @@ attending: the champion, a fraud analyst and a product security engineer.
 
 This section is written after the fact; the brief above is what the team started from.
 Requirements work took about four person-days against a 40-day feature: 10%, so the effort
-target of under 10% was narrowly missed. The catalogue gave
+target of under 10% was narrowly missed. The four days cover the abuse case session, the requirements,
+the threat model and the acceptance criteria. The design review and its six fixes took about three
+more, inside the feature's estimate; the load test and the penetration test belong to the
+sale preparation of the whole checkout and are not counted *(assumed)*. The catalogue gave
 18 requirements, 13 of them met by the template and platform; the session found 11 abuse
 cases, and the team wrote 14 acceptance criteria, 12 of them automated. The penetration
 test before the sale found nothing in the feature, and in three months there was no abuse,

@@ -68,7 +68,7 @@ The second review on 6 February 2026 used three months of production data and th
 - Ship before the sale season, eight weeks after the kick-off, in two sprints [@cart-handbook-3-6].
 - Never expose a customer's address through a link: a competitor's sharing feature had done exactly that [@cart-handbook-3-6].
 - Do not let saved carts become a way to game prices, promotions or limited stock.
-- Keep security work proportionate. The requirements took about four person-days against a 40-day feature [@cart-handbook-3-6]. That is 10%; the target was under 10% [@cart-assumptions].
+- Keep security work proportionate. The requirements took about four person-days against a 40-day feature [@cart-handbook-3-6]. That is 10%; the target was under 10%. The figure covers the requirements and the threat model; this review and its six fixes took about three person-days more, inside the feature's estimate [@cart-assumptions].
 
 # Architectural Approaches {#sec-architectural_approaches}
 
