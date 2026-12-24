@@ -93,11 +93,15 @@ The secure deployment practice scored 2 overall [@base-handbook-2-6]. The deploy
 
 # Gap Matrices {#sec-gap_matrix}
 
+The matrices compare the building blocks that exist today (rows) with those the target needs (columns). A block that appears only as a column is missing; a block that appears only as a row is retired.
+
 <!-- gap-summary -->
 
 <!-- gap-matrix -->
 
 # Consolidated Gaps, Solutions and Dependencies {#sec-consolidated}
+
+Each block below is new, changed or retired, with the solution proposed, the blocks it depends on and the work package of the roadmap that delivers it.
 
 <!-- gap-consolidated -->
 

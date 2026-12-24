@@ -111,6 +111,8 @@ July to December 2025. The platform proves what it ships. The design and the bui
 
 # Work Packages {#sec-work_packages}
 
+Each package has one owner and starts only after the packages it depends on have delivered what it needs.
+
 <!-- roadmap-plan -->
 
 The packages form six initiatives [@base-handbook-2-4]:

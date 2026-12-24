@@ -28,7 +28,7 @@ A critical flaw, exploit code public, in almost every JVM component
 
 <!-- layout: cards -->
 Kicker: Against Log4Shell in 2021
-# We knew where we stood in 20 minutes, not nine days
+# We fixed 60 components in six days; in 2021 it took nine
 
 ## Find
 - 20 minutes to 60 components
@@ -39,8 +39,8 @@ Kicker: Against Log4Shell in 2021
 - Against about 60 in 2021
 
 ## Fix
-- 7-day target met
-- Last fix on day six
+- Six days, inside the 7-day target
+- Nine days in 2021
 
 Source: [@lib-handbook, Section 20.6]
 
@@ -74,6 +74,7 @@ Kicker: Day by day
 ```diagram
 type: incident-timeline
 id: fig-deck-response
+min_text: 9
 title: "From advisory to the last verified fix"
 alt: "Timeline. Day 1 morning: the advisory is published with exploit code; 20 minutes after the incident is declared the SBOM query finds 60 affected components; within three hours a gateway rule protects the 14 internet-facing services. Day 2: the 14 internet-facing services are fixed within 30 hours, and a runtime scan finds 7 services wrongly shown as fixed. Day 4: 58 of 60 components are fixed and verified. Day 6: the last 2 are fixed after a framework upgrade."
 phases: [{id: detect, label: Detect}, {id: respond, label: Respond}, {id: recover, label: Recover}]
@@ -111,17 +112,18 @@ The override sat in an internal library that all seven services used. The resolv
 
 <!-- layout: content -->
 Kicker: No gateway inside
-# Internal components had no mitigation, and two waited four days for a fix
+# Internal components had no mitigation, and nine missed the 48-hour target
 
 - Gateway protected only the 14 exposed services
 - 46 internal components relied on the fix alone
-- Two needed a framework upgrade first
-- Security and engineering heads accepted it in writing
+- 37 were fixed within 48 hours and seven a few hours late
+- Two waited four days for a framework upgrade
+- Written acceptance covered only those two
 
 Source: [@lib-assumptions]
 
 Note:
-This gap is the case's own reading of the handbook's targets: 48 hours to mitigate an Act finding, and a recorded risk acceptance when a target cannot be met.
+The target is 48 hours to mitigate an Act finding, or a recorded risk acceptance when that cannot be met. No status post showed that the seven had passed it. The playbook now counts overdue components and names their owners.
 
 ---
 

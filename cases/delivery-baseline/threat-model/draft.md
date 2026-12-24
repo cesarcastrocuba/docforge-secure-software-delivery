@@ -120,11 +120,11 @@ A boundary is only as strong as the weakest route across it. Branch protection o
 
 # Threats {#sec-threats}
 
+Three threats are rated high in both likelihood and impact. T-01 is the competitor's breach and T-02 the route around every review the retailer already had; the plan addresses both first. T-05 comes later because it needs a registry product and a policy that teams can live with; until then its risk is accepted. T-08 and T-10 were closed as quick wins in the first weeks, because closing them needed no change to how teams deliver.
+
 <!-- threat-table -->
 
 <!-- risk-matrix -->
-
-Three threats are rated high in both likelihood and impact. T-01 is the competitor's breach and T-02 the route around every review the retailer already had; the plan addresses both first. T-05 comes later because it needs a registry product and a policy that teams can live with; until then its risk is accepted. T-08 and T-10 were closed as quick wins in the first weeks, because closing them needed no change to how teams deliver.
 
 ## How an attacker would change what runs in checkout {#sec-attack-tree}
 

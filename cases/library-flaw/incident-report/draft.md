@@ -35,7 +35,7 @@ document_control:
 
 # Summary {#sec-summary}
 
-On Monday 20 July 2026 a critical remote code execution vulnerability was published in a widely used JSON processing library for the JVM, with proof-of-concept code available and exploitation reported elsewhere within hours [@lib-handbook-20-6]. The library was present, directly or through internal libraries, in 60 deployable services and libraries of checkout. Playbook PB-07 version 1.0 covered detection and the inventory query; the strategy was chosen in the first hour: an SBOM query, an SSVC decision per component, a gateway rule as interim mitigation, and updates ordered from the central platform file through four internal libraries to every dependant [@lib-handbook-20-6]. All 14 internet-facing services were fixed within 30 hours and the last of the 60 components within six days, inside the 7-day fix target [@lib-handbook-20-6]. No evidence of exploitation was found in the retailer's estate [@lib-assumptions]. The incident is closed.
+On Monday 20 July 2026 a critical remote code execution vulnerability was published in a widely used JSON processing library for the JVM, with proof-of-concept code available and exploitation reported elsewhere within hours [@lib-handbook-20-6]. The library was present, directly or through internal libraries, in 60 deployable services and libraries of checkout. Playbook PB-07 version 1.0 covered detection and the inventory query; the strategy was chosen in the first hour: an SBOM query, an SSVC decision per component, a gateway rule as interim mitigation, and updates ordered from the central platform file through four internal libraries to every dependant [@lib-handbook-20-6]. All 14 internet-facing services were fixed within 30 hours and the last of the 60 components within six days, inside the 7-day fix target [@lib-handbook-20-6]. The 48-hour mitigation target was missed for nine internal components, which had no protection but the fix [@lib-assumptions]. No evidence of exploitation was found in the retailer's estate [@lib-assumptions]. The incident is closed.
 
 <!-- standards -->
 
@@ -43,7 +43,7 @@ The report is written for the chief information security officer, the engineerin
 
 # Impact {#sec-impact}
 
-**Exposure.** Fourteen internet-facing services accepted the request bodies the exploit targets. From publication to the gateway rule they were exposed for three and a half hours; from the gateway rule to the fix, they were protected only against the known payload, which a variant could bypass [@lib-handbook-20-3]. The other 46 components are reachable only from inside the cluster, from services that are themselves affected or from internal tools [@lib-assumptions].
+**Exposure.** Fourteen internet-facing services accepted the request bodies the exploit targets. From publication to the gateway rule they were exposed for three and a half hours; from the gateway rule to the fix, they were protected only against the known payload, which a variant could bypass [@lib-handbook-20-3]. The other 46 components, among them the four internal libraries, are reachable only from inside the cluster, from services that are themselves affected or from internal tools [@lib-assumptions].
 
 **Compromise.** None found. The security operations centre searched the gateway and application logs of the 14 internet-facing services from publication to their fix for the published payload and for requests that matched its structure, and found only the retailer's own verification requests and blocked scanner traffic after 11:00 [@lib-assumptions]. Absence of evidence is not proof: the services log request bodies only in part, and a variant that left no error would not appear.
 
@@ -56,13 +56,14 @@ The report is written for the chief information security officer, the engineerin
 | Measure | Target | Result | Source |
 | :--- | :--- | :--- | :--- |
 | Answer to "are we affected, where, who owns it" | One hour | 20 minutes, 60 components | [@lib-handbook-20-6] |
-| Mitigation of Act findings | 48 hours | Gateway rule within three hours for the 14 internet-facing services; none for the internal components | [@lib-handbook-20-6] |
+| Mitigation of Act findings, internet-facing | 48 hours | Gateway rule within three hours for all 14 | [@lib-handbook-20-6] |
+| Mitigation of Act findings, internal | 48 hours from the listing on day two | Missed: no mitigation existed; 37 of 46 were fixed in time and nine were not | [@lib-assumptions] |
 | Fix of Act findings | 7 days | 14 internet-facing in 30 hours; 58 of 60 in four days; 60 of 60 in six days | [@lib-handbook-20-6] |
-
-Targets count from confirmation, when severity 1 was declared at 08:05 on day one, as the retailer's targets define their start [@lib-handbook-20-3]. The seven services found on day two were internal components, so the 30-hour result for the internet-facing services stands [@lib-assumptions].
 | Supplier statements | Two days for critical suppliers | 14 of 14 within two days | [@lib-handbook-20-6] |
 
 : Response against targets {#tbl-response-targets}
+
+Targets count from confirmation, when severity 1 was declared at 08:05 on day one, as the retailer's targets define their start [@lib-handbook-20-3]. The seven services found on day two were internal components, so the 30-hour result for the internet-facing services stands [@lib-assumptions].
 
 # Timeline {#sec-timeline}
 
@@ -76,6 +77,7 @@ Times are in UTC. The report counts days from the morning of publication, so day
 | 20 Jul 15:00 onward | Update pull requests opened on every dependant in graph order | [@lib-handbook-20-6] |
 | 21 Jul 21:00 | Override removed from the shared library; the 7 services rebuilt and verified by SBOM | [@lib-handbook-20-6] |
 | 22 Jul | Statements from all 14 critical delivery suppliers collected | [@lib-handbook-20-6] |
+| 23 Jul 13:00 | 48 hours after the listing: 51 of 60 fixed; nine internal components with neither fix nor mitigation | [@lib-assumptions] |
 | 23 Jul 18:00 | 58 of 60 components fixed and verified | [@lib-handbook-20-6] |
 
 : Steps between the turning points {#tbl-steps}
@@ -98,7 +100,9 @@ The hours of day and the dates of individual steps are the case's own [@lib-assu
 
 **Verification.** On day two the dashboard showed seven services as fixed because their dependency files referenced the new platform file version. A runtime scan of production images still found the vulnerable library in all seven [@lib-handbook-20-6]. They used a shared internal library that declared its own version override, which took precedence over the platform file. The library owner removed the override and the seven services were rebuilt the same evening; this time the SBOMs of the deployed images showed the fixed version [@lib-handbook-20-6]. From then on, a component counted as fixed only when the SBOM of its deployed image showed the fixed version.
 
-**The last two components.** Two components ran on a framework version that could not take the fixed library without an upgrade. They were fixed on day six, inside the 7-day target counted from publication, but more than 48 hours after they were raised to Act with no mitigation in place. The product security lead and the head of engineering accepted that window in writing on day two, the approval level the retailer requires for Act findings, with an expiry at the 7-day target and the upgrade's progress reported twice a day; the chief information security officer was informed [@lib-handbook-20-3] [@lib-assumptions].
+**The internal components after 48 hours.** At 13:00 on 23 July, 48 hours after the internal components were raised to Act, 37 of the 46 were fixed and nine were not. Seven of the nine were tier 1 updates waiting for approval and were deployed by 18:00. Nobody saw the target pass: the status posts counted components as affected, mitigated or fixed, and did not show Act items past 48 hours. The review of 31 July recorded the seven as a missed target [@lib-assumptions].
+
+**The last two components.** The other two ran on a framework version that could not take the fixed library without an upgrade. They were fixed on day six, inside the 7-day target, after four days as Act with no mitigation in place. The product security lead and the head of engineering accepted that window in writing on day two, the approval level the retailer requires for Act findings, with an expiry at the 7-day target and the upgrade's progress reported twice a day; the chief information security officer was informed [@lib-handbook-20-3] [@lib-assumptions]. That acceptance named only these two components.
 
 # Root Cause {#sec-root_cause}
 
@@ -106,7 +110,7 @@ The vulnerability itself is in third-party code and outside the retailer's contr
 
 **Why seven services looked fixed and were not.** The closure rule accepted the declared dependency version as evidence. A version override in a shared internal library silently undid the platform file's fix in every service that used it [@lib-handbook-20-4]. Only the resolved version in the built artefact, as recorded in its SBOM, shows that a fix has landed [@lib-handbook-20-4]. The runtime scan that caught it was a second line, not part of the closure rule.
 
-**Why the internal components had no mitigation.** The remediation targets assume that every Act finding can be mitigated within 48 hours. For internet-facing services the gateway makes that true. For internal components the only mitigations were disabling features or isolating services, and the playbook named neither, so the response relied on the fix alone [@lib-handbook-20-3]. Two components on an old framework turned that into four days without mitigation.
+**Why the internal components had no mitigation.** The remediation targets assume that every Act finding can be mitigated within 48 hours. For internet-facing services the gateway makes that true. For internal components the only mitigations were disabling features or isolating services, and the playbook named neither, so the response relied on the fix alone [@lib-handbook-20-3]. For 37 components the fix came inside 48 hours. For seven it came a few hours late, and for the two on an old framework it took four days.
 
 **What worked, and why.** The inventory answered in 20 minutes because build-time SBOMs covered every production image and were linked to running workloads, and the runbook had been rehearsed [@lib-handbook-14-6]. The fix reached 58 components in four days because one platform file and four internal libraries carried it, and update tooling did the rest [@lib-handbook-20-6].
 
@@ -119,7 +123,7 @@ No notification was owed. The chief information security officer recorded the de
 
 The decision and the evidence considered are recorded in the incident record; it is reopened if exploitation is found later.
 
-The Cyber Resilience Act did not apply: the affected components are services the retailer runs, not products with digital elements it places on the market, and in any case its reporting obligations for actively exploited vulnerabilities apply only from 11 September 2026 [@lib-handbook-21-4] [@lib-cra]. The product security incident response team checked the retailer's own distributed products, the loyalty app, its SDK, and the kitchen scales firmware with its companion app, against the same query; none contained the library, and the team published a "not affected" statement for each on the advisories page on day two [@lib-assumptions].
+The Cyber Resilience Act did not apply: the affected components are services the retailer runs, not products with digital elements it places on the market, and none is part of the remote data processing of the loyalty app or the kitchen scales. In any case its reporting obligations for actively exploited vulnerabilities apply only from 11 September 2026 [@lib-handbook-21-4] [@lib-cra]. The product security incident response team checked the retailer's own distributed products, the loyalty app, its SDK, and the kitchen scales firmware with its companion app, against the same query; none contained the library, and the team published a "not affected" statement for each on the advisories page on day two [@lib-assumptions].
 
 <!-- notification-deadlines -->
 
@@ -132,7 +136,7 @@ The Cyber Resilience Act did not apply: the affected components are services the
 | CA-03 | Internal libraries publish their own SBOMs so dependants inherit accurate component data | Internal library owners | 30 September 2026 | In progress |
 | CA-04 | Name interim mitigations for internal components (feature switch, network policy) in each tier 1 service's runbook | Engineering managers | 30 October 2026 | Planned |
 | CA-05 | Upgrade the remaining services on the old framework version | Engineering managers | 18 December 2026 | Planned |
-| CA-06 | Playbook PB-07 version 2.0 with the closure rule, the override check, the internal mitigation decision and the trigger on public reports of exploitation | Product security | 21 August 2026 | In progress |
+| CA-06 | Playbook PB-07 version 2.0 with the closure rule, the override check, the internal mitigation decision, a status count of Act items past 48 hours and the trigger on public reports of exploitation | Product security | 21 August 2026 | In progress |
 
 : Corrective actions {#tbl-corrective-actions}
 
@@ -140,7 +144,7 @@ CA-01 and CA-02 come from the handbook's account of the event [@lib-handbook-20-
 
 # Lessons Learned {#sec-lessons_learned}
 
-**Keep.** The rehearsed inventory query and the graph-driven update did what they were built for: twelve person-days instead of sixty, and a week instead of nine days [@lib-handbook-20-6]. The SSVC decision was quick and nobody argued about scores.
+**Keep.** The rehearsed inventory query and the graph-driven update did what they were built for: twelve person-days instead of sixty, and six days instead of nine [@lib-handbook-20-6]. The SSVC decision was quick and nobody argued about scores.
 
 **Change.** A dashboard is only as honest as its closure rule. "Fixed" now means fixed in the deployed artefact, and mitigated findings are reported apart from fixed ones [@lib-handbook-20-3].
 

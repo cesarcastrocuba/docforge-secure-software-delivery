@@ -30,7 +30,7 @@ document_control:
     - version: "2.0.0"
       date: "2026-08-21"
       author: "Product security"
-      changes: "After INC-2026-031: closure only on the SBOM of the deployed image; overrides of platform-managed libraries rejected; interim mitigation or risk acceptance for components with no gateway; exploitation reports raise a component to Act without waiting for the catalogue; hand-over to the security incident process"
+      changes: "After INC-2026-031: closure only on the SBOM of the deployed image; overrides of platform-managed libraries rejected; interim mitigation or risk acceptance for components with no gateway; a status count of Act components past 48 hours; exploitation reports raise a component to Act without waiting for the catalogue; hand-over to the security incident process"
 ---
 
 # Scope and Trigger {#sec-scope_and_trigger}
@@ -123,14 +123,14 @@ flows:
 Five decisions shape the response.
 
 1. **Does this playbook apply (S-01)?** A critical advisory or any report of exploitation starts it. A high-severity advisory with no exploitation goes to the normal findings queue with its 30-day target [@lib-handbook-20-3].
-2. **Act, Attend, Track* or Track (S-03)?** The retailer adapts CISA's tree as the handbook allows: the decision points are exploitation (none, proof of concept, active), automatable, technical impact, an added exposure point (open or controlled, from the service catalogue) and the component's tier as mission impact [@lib-handbook-20-2] [@lib-ssvc]. Active exploitation gives Act. Proof of concept with automatable exploitation and total impact gives Act when exposure is open and Attend when it is controlled. A component whose vulnerable code is present but not reachable gets a VEX "not affected" statement with its reason instead of a decision.
+2. **Which decision class does each component get (S-03)?** The retailer adapts CISA's tree as the handbook allows: the decision points are exploitation (none, proof of concept, active), automatable, technical impact, an added exposure point (open or controlled, from the service catalogue) and the component's tier as mission impact [@lib-handbook-20-2] [@lib-ssvc]. Active exploitation gives Act. Proof of concept with automatable exploitation and total impact gives Act when exposure is open and Attend when it is controlled. A component whose vulnerable code is present but not reachable gets a VEX "not affected" statement with its reason instead of a decision.
 3. **Mitigation or acceptance (S-06)?** An Act component with no gateway in front needs another interim mitigation, such as a feature switch that turns off the affected endpoint or a network policy that limits its callers, named in advance in the component's runbook. When none exists and the fix will take more than 48 hours, the product security lead and the head of engineering decide together on a risk acceptance with an expiry of at most 90 days and progress reports, and the chief information security officer is informed; the response does not wait silently [@lib-handbook-20-3]. This decision was missing in version 1.0.
 4. **Is it fixed (S-10)?** Only the SBOM of the deployed image counts. A dependency file that names the fixed version is not evidence, because an override in a shared library can take precedence over the platform file, as seven services showed in INC-2026-031 [@lib-handbook-20-6]. Since version 2.0, the build also rejects version overrides for libraries the platform file manages.
 5. **Is it an incident (S-04, S-17)?** Exploitation found in the retailer's logs, exposure of personal or payment data, or any sign of compromise of build or update infrastructure hands the case to the security incident process [@lib-handbook-21-5].
 
 # Communication {#sec-communication}
 
-**Inside.** The incident lead posts a status in the incident channel with five counts: affected, Act, mitigated, fixed and verified, and accepted. Mitigated components are never counted as fixed [@lib-handbook-20-3]. Engineering managers receive the list of their components and the pull requests to approve. The chief information security officer receives the same counts twice a day for severity 1.
+**Inside.** The incident lead posts a status in the incident channel with six counts: affected, Act, mitigated, fixed and verified, accepted, and overdue. Mitigated components are never counted as fixed [@lib-handbook-20-3]. Overdue means Act for more than 48 hours with no mitigation, fix or acceptance; each overdue component is named, with its owner. In INC-2026-031 seven components passed the target for some hours and no post showed it [@lib-assumptions]. Engineering managers receive the list of their components and the pull requests to approve. The chief information security officer receives the same counts twice a day for severity 1.
 
 **Suppliers.** Supplier management asks every critical delivery supplier that ships the component for a statement or a VEX document, under the contractual notification terms; a supplier that does not answer within two days is escalated through its contract [@lib-handbook-20-3] [@lib-handbook-20-6].
 

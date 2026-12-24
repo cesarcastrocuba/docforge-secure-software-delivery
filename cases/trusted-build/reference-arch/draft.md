@@ -131,6 +131,8 @@ Build caches are content-addressed and integrity-checked, and pull request build
 
 # Architecture Building Blocks {#sec-architecture_building_blocks}
 
+Each building block states a capability; the solution building blocks in @sec-solution_building_blocks say what provides it today.
+
 <!-- reference-abbs -->
 
 # Solution Building Blocks {#sec-solution_building_blocks}

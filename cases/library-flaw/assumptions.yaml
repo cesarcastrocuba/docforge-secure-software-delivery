@@ -13,17 +13,17 @@ assumptions:
     why: "The handbook gives a Monday morning, hours, the next day, day two, 30 hours, four and six days, not dates or times; it does not date the app case or the library event, and the event must follow the SBOM build-out of 14.6."
     status: proposed
   - id: no-compromise
-    value: "the log search of the 14 internet-facing services found no exploitation; no customer-facing outage; no notification owed under NIS2, GDPR or the CRA, decided by the CISO at 12:00 on day one after legal review, voluntary NIS2 Article 30 notice not made; the seven wrongly closed services were internal; the 46 internal components are reachable only from inside the cluster; two components fixed over the weekend"
+    value: "the log search of the 14 internet-facing services found no exploitation; no customer-facing outage; no notification owed under NIS2, GDPR or the CRA, decided by the CISO at 12:00 on day one after legal review, voluntary NIS2 Article 30 notice not made; the seven wrongly closed services were internal; the 46 internal components include the four internal libraries and are reachable only from inside the cluster; none of the 60 is part of the remote data processing of the loyalty app or the kitchen scales; two components fixed over the weekend"
     used_in: [incident-report, case]
     why: "The handbook reports the response, not the investigation of exploitation, the notifications or the reachability of internal components."
     status: proposed
   - id: internal-mitigation-gap
-    value: "no interim mitigation for internal components; the two late components more than 48 hours without mitigation after the reclassification; the written risk acceptance by the product security lead and the head of engineering on day two, expiring at the 7-day target; corrective actions CA-04 to CA-06 with their owners, dates and statuses"
+    value: "no interim mitigation for internal components; at 13:00 on 23 July, 48 hours after the reclassification, 51 of 60 fixed and nine internal components open, of which seven, tier 1 updates waiting for approval, fixed by 18:00 that day and two on 25 July; the acceptance covering only those two, the other seven recorded as a missed target at the review of 31 July; the status posts not showing Act items past 48 hours; the written risk acceptance by the product security lead and the head of engineering on day two, expiring at the 7-day target; corrective actions CA-04 to CA-06 with their owners, dates and statuses"
     used_in: [incident-report, ir-playbook, deck]
     why: "The handbook gives the targets and the rule for risk acceptance, not how the event met them for internal components."
     status: proposed
   - id: playbook
-    value: "playbook PB-07, the retailer's adapted SSVC tree with exposure as an added decision point and its outcomes, its seventeen steps, owners, target times, severity table, roles, the status counts, the annual tabletop and the trigger on credible public reports of exploitation"
+    value: "playbook PB-07, the retailer's adapted SSVC tree with exposure as an added decision point and its outcomes, its seventeen steps, owners, target times, severity table, roles, the six status counts, the annual tabletop and the trigger on credible public reports of exploitation"
     used_in: [ir-playbook, deck]
     why: "The handbook describes the response and the practices behind it, not a playbook."
     status: proposed

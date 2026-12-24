@@ -98,7 +98,9 @@ This section is written after the fact; the brief above is what the team started
 An SBOM query found the library in 60 components within 20 minutes; a gateway rule was live
 within three hours; all 14 internet-facing services were fixed within 30 hours, 58 of 60
 components within four days and the last two within six days, for about 12 person-days
-against an estimated 60 for Log4Shell. On day two, seven services showed as fixed when a
+against an estimated 60 for Log4Shell. The gateway rule did not cover the 46 internal
+components. When they were raised to Act on day two, nothing but the fix could protect them,
+and nine were still open 48 hours later *(assumed)*. Also on day two, seven services showed as fixed when a
 shared library's version override still pulled in the vulnerable version; the closure rule
 now accepts only the SBOM of the deployed image *(handbook 20.6)*.
 

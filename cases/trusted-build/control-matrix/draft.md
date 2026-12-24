@@ -59,6 +59,8 @@ A task is **implemented** when the build path, or the platform and product secur
 
 # Statement of Applicability {#sec-statement_of_applicability}
 
+The summary counts all 20 tasks listed, including the three excluded ones. The table after it gives the status, owner and evidence of each.
+
 <!-- control-summary -->
 
 <!-- control-matrix -->
