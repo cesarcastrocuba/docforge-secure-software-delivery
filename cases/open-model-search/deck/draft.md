@@ -127,6 +127,7 @@ Marketplace sellers send listings through the marketplace listings API as well a
 ---
 
 <!-- layout: comparison -->
+<!-- condensed: keep -->
 Kicker: Against the targets of the brief
 # Search met every target, and the gate stopped one bad upgrade
 
@@ -136,6 +137,7 @@ Kicker: Against the targets of the brief
 | Unpinned model files in production | None | None |
 | Changes released without the gate | None | None |
 | Stuffed listings in weekly audits | None | None since 18 May |
+| Search when the model fails | Keyword results | Yes, in every fault-injection test |
 | Upgrades blocked by the gate | Not a target | One, on 3 June {.highlight} |
 
 Source: [@srch-assumptions]

@@ -38,8 +38,8 @@ assumptions:
     why: "The handbook does not describe search logs."
     status: proposed
   - id: outcomes
-    value: "searches with no result fell from about 11 percent to about 3 percent; the weekly audit of top-ten results for the 500 most popular queries found no listing placed there by stuffed terms, hidden or visible, after 18 May; serving cost about 6,500 euros a month; data science wants to fine-tune on click data during 2026"
-    used_in: [case, adr, deck]
+    value: "searches with no result fell from about 11 percent to about 3 percent; the weekly audit of top-ten results for the 500 most popular queries found no listing placed there by stuffed terms, hidden or visible, after 18 May; the audit made part of SC-11 in requirements 1.1.0; every fault-injection test of the model service returned keyword results; serving cost about 6,500 euros a month; data science wants to fine-tune on click data during 2026"
+    used_in: [case, adr, security-requirements, control-matrix, deck]
     why: "The handbook gives no results for product search."
     status: proposed
   - id: control-status

@@ -112,7 +112,7 @@ columns:
 
 Sensitive information disclosure is partial because log masking recognises email addresses, phone numbers and order numbers, not names. A name typed into a query stays in the log for 90 days, next to a session pseudonym and not a customer identifier; the data protection officer accepted that remainder [@srch-assumptions].
 
-Vector and embedding weaknesses stay partial although hidden text is answered at indexing: visible stuffing is held back only by the pinned model, the seller limit and the gate. The gate tests only abuse the team has thought of, and the per-seller limit in the top ten went live only on 15 May, three days before all traffic [@srch-assumptions]. The weekly audit of the top ten for the 500 most popular queries is the control for what the suite does not yet know.
+Vector and embedding weaknesses stay partial although hidden text is answered at indexing: visible stuffing is held back only by the pinned model, the seller limit and the gate. The gate tests only abuse the team has thought of, and the per-seller limit in the top ten went live only on 15 May, three days before all traffic [@srch-assumptions]. The weekly audit of the top ten for the 500 most popular queries (SC-11) is the control for what the suite does not yet know.
 
 The six partial tasks fall into three groups:
 

@@ -9,7 +9,7 @@ SC-07,V15.1.1,No change to the model; the index pipeline or the ranking blend is
 SC-08,V2.2.3,Product vectors carry the model checksum that produced them and the query service serves only vectors made by its own pinned model,2,met,test,Index integration test with mixed versions,Search team
 SC-09,V2.2.1,Indexing removes hidden text before embedding: text hidden by markup or styling and zero-width or other invisible characters,1,met,test,Indexer unit tests with the April listings,Search team
 SC-10,V2.2.2,Hidden-text removal and length limits run in the indexing pipeline; the seller portal's own checks are not relied on,1,met,test,Indexer tests on listings sent through the marketplace listings API,Search team
-SC-11,V2.1.3,Ranking limits are documented: at most the first 200 tokens of a description are embedded and no seller holds more than three of the top ten results,2,met,review,Ranking specification 1.1,Head of search
+SC-11,V2.1.3,Ranking limits are documented: at most the first 200 tokens of a description are embedded and no seller holds more than three of the top ten results; the top ten for the 500 most popular queries is audited every week for listings placed there by abuse,2,met,review,Ranking specification 1.1; weekly audit reports,Head of search
 SC-12,V2.3.2,The per-seller limit of three listings in the top ten is enforced by the ranking service,2,met,test,Ranking service test,Search team
 SC-13,V15.1.3,Query embedding is documented as resource-demanding: queries are cut at 256 tokens and the model call has a 150 ms budget,2,met,review,Query service design,Search team
 SC-14,V15.2.2,The query service enforces the token cap; the model budget and a per-client rate limit,2,met,test,Load test before the canary,Search team
