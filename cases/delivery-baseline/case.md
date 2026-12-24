@@ -52,7 +52,7 @@ team of four specialists *(handbook 2.6)*.
 | Branch protection | 27 of 40 repositories *(handbook 1.6)* |
 | What was shipped | No SBOM or provenance for any artefact; dependency policy only on a wiki *(handbook 1.6)* |
 | Fixing | Median 31 days to fix a critical dependency vulnerability in production *(handbook 1.6)* |
-| Maturity | SAMM average 1.1 across the product line *(handbook 2.6)* |
+| Maturity | SAMM average 1.1 across the 30 streams of the product line *(handbook 2.6)* |
 
 ## 4. The problem
 
@@ -68,7 +68,7 @@ control, and what should the programme fix first with a fixed budget and without
 | Every path reviewed | Repositories with branch and workflow protection | 27 of 40 *(handbook 1.6)* | 40 of 40 |
 | Know what was shipped | Production artefacts with provenance | None *(handbook 1.6)* | All of checkout |
 | Fix fast | Median days to fix a critical dependency vulnerability in checkout production | 31 *(handbook 1.6)* | Under 10 *(assumed)* |
-| Practices at target | SAMM targets met | 0 of 9 | 9 of 9 *(handbook 2.6)* |
+| Practices at target | SAMM targets met | None of 9 | All 9 *(handbook 2.6)* |
 
 ## 6. Scope
 
@@ -133,14 +133,20 @@ common practice, which needed interviews with 38 busy people *(handbook 1.6, 2.6
 The baseline took five weeks and about 60 person-days. Its first measure was met on
 paper within two months: the 14 credentials moved to the secrets manager, but stayed
 long-lived, so the measure was redefined and federation finished the following quarter
-*(handbook 1.6)*. In the first phase, remediation targets led teams to close findings as
+*(handbook 1.6)*. Three of the 14 pushed images to a legacy registry that accepts only static
+keys; they were retired with it one quarter later *(handbook 15.3)*. In the first phase, remediation targets led teams to close findings as
 accepted risk, from 6% to 31% in two months, until acceptance needed two approvals and
-an expiry date *(handbook 2.6)*. After two years, long-lived pipeline credentials were
-gone, all 40 repositories were protected and the median fix time was 9 days; but the
-acquired chain's 15 repositories had never been counted *(handbook 23.6)*.
+an expiry date *(handbook 2.6)*.
+
+After two years, long-lived pipeline credentials were gone, all 40 repositories were
+protected and the median fix time was 9 days *(handbook 23.6)*. Eight of the nine SAMM targets
+were met; threat assessment stopped at 1.5 *(handbook 2.6)*. Checkout had cost 1.4 million
+euros *(handbook 23.6)* against a first plan of 0.6 million *(handbook 1.6)*. Preparing the
+review also showed that the acquired chain's 15 repositories had never been counted
+*(handbook 23.6)*.
 
 ## Provenance
 
-The figures come from Sections 1.2, 1.6, 2.2, 2.4, 2.5, 2.6 and 23.6 of the *Secure Software
+The figures come from Sections 1.2, 1.6, 2.1, 2.2, 2.4, 2.5, 2.6, 15.1, 15.3 and 23.6 of the *Secure Software
 Delivery Handbook* v1.0.0. The acquired chain and its closing date of 1 November 2024 are those of
 the enterprise architecture and security architecture cases.

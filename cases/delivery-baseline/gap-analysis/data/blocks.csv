@@ -18,7 +18,7 @@ B-16,Branch and workflow protection on every repository,technology,no,yes,develo
 B-17,Shared stateful self-hosted runners,technology,yes,no,eliminate,tools,Removed once ephemeral runners carry all jobs,B-14,WP-01
 B-18,Security testing in the pipelines,technology,yes,yes,,,,,
 B-19,Service inventory with owner and risk tier,data,no,yes,develop,information,Every repository and service recorded with an owning team and a tier from the data and money it handles,,WP-08
-B-20,Programme measures reviewed by a steering group,business,no,yes,develop,measurement,Four measures reviewed quarterly by the existing engineering steering group chaired by the chief technology officer,B-19,WP-09
+B-20,Programme measures reviewed by a steering group,business,no,yes,develop,measurement,Four measures and the root causes of closed high and critical findings reviewed quarterly by the existing engineering steering group chaired by the chief technology officer,B-19,WP-09
 B-21,Image registry that accepts federated pushes,technology,no,yes,develop,tools,Image pushes move from the legacy registry and its static keys to a registry that accepts the pipelines' federated credentials,B-13,WP-06
 B-22,Legacy image registry with static push keys,technology,yes,no,eliminate,tools,Switched off once every pipeline pushes to the new image registry,B-21,WP-06
 B-23,Training platform with role-based paths,application,no,yes,procure,tools,Hands-on paths for developers and champions tracked per team,B-02,WP-03

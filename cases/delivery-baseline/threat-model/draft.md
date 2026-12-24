@@ -25,7 +25,7 @@ document_control:
     - version: "1.1.0"
       date: "2024-05-10"
       author: "Product security"
-      changes: "Quick wins closed (console, scheduled job key); T-01 kept open after the credentials moved to the secrets manager but stayed long-lived; measure redefined; acceptance tied to the roadmap"
+      changes: "Quick wins closed (console, scheduled job key); T-01 kept open after the credentials moved to the secrets manager but stayed long-lived; measure redefined; T-15 and T-16 from the platform team's session in March; acceptance tied to the roadmap"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -34,7 +34,7 @@ This model covers the delivery system of Quillmere's checkout: about 40 reposito
 
 <!-- standards -->
 
-The chief information security officer asked for the baseline after a competitor disclosed a breach through a stolen pipeline token, and gave six weeks without stopping delivery [@base-handbook-1-6]. Two product security engineers and one platform engineer for half their time mapped every path from a change to production and checked each against the four assurances: what we wrote, what we used, how we built it and what we shipped [@base-handbook-1-6]. Version 1.0 recorded what they found after five weeks. Version 1.1 records the first two months of fixes and why the most important threat stays open.
+The chief information security officer asked for the baseline after a competitor disclosed a breach through a stolen pipeline token, and gave six weeks without stopping delivery [@base-handbook-1-6]. Two product security engineers and one platform engineer for half their time mapped every path from a change to production and checked each against the four assurances: what we wrote, what we used, how we built it and what we shipped [@base-handbook-1-6]. Version 1.0 recorded what they found after five weeks. Version 1.1 records the first two months of fixes, why the most important threat stays open, and two threats that the platform team found in March when it went through the OWASP CI/CD risks: pull request builds that run with deployment secrets, and administrators on everyday accounts [@plat-handbook-15-1].
 
 ## Assets {#sec-assets}
 
@@ -44,7 +44,7 @@ The chief information security officer asked for the baseline after a competitor
 | Pipeline identities | Can change production without review | Pipeline secrets; scheduled job host |
 | Pipeline definitions | Decide which secrets a job gets and what it deploys | Workflow files in each repository |
 | Built artefacts | What actually runs | Package and image registries |
-| Registry push keys | Decide which images enter the registries | Pipeline secrets |
+| Registry push keys and image signing key | Decide which images enter the registries and which look genuine | Pipeline secrets |
 | Delivery speed | About 120 deployments a week [@base-handbook-1-6] | The pipelines themselves |
 
 : Assets {#tbl-assets}
@@ -116,7 +116,7 @@ relations:
 
 : Trust boundaries and their state at the baseline {#tbl-boundaries}
 
-A boundary is only as strong as the weakest route across it. Branch protection on application code protects nothing if the workflow file that decides which secrets a job receives can be changed without the same review [@base-handbook-1-2].
+A boundary is only as strong as the weakest route across it. Branch protection on application code does not help if the workflow file that decides which secrets a job receives can be changed without the same review [@base-handbook-1-2].
 
 # Threats {#sec-threats}
 
@@ -124,7 +124,7 @@ A boundary is only as strong as the weakest route across it. Branch protection o
 
 <!-- risk-matrix -->
 
-Three threats are rated high in both likelihood and impact. T-01 is the competitor's breach and T-02 the route around every review the retailer already had; the plan addresses both first. T-05 comes later because it needs a registry product and a policy that teams can live with, and its acceptance is the longest. T-08 and T-10 were closed as quick wins in the first weeks, because closing them needed no change to how teams deliver.
+Three threats are rated high in both likelihood and impact. T-01 is the competitor's breach and T-02 the route around every review the retailer already had; the plan addresses both first. T-05 comes later because it needs a registry product and a policy that teams can live with; until then its risk is accepted. T-08 and T-10 were closed as quick wins in the first weeks, because closing them needed no change to how teams deliver.
 
 ## How an attacker would change what runs in checkout {#sec-attack-tree}
 
@@ -158,6 +158,8 @@ Feasibility is rated as the baseline found the system. Editing a workflow file n
 | Scheduled job on a workload identity; its key revoked | T-10 | Platform engineering | Quick win, done in March |
 | Federation for all pipeline identities | T-01, T-12 | Platform engineering | First |
 | Ephemeral runners, with a second hosted pool | T-04, T-14 | Platform engineering | First |
+| Untrusted runner group without secrets for pull request builds | T-15 | Platform engineering | First |
+| Separate privileged accounts with hardware keys for administrators | T-16 | Platform engineering | First |
 | Phishing-resistant MFA for source control | T-13 | Platform engineering | First |
 | Branch and workflow protection on all repositories | T-02, T-03 | Platform engineering | Second |
 | Break-glass for the incident script | T-09 | Platform engineering | Second |
@@ -169,11 +171,13 @@ Feasibility is rated as the baseline found the system. Editing a workflow file n
 
 Quick wins come first because they close a high-impact route without changing how teams deliver. The rest of the order ranks the gaps by the threat classes of the handbook: stolen pipeline credentials and editable pipeline definitions first [@base-handbook-1-6]. Consumption of malicious dependencies comes before publication, because the retailer consumes far more open-source packages than it publishes [@base-handbook-1-2]. The plan takes 12 months and about 0.6 million euros, mostly platform engineering time [@base-handbook-1-6].
 
+The table ranks what matters most; it is not a calendar. The platform team's migration plan of 22 March sets the calendar in waves from April to September 2024. It starts with the administrator accounts and protects branches in May and June, before runners in July and credentials in August. The reason is technical: a federated role trusts a protected branch, so the branch must be protected before the role exists [@base-assumptions].
+
 ## What two months showed {#sec-two-months}
 
 By April, all 14 credentials had moved from pipeline secrets to the cloud secrets manager, and the measure "long-lived credentials in pipelines" read zero [@base-handbook-1-6]. A follow-up review found that the pipelines read the same long-lived credentials from the secrets manager at the start of each job: an attacker able to run a job could still obtain them. The measure had counted where credentials were stored, not whether they were long-lived [@base-handbook-1-6].
 
-Version 1.1 therefore keeps T-01 open and redefines its measure as "pipeline identities without a short-lived federated credential", which resets the count to 14 [@base-handbook-1-6]. Federation is planned to finish in the third quarter of 2024 [@base-assumptions].
+Version 1.1 therefore keeps T-01 open and redefines its measure as "pipeline identities without a short-lived federated credential", which resets the count to 14 [@base-handbook-1-6]. Federation is planned to finish in the third quarter of 2024 [@base-assumptions]. Two rules follow for every other measure in this document: it counts the property that reduces the risk, and someone checks it against the systems before it is reported.
 
 # Residual Risk {#sec-residual_risk}
 
@@ -185,6 +189,7 @@ Version 1.1 therefore keeps T-01 open and redefines its measure as "pipeline ide
 | T-05 | Medium | A policy reduces but does not remove malicious versions published upstream | Product security |
 | T-06 | Medium | Provenance proves where an image was built, not that its source was safe | Platform engineering |
 | T-09 | Medium | A break-glass path must exist for incidents | Head of platform engineering |
+| T-16 | Medium | An administrator can still change every setting; hardware keys and the audit log limit misuse, they do not prevent it | Head of platform engineering |
 
 : Residual risk {#tbl-residual}
 
@@ -200,4 +205,4 @@ Dates and the ratings of the threat list are the case's own [@base-assumptions].
 
 # Validation {#sec-validation}
 
-Each path in the diagram was walked with a platform engineer, from a commit or a console to a running pod, and each credential was traced to what it could do in the cloud. The four routes that were not on any list were found this way, not by a scanner [@base-handbook-1-2]. The model is reviewed when a path is added or removed, and each monthly measure is checked against the threat it is meant to show.
+Each path in the diagram was walked with a platform engineer, from a commit or a console to a running pod, and each credential was traced to what it could do in the cloud. The four routes that were not on any list were found this way, not by a scanner [@base-handbook-1-2]. The threats marked mitigated were tested in March: a sign-in to the console from the office network without the privileged access path was refused, and a call with the scheduled job's old key was rejected by the cloud [@base-assumptions]. The model is reviewed when a path is added or removed, and at each phase gate of the roadmap.

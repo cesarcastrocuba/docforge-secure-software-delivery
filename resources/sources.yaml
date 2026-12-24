@@ -19,6 +19,11 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
+  - id: base-handbook-2-1
+    title: "Secure Software Delivery Handbook, Section 2.1: The Secure Software Development Framework"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
   - id: base-handbook-2-2
     title: "Secure Software Delivery Handbook, Section 2.2: OWASP SAMM"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

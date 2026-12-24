@@ -28,7 +28,7 @@ document_control:
     - version: "1.1.0"
       date: "2024-10-11"
       author: "Head of product security"
-      changes: "Rule for accepting high and critical findings after the first months of WP-04; WP-01 finished with three legacy-registry credentials left; risk for the acquired chain's systems"
+      changes: "Rule for accepting high and critical findings after the first months of WP-04; WP-01 finished with three legacy-registry credentials left, so the image registry of WP-06 starts in the fourth quarter instead of 2025; acceptance of T-01 renewed for those three; risk for the acquired chain's systems"
 ---
 
 # Context and Drivers {#sec-context_and_drivers}
@@ -54,7 +54,11 @@ The SAMM assessment of April 2024 averaged 1.1 across streams. It found level 2 
 - a dependency policy that existed only on a wiki;
 - a median of 31 days to fix a critical dependency vulnerability [@base-handbook-1-6].
 
-The threat model of the delivery system ranks the threats and orders the controls. Federation and ephemeral runners come first, protection of branches and workflow files second, and the curated registry and provenance third. That 12-month plan of about 0.6 million euros [@base-handbook-1-6] is funded inside this roadmap, not added to it [@base-assumptions]. Fitting it into the product line's capacity moved the curated registry to the second phase and provenance to the third. The chief information security officer therefore renewed the acceptance of the residual risks of the threat model, T-05 to the P2 gate and T-06 to the P3 gate.
+The threat model of the delivery system ranks the threats and orders the controls. Federation and ephemeral runners come first, protection of branches and workflow files second, and the curated registry and provenance third. That 12-month plan of about 0.6 million euros [@base-handbook-1-6] is funded inside this roadmap, not added to it [@base-assumptions]. Fitting it into the product line's capacity moved the curated registry to the second phase and provenance to the third. The chief information security officer therefore renewed three acceptances of the threat model:
+
+- T-01, whose acceptance ended on 30 September 2024, until 15 November 2024 and only for the three legacy-registry credentials;
+- T-05 until the P2 gate;
+- T-06 until the P3 gate, because until then nothing checks at admission where an image was built.
 
 # Target Architecture {#sec-target_architecture}
 
@@ -75,28 +79,30 @@ The gap analysis of 24 May 2024 grouped the assessment's 22 stream-level gaps an
 
 ## P1 Paths under control {#sec-plateau-p1}
 
-July to December 2024. Each package is placed in the plateau whose gate it must pass; several start earlier or run longer. Nobody can reach checkout or loyalty production with a stored key or an unreviewed change. Federation and ephemeral runners finished in September, except for three credentials that only the legacy registry accepts (WP-01). Protection and break-glass are rolled out per repository and finish before the sale freeze (WP-02). Every service gets an owner and a risk tier (WP-08), findings move into one place with remediation targets (WP-04), and the fifth specialist and a champion in every team are in place (WP-03).
+July to December 2024. Each package is placed in the plateau whose gate it must pass; several start earlier or run longer. At the end of P1 no stored key and no unreviewed change can deploy to checkout or loyalty production. One path stays open until P3: a pipeline job that is compromised can still push an image, and nothing refuses it at admission (T-06).
+
+Federation and ephemeral runners finished in September, except for three credentials that only the legacy registry accepts (WP-01). The platform team's rulesets have protected all 40 checkout repositories since June. What is left of WP-02 is the loyalty repositories, the break-glass procedure for the incident script and the responsibility matrix; all three finish before the sale freeze. The new image registry, the first step of WP-06, is brought forward to October so that the three credentials retire before the freeze too. Every service gets an owner and a risk tier (WP-08), findings move into one place with remediation targets (WP-04), and the fifth specialist and a champion in every team are in place (WP-03).
 
 **Gate:**
 
-- no pipeline identity without a short-lived federated credential, other than the three legacy-registry credentials, which retire in WP-06;
+- no pipeline identity without a short-lived federated credential; the three legacy-registry credentials revoked by 15 November;
 - 40 of 40 checkout repositories and every loyalty repository protected;
 - every finding in one place with an owner;
 - a champion with protected time in every team.
 
 ## P2 Practices in teams {#sec-plateau-p2}
 
-January to June 2025. Practice moves into the teams. Threat assessment and requirements by tier start with tier 1 services, run by the champions with product security (WP-05). The curated registry replaces direct use of public registries from January, and image pushes move to a registry that accepts federated credentials, which retires the legacy registry and its last three static keys (WP-06).
+January to June 2025. Practice moves into the teams. Threat assessment and requirements by tier start with tier 1 services, run by the champions with product security (WP-05). The curated registry replaces direct use of public registries, pipeline by pipeline, between January and March (WP-06).
 
 **Gate:**
 
 - every tier 1 service with a requirement set;
 - no build pulls from a public registry directly;
-- no long-lived credential in any pipeline.
+- the dependency policy enforced by the registry, and the wiki page withdrawn.
 
 ## P3 Evidence of what ships {#sec-plateau-p3}
 
-July to December 2025. The platform proves what it ships. SBOM and provenance are added for every checkout image, the payment path first, and then for loyalty (WP-07). The partner's SSDF practices for release integrity (PS.2, PS.3) close in this plateau [@base-ssdf]. The product line is reassessed when the 18 months end (WP-09).
+July to December 2025. The platform proves what it ships. The design and the build template of WP-07 start in the second quarter, as soon as both registries are in place. SBOM and provenance are then added for every checkout image, the payment path first, and after that for loyalty. The partner's SSDF practices for release integrity (PS.2, PS.3) close in this plateau, together with design review (PW.2) and root causes (RV.3) [@base-ssdf]. The product line is reassessed when the 18 months end (WP-09).
 
 **Gate:**
 
@@ -125,8 +131,8 @@ Each initiative is defined by the outcome it must change. Tools are one of its m
 | Item | Cost | Basis |
 | :--- | :--- | :--- |
 | Whole plan, people time included | About 1.1 million euros of the 1.2 million budget | [@base-handbook-2-6] |
-| Checkout delivery controls (WP-01, WP-02, WP-06, WP-07) | About 0.6 million euros, mostly platform engineering time, inside the plan | [@base-handbook-1-6] [@base-assumptions] |
-| Fifth specialist, champions' protected time and training platform (WP-03) | Inside the plan; split not published | [@base-handbook-2-6] |
+| Checkout delivery controls (WP-01, WP-02, WP-06, WP-07) | About 0.6 million euros, mostly platform engineering time, inside the plan; external testing and the bug bounty not included | [@base-handbook-1-6] [@base-assumptions] |
+| Everything else: fifth specialist, champions' protected time, training platform, findings store and requirements (WP-03, WP-04, WP-05, WP-08, WP-09) | About 0.5 million euros, the rest of the plan | [@base-handbook-2-6] |
 
 : Cost of the plan {#tbl-cost}
 
@@ -136,10 +142,10 @@ The remaining 0.1 million euros is held as contingency for the third phase, wher
 
 | Risk | Likelihood | Impact | Mitigation |
 | :--- | :--- | :--- | :--- |
-| A measure is met on paper | High: happened twice | High | Each measure counts the property that reduces risk, and each is checked against the systems once a quarter [@base-handbook-1-6] [@base-handbook-2-6] |
+| A measure is met on paper | High: it happened twice in 2024 | High | Each measure counts the property that reduces risk, and each is checked against the systems once a quarter [@base-handbook-1-6] [@base-handbook-2-6] |
 | A control slows the 120 weekly deployments | Medium | High | Platform defaults with a short migration per repository instead of review steps; deployment lead time on the steering group's dashboard [@base-handbook-1-6] |
 | Champions lose their protected time | Medium | Medium | Managers agree each champion's ten percent before the champion is named; the guild's attendance is reported quarterly |
-| The annual sale freezes changes from mid-November to the end of December | Certain | Medium | No platform migration in the freeze; WP-02 rollouts end by 15 November; the P1 gate is checked in the first week of January [@base-assumptions] |
+| The annual sale freezes changes from mid-November to the end of December | Certain | Medium | No platform migration in the freeze; the WP-02 rollouts and the move to the new image registry end by 15 November; the P1 gate is checked in the first week of January [@base-assumptions] |
 | Systems of the chain whose acquisition closes on 1 November 2024 stay outside the inventory | Medium | High | The acquired repositories enter WP-08's inventory, with their own baseline, when the integration programme hands them over [@base-assumptions] |
 | Provenance at Build Level 3 needs more runner work than planned | Medium | Medium | The payment path first; contingency held for the third phase |
 
@@ -184,7 +190,7 @@ Two approvals cost time. The rule therefore applies to high and critical finding
 
 ## The credentials measure {#sec-credentials-measure}
 
-The first measure of the programme was met on paper before the roadmap existed. All 14 credentials moved to the secrets manager, but they stayed long-lived, and the pipelines still read them at the start of each job [@base-handbook-1-6]. The measure now counts pipeline identities without a short-lived federated credential [@base-handbook-1-6]. When WP-01 finished in September 2024 it stood at three. Those three credentials push images to the legacy registry, which accepts only static keys. They retire with that registry when image pushes move to a registry that accepts federated credentials in WP-06 [@base-assumptions].
+The first measure of the programme was met on paper before the roadmap existed. All 14 credentials moved to the secrets manager, but they stayed long-lived, and the pipelines still read them at the start of each job [@base-handbook-1-6]. The measure now counts pipeline identities without a short-lived federated credential [@base-handbook-1-6]. When WP-01 finished in September 2024 it stood at three. Those three credentials push images to the legacy registry, which accepts only static keys. They retire with that registry by 15 November, when the last image pushes have moved to the registry that accepts federated credentials [@base-assumptions]. Until then each of them can only push to the legacy registry, and security operations is alerted when one is used from outside the pipeline's addresses.
 
 # Governance {#sec-governance}
 

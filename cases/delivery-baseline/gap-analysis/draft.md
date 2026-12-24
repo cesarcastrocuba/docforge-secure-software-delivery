@@ -69,7 +69,9 @@ The target is the product line at the end of the 18-month plan, on 31 December 2
 
 # SAMM Results and Targets {#sec-samm-result}
 
-Targets were set for nine streams: level 2 for most of them, and level 3 for the build process, because the payment service's build needs provenance that cannot be forged [@base-handbook-2-6]. Level 3 was not set anywhere else. Between the nine streams and their targets the assessment counted 22 stream-level gaps, each an activity of a target level that was not yet in place [@base-handbook-2-4]. The other streams keep their current level for this plan.
+Targets were set for nine streams: level 2 for most of them, and level 3 for the build process, because the payment service's build needs provenance that cannot be forged [@base-handbook-2-6]. Level 3 was not set anywhere else.
+
+The assessment counted 22 stream-level gaps [@base-handbook-2-4]: 22 of the 30 streams scored below level 2, the level at which SAMM expects a practice to be planned and repeated rather than left to individuals. Nine of the 22 carry the retailer's largest risks and obligations, and only those nine have a target in @tbl-samm. The other 13 have no target. The platform defaults and the training in the plan should lift some of them as well, so the reassessment scores all 30 streams and not only the nine [@base-assumptions].
 
 | Practice | Stream | Baseline | Target | Reason for the target | Blocks |
 | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -85,7 +87,7 @@ Targets were set for nine streams: level 2 for most of them, and level 3 for the
 
 : Baseline and target per SAMM stream (scores per stream are illustrative) {#tbl-samm}
 
-No target was met at the baseline. Security testing was left at level 2. Adding test types before tests can be derived from requirements and threats would only produce more findings that nobody owns [@base-handbook-2-2].
+No target was met at the baseline. The nine streams score 6.5 points together and need 19, which is 12.5 points to gain. Security testing was left at level 2. Adding test types before tests can be derived from requirements and threats would only produce more findings that nobody owns [@base-handbook-2-2].
 
 The secure deployment practice scored 2 overall [@base-handbook-2-6]. The deployment process stream scored 2.5: every service deploys through an automated process with approvals, but nothing verifies the integrity of what is deployed, so level 3 was not met. Secret management scored 1.5: secrets are kept out of code and injected by the pipeline, but they are long-lived and never rotated [@base-handbook-1-6]. The practice score is the average of the two streams, and it hid the credentials that the threat model ranks first.
 
@@ -101,31 +103,39 @@ The secure deployment practice scored 2 overall [@base-handbook-2-6]. The deploy
 
 Two blocks carry over unchanged. The shared service template already provides authentication and structured logging. Security testing in the pipelines already runs; it changes only when requirements give it something to test against.
 
-The dependencies set the order. Federation (B-13) comes before the long-lived credentials (B-12) can be retired, and ephemeral runners (B-14) before the shared runners (B-17) can be removed. Branch and workflow protection (B-16) comes before provenance (B-10), because provenance from a build that anyone can edit proves only that the build ran. Provenance also needs signing keys that no build step can read: at the baseline the only keys in pipelines were registry push keys, and nothing was signed. The legacy image registry accepts only static push keys, so it is replaced by a registry that accepts federated pushes (B-21) before SBOMs are stored with images. Findings in one place (B-08) come before remediation targets (B-05), because a target cannot be measured without them. Threat assessment and requirements need the champions (B-02) and the inventory with risk tiers (B-19) to know which services need them.
+The dependencies set the order. Federation (B-13) comes before the long-lived credentials (B-12) can be retired, and ephemeral runners (B-14) before the shared runners (B-17) can be removed. Branch and workflow protection (B-16) comes before provenance (B-10), because provenance from a build that anyone can edit proves only that the build ran. Provenance also needs signing keys that no build step can read. At the baseline the few images that were signed, such as those of the order service, were signed with a long-lived key in the pipeline's secrets, so a signature said little about who had built the image. The legacy image registry accepts only static push keys, so it is replaced by a registry that accepts federated pushes (B-21) before SBOMs are stored with images and before the last static keys can go. Findings in one place (B-08) come before remediation targets (B-05), because a target cannot be measured without them. Threat assessment and requirements need the champions (B-02) and the inventory with risk tiers (B-19) to know which services need them.
 
 ## Plan of action for the SSDF attestation {#sec-ssdf}
 
-The loyalty platform builds and deploys on the same pipeline platform and registries as the checkout, so the same blocks close its SSDF gaps [@base-ssdf]. The partner receives this table, with a date for each practice not yet met, instead of an attestation with exceptions [@base-handbook-2-6].
+The loyalty platform builds and deploys on the same pipeline platform and registries as the checkout, so the same blocks close its SSDF gaps [@base-ssdf]. The partner receives this table instead of an attestation with exceptions [@base-handbook-2-6]. It covers all 19 practices of SSDF 1.1; PW.3 is missing because version 1.1 merged it into PW.4. Fourteen practices are partly or fully in place. The five that are not concern design review, release integrity and root causes [@base-handbook-2-1] [@base-assumptions].
 
 | SSDF practice | Status at the baseline | Blocks | Planned by |
 | :--- | :--- | :--- | :--- |
-| PO.1 Define security requirements | Not met | B-04 | June 2025 |
-| PO.2 Roles, responsibilities and training | Not met | B-02, B-06, B-23 | December 2024 |
+| PO.1 Define security requirements | Partly met: rules for the platform, none by service tier | B-04 | December 2025 |
+| PO.2 Roles, responsibilities and training | Partly met: training exists, no owner per control | B-02, B-06, B-23 | December 2024 |
 | PO.3 Supporting toolchains | Partly met | B-08, B-15 | June 2025 |
-| PO.5 Secure development environments | Not met | B-13, B-14, B-17 | September 2024 |
-| PS.1 Protect all forms of code | Partly met | B-16 | December 2024 |
+| PO.4 Criteria for software security checks | Partly met: checks run, no agreed threshold | B-05, B-20 | March 2025 |
+| PO.5 Secure development environments | Partly met: hosted runners are isolated, shared ones are not | B-13, B-14, B-17 | September 2024 |
+| PS.1 Protect all forms of code | Partly met: 27 of 40 checkout repositories | B-16 | December 2024 |
 | PS.2 Release integrity verification | Not met | B-10 | December 2025 |
 | PS.3 Archive and protect each release, with provenance data (PS.3.2) | Not met | B-09, B-10 | December 2025 |
 | PW.1 Design to meet requirements and mitigate risks | Not met | B-03 | December 2025 |
-| PW.4 Reuse well-secured software | Not met | B-07, B-15 | June 2025 |
+| PW.2 Review the design against requirements and risks | Not met | B-03, B-04 | December 2025 |
+| PW.4 Reuse well-secured software | Partly met: shared template reused, packages taken from public registries | B-07, B-15 | June 2025 |
+| PW.5 Follow secure coding practices | Partly met: a standard exists, training is uneven | B-23 | December 2024 |
+| PW.6 Configure compilers and build tools for security | Partly met: settings differ by repository | B-10 | December 2025 |
+| PW.7 Review code | Partly met: review is required where branches are protected | B-16 | December 2024 |
 | PW.8 Test executable code | Met | B-18 | — |
+| PW.9 Ship secure settings by default | Met: the shared service template | B-11 | — |
 | RV.1 Identify and confirm vulnerabilities | Partly met | B-08 | March 2025 |
-| RV.2 Assess, prioritize and remediate | Not met | B-05 | March 2025 |
-| RV.3 Analyze root causes | Not met | None yet | Reassessment, January 2026 |
+| RV.2 Assess, prioritize and remediate | Partly met: findings are fixed, without targets | B-05 | March 2025 |
+| RV.3 Analyze root causes | Not met | B-08, B-20 | December 2025 |
 
 : SSDF practices, the blocks that close them and the planned dates {#tbl-ssdf}
 
-RV.3 has no block: root-cause analysis of recurring findings needs the findings in one place first, and the steering group decides at the reassessment whether it becomes a work package [@base-assumptions].
+RV.3 comes last for a reason: nobody can see that a flaw recurs until the findings are in one place (B-08). From then on, WP-09 adds a root-cause review of closed high and critical findings to each quarterly steering group meeting. The first reviews are due in the second half of 2025 [@base-assumptions].
+
+The head of product security keeps the evidence for each practice from the day its block goes live. The chief technology officer will sign the attestation only when no row is open, because the partner asked for a statement without exceptions.
 
 # Stakeholder Concerns and Impact {#sec-impact}
 
