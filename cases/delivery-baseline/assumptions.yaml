@@ -43,7 +43,7 @@ assumptions:
     why: "The handbook gives the acceptance rule for high and critical findings and the plan's 1.1 million euros, not these operating details."
     status: proposed
   - id: acquired-coverage
-    value: "the acquired chain's repositories shown with partial branch protection and no federation, SBOM or provenance; the third-year owner and the January and February 2027 dates; loyalty, storefront and customer accounts images with level 2 provenance and namespaces in audit mode"
+    value: "the acquired chain's repositories shown with partial branch protection and no federation, SBOM or provenance; the third-year owner and the January and February 2027 dates; loyalty, storefront and customer accounts images with level 2 provenance and namespaces in audit mode, the P3 gate unmet for them, and the acceptance of T-06 renewed in December 2025 by the chief information security officer until 30 June 2027 for those images only"
     used_in: [deck]
     why: "The handbook says their coverage was close to the original baseline, without values per control."
     status: proposed

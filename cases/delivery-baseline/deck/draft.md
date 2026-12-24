@@ -91,7 +91,7 @@ Kicker: Scorecard
 Source: [@base-handbook, Section 23.6]
 
 Note:
-Delivery held at about 120 deployments a week throughout. The last three long-lived credentials went when the legacy registry was retired. The roadmap promised level 3 for every checkout and loyalty image by December 2025. We missed that: storefront, customer accounts and loyalty have level 2 provenance, and their namespaces still run the admission policy in audit mode. They move by June 2027. These values cover the 40 repositories in the service catalogue only.
+Delivery held at about 120 deployments a week throughout. The last three long-lived credentials went when the legacy registry was retired. The roadmap promised level 3 for every checkout and loyalty image by December 2025. We missed that: storefront, customer accounts and loyalty have level 2 provenance, and their namespaces still run the admission policy in audit mode. So the P3 gate is not met and the plateau stays open. In December 2025 the chief information security officer renewed the acceptance of threat T-06, a modified image that nothing refuses, for the images of storefront, customer accounts and loyalty only. It expires on 30 June 2027, when they must have moved; the head of platform engineering owns the move. These values cover the 40 repositories in the service catalogue only.
 
 ---
 
