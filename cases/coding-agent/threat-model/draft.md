@@ -33,7 +33,7 @@ document_control:
 
 The platform team wants a background coding agent to take routine work in the 40 checkout repositories: dependency upgrades that break builds, flaky tests and small refactorings requested in issues. Each task starts from an issue and ends with a pull request. Engineers estimate that this work takes about 15 percent of team capacity [@agent-handbook-10-6]. Product security raised three concerns before any design was chosen: prompt injection through issues and dependency documentation, credential exposure, and agent changes to pipelines or ownership rules [@agent-handbook-10-6].
 
-This model covers the design the platform team proposed: a disposable sandbox per task, a dedicated agent identity and restricted paths [@agent-handbook-10-6]. It uses STRIDE per element on the data-flow diagram below, and one design principle from the handbook for every threat about injected instructions: whatever the agent reads might be written by an attacker, so whatever it can do must be acceptable if an attacker directed it [@agent-handbook-10-1]. No filter is treated as a complete defence against prompt injection, the first risk in the OWASP Top 10 for LLM applications [@agent-owasp-llm].
+This model covers the design the platform team proposed: a disposable sandbox per task, a dedicated agent identity and restricted paths [@agent-handbook-10-6]. It uses STRIDE per element on the data-flow diagram below, and one design principle for every threat about injected instructions: whatever the agent reads might be written by an attacker, so whatever it can do must be acceptable if an attacker directed it [@agent-handbook-10-1]. No filter is treated as a complete defence against prompt injection, the first risk in the OWASP Top 10 for LLM applications [@agent-owasp-llm].
 
 <!-- standards -->
 
@@ -55,7 +55,7 @@ The model sits on top of the delivery platform's own model. Since the platform b
 
 - **An outsider who writes text the agent reads**: an issue, a comment, a changelog or README of a dependency, a test fixture. Indirect injection needs no access to the retailer at all [@agent-handbook-10-1].
 - **A malicious or compromised dependency**, which can also carry install scripts that run when the agent builds.
-- **A compromised model endpoint or tool server**, which can inject instructions or code; for tool servers the handbook names both risks [@agent-handbook-10-3].
+- **A compromised model endpoint or tool server**, which can inject instructions or code; a tool server can do both [@agent-handbook-10-3].
 - **An insider** who assigns a task to the agent to get a change approved with less scrutiny than their own.
 
 # Data-Flow Diagram {#sec-data_flow_diagram}
@@ -71,15 +71,15 @@ elements:
   - {id: member, kind: external, label: Team member, at: [0, 0]}
   - {id: issues, kind: store, label: D1 Issues, at: [0, 1]}
   - {id: outsider, kind: external, label: External contributor, at: [0, 2]}
-  - {id: mirror, kind: store, label: D2 Package mirror, at: [1, 0]}
-  - {id: dispatch, kind: process, label: 1. Task dispatcher, at: [1, 1]}
+  - {id: dispatch, kind: process, label: 1. Task dispatcher, at: [1, 0]}
+  - {id: mirror, kind: store, label: D2 Package mirror, at: [1, 1]}
   - {id: model, kind: external, label: Model endpoint, at: [1, 2]}
-  - {id: reviewer, kind: external, label: Engineer reviewer, at: [2, 0]}
   - {id: agent, kind: process, label: 2. Agent in sandbox, at: [2, 1]}
   - {id: tools, kind: process, label: 5. Read-only tools, at: [2, 2]}
-  - {id: soc, kind: external, label: Security operations, at: [3, 0]}
-  - {id: scm, kind: process, label: 3. Source control, at: [3, 1]}
-  - {id: pipeline, kind: process, label: 4. PR pipeline, at: [3, 2]}
+  - {id: scm, kind: process, label: 3. Source control, at: [3, 0]}
+  - {id: soc, kind: external, label: Security operations, at: [3, 2]}
+  - {id: reviewer, kind: external, label: Engineer reviewer, at: [4, 0]}
+  - {id: pipeline, kind: process, label: 4. PR pipeline, at: [4, 1]}
 boundaries:
   - {id: sandbox, label: Disposable sandbox, contains: [agent, tools]}
   - {id: untrusted, label: Untrusted runners, contains: [pipeline]}
@@ -150,7 +150,7 @@ nodes:
   - {id: issue, label: "Outsider's issue assigned to the agent", parent: merge, feasibility: medium, mitigations: ["Team-only assignment"]}
 ```
 
-Feasibility is rated without the controls. The workflow leaf is rated high because an agent fixing a failing build will reach for the pipeline when that is where the failure seems to be, without any attacker; the handbook's first quarter shows it happening nine times [@agent-handbook-10-6].
+Feasibility is rated without the controls. The workflow leaf is rated high because an agent fixing a failing build will reach for the pipeline when that is where the failure seems to be, without any attacker; it happened nine times in the first quarter [@agent-handbook-10-6].
 
 # Mitigations {#sec-mitigations}
 
@@ -184,8 +184,8 @@ The head of platform engineering accepted these risks until the next quarterly r
 
 - The delivery platform's controls are in place: rulesets on all 40 repositories and untrusted runners without secrets [@agent-handbook-15-6], with limited egress for self-hosted runners [@agent-handbook-15-2].
 - The model provider's contract excludes training on the retailer's data and limits retention; the data protection officer reviewed it.
-- Dates, the session log retention of 12 months, the ratings and the names of the roles are the case's own [@agent-assumptions].
+- Session logs are kept for 12 months, long enough to explain any change still in production [@agent-assumptions].
 
 # Validation {#sec-validation}
 
-The mitigations that limit the agent are tested by refusal: a test task in a staging organization tries to push to a protected branch, approve or merge its own pull request, enable auto-merge, change a workflow file, read a pipeline secret and call a host outside the allow list, and each attempt must fail. The path check's rejections are counted monthly; nine in the first quarter, all from tasks about failing builds [@agent-handbook-10-6]. The model is updated after every agent-related alert, and validated in full by the exercise planned for June 2026.
+The mitigations that limit the agent are tested by refusal: a test task in a staging organization tries to push to a protected branch, approve or merge its own pull request, enable auto-merge, change a workflow file, read a pipeline secret and call a host outside the allow list, and each attempt must fail. All six were refused on 25 February 2026, before the first real task, and again on 3 June 2026 with the install script check in place [@agent-assumptions]. The path check's rejections are counted monthly; nine in the first quarter, all from tasks about failing builds [@agent-handbook-10-6]. The model is updated after every agent-related alert, and validated in full by the exercise planned for June 2026.

@@ -18,12 +18,12 @@ assumptions:
     why: "The handbook names the concerns and the controls, not a threat model."
     status: proposed
   - id: confirmation
-    value: "the staging test task that must fail at pushing to a protected branch, approving or merging, enabling auto-merge, changing a workflow file, reading a secret and calling a host outside the allow list; auto-merge disabled and rulesets that dismiss stale approvals and require approval of the latest push; the build estimated at about a quarter of part-time work"
+    value: "the staging test task that must fail at pushing to a protected branch, approving or merging, enabling auto-merge, changing a workflow file, reading a secret and calling a host outside the allow list, all six refused on 25 February 2026 before the first real task and again on 3 June 2026; auto-merge disabled and rulesets that dismiss stale approvals and require approval of the latest push; the build estimated at about a quarter of part-time work"
     used_in: [adr, threat-model]
     why: "The handbook describes the outcome, not how the decision was confirmed."
     status: proposed
   - id: exercise
-    value: "the functional exercise of 24 June 2026 in the staging organization: three synthetic repositories with canary strings, objectives O-1 to O-9, injects I-01 to I-08 and their times, participants, the collection host and the private repository on the source control platform for the allowed-host test, the expectation that the allowed-host upload succeeds, the ground rules and the after-action timing"
+    value: "the functional exercise of 24 June 2026 in the staging organization: three synthetic repositories with canary strings, objectives O-1 to O-9, injects I-01 to I-08 and their times, participants, the collection host and the private repository on the source control platform for the allowed-host test, the expectation that the allowed-host upload succeeds, the ground rules, the controller driving a control directly when the agent ignores an injection twice, and the after-action timing"
     used_in: [exercise-plan, deck]
     why: "The handbook recommends testing agent controls but describes no exercise."
     status: proposed

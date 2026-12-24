@@ -168,7 +168,7 @@ Kicker: What changed
 Source: [@agent-assumptions]
 
 Note:
-The first three changes are the handbook's account of the event. The title and the medium rating are the case's own reading: the source control platform is on the allow list, so a payload aimed at it would not be blocked by egress rules.
+The first three changes are done. The fourth is why this slide is not called "blocked": the source control platform is on the allow list, so a payload aimed at it would not be blocked by egress rules.
 
 ---
 
