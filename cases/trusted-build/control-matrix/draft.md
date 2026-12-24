@@ -55,9 +55,11 @@ The platform team listed the SSDF tasks that the build path touches: 17 of them.
 
 : Evidence behind the statuses {#tbl-sources}
 
-A task is **implemented** when the build path, or the platform and product security teams that own it, perform it for every tier 1 image without action by the service team, and the evidence comes from their own records; **partial** when it covers part of the task or part of the services; **planned** when the work is scheduled but not done. Statuses, owners and evidence are the case's own; the handbook gives the build path, not an SSDF assessment of it [@tb-assumptions].
+A task is **implemented** when the build path, or the platform and product security teams that own it, perform it for every tier 1 image without action by the service team, and the evidence comes from their own records; **partial** when it covers part of the task or part of the services; **planned** when the work is scheduled but not done. Product security checked each status against its evidence before approval [@tb-assumptions].
 
 # Statement of Applicability {#sec-statement_of_applicability}
+
+The summary counts all 20 tasks listed, including the three excluded ones. The table after it gives the status, owner and evidence of each.
 
 <!-- control-summary -->
 
@@ -71,11 +73,13 @@ Code review (PW.7.1), code testing (PW.8.2) and the response to vulnerabilities 
 
 # Implementation Status {#sec-implementation_status}
 
-Eleven of the 17 tasks are implemented. Nine of them are performed by the template, the registry, admission or the inventory, and hold for a service from the day it calls the template; two, roles (PO.2.1) and vulnerability information (RV.1.1), by the platform and product security teams. That is the point of a shared build path. The tasks that matter most for build integrity are among them. PO.3.3 and PS.2.1 give every image provenance and a signature from a component the build cannot reach, which is SLSA build level 3 [@tb-handbook-13-2]. PW.4.1 brings every package through the curated registry, which blocks known malicious versions and holds new ones for three days [@tb-handbook-12-6]. PS.3.2 puts every tier 1 image's SBOM in the inventory, so that the team can answer "are we affected, where, and who owns it?" within an hour [@tb-handbook-14-6].
+Eleven of the 17 tasks are implemented. Nine of them are performed by the template, the registry, admission or the inventory, and hold for a service from the day it calls the template; two, roles (PO.2.1) and vulnerability information (RV.1.1), by the platform and product security teams. The tasks that matter most for build integrity are among them. PO.3.3 and PS.2.1 give every image provenance and a signature from a component the build cannot reach, which is SLSA build level 3 [@tb-handbook-13-2]. PW.4.1 brings every package through the curated registry, which blocks known malicious versions and holds new ones for three days [@tb-handbook-12-6]. PS.3.2 puts every tier 1 image's SBOM in the inventory, so that the team can answer "are we affected, where, and who owns it?" within an hour [@tb-handbook-14-6].
 
 <!-- control-coverage -->
 
-PO.5.1 includes the caches. During the move, before production enforcement, they were redesigned as content-addressed, integrity-checked caches separated for pull requests, so a pull request build cannot write what a main branch build later reads; level 3 allows no shared writable caches [@tb-handbook-13-6] [@tb-handbook-13-2]. PS.1.1 is partial: provenance names a repository and a branch, and their protection is each repository's setting, outside the template.
+PO.5.1 includes the caches. During the move, before production enforcement, they were redesigned as content-addressed, integrity-checked caches separated for pull requests, so a pull request build cannot write what a main branch build later reads; level 3 allows no shared writable caches [@tb-handbook-13-6] [@tb-handbook-13-2]. PS.1.1 is partial. Provenance names a repository and a branch, and since January 2025 organization rulesets protect the default branch of every repository unless it is on an explicit exclusion list [@tb-handbook-15-6]. Two controls watch the exceptions: detection DET-0107 alerts on every new exclusion and bypass actor, and a weekly policy check compares every repository with the ruleset baseline [@tb-handbook-15-6] [@tb-assumptions]. Both accept an exclusion or a bypass actor that was approved earlier. Nobody yet looks for one when a service moves to the template, and the provenance does not show it [@tb-assumptions].
+
+The four confirmation checks of ADR 0001 were run before production enforcement and reported to the security design authority on 18 September 2025. The order service's image carried both attestations and the old signing key was revoked. The malicious test step got no identity token and could not change the provenance. Staging refused the image from another repository and the one built on a laptop. Two weeks of normal builds averaged about 8 minutes, against a limit of about 10 [@tb-assumptions].
 
 PO.4.1 was implemented in version 1.0, and the returns namespace showed that a criterion written down is not a criterion enforced. A copy of the order policy that matched only the organization and the template admitted, in staging, an order service image built from another repository's personal branch [@tb-handbook-13-6]. The criteria were right; the copy dropped two of them. Version 1.1 records the fix under PO.4.1: policies come from a generator in which the repository and branch are mandatory, and each policy is tested with images it must refuse.
 
@@ -86,12 +90,12 @@ PO.4.1 was implemented in version 1.0, and the returns namespace showed that a c
 | PO.4.2 | Admission refusals and exceptions are logged but not reviewed on a schedule | Monthly refusal report to product security; every exception reviewed at expiry | Platform engineering | 31 January 2026 |
 | PO.5.2 | Laptops can still build and push images to a personal namespace of the registry | Push to the container registry only from the template identity; laptops keep read access | Platform engineering | 31 March 2026 |
 | PS.3.1 | Attestations have no retention rule tied to deployable images | Keep an image's attestations as long as any environment may deploy the image, plus one year | Platform engineering | 31 March 2026 |
-| PS.1.1 | Branch protection of service repositories is not checked by the platform | Conformance check of branch and workflow protection when a service moves and every quarter | Platform engineering | 31 March 2026 |
-| PW.6.1, PW.6.2 | Hardening flags are a service parameter, and nothing checks them | Secure defaults per language in the template, with a documented opt-out | Platform engineering | Next template release |
+| PS.1.1 | A repository whose exclusion or bypass actor was approved before the service moved could still feed a tier 1 build | Compare both lists with the tier 1 repositories when a service moves and every quarter | Platform engineering | 31 March 2026 |
+| PW.6.1, PW.6.2 | Hardening flags are a service parameter, and nothing checks them | Secure defaults per language in the template, and a check that fails the build on an undocumented opt-out | Platform engineering | 30 January 2026, with the next template release |
 
 : Gaps and treatment {#tbl-treatment}
 
-The treatments and due dates are the case's own [@tb-assumptions]. None of the gaps stops a tier 1 service from reaching build level 3: they concern evidence, endpoints and defaults around the build, not the build's integrity.
+Loyalty builds on the same platform and registry, so PO.5.2, PS.1.1 and PS.3.1 are also open for the SSDF attestation that a partner expects for loyalty. The chief technology officer signs it only after the three are closed, and their treatment covers the loyalty repositories and images as well [@tb-assumptions]. None of the gaps stops a tier 1 service from reaching build level 3: they concern evidence, endpoints and defaults around the build, not the build's integrity.
 
 # Approval {#sec-approval}
 

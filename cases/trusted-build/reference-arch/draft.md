@@ -48,11 +48,11 @@ It covers the path from a commit on the main branch to a running workload: packa
 
 <!-- standards -->
 
-The target is SLSA build level 3: builds isolated from one another with no shared writable caches, and provenance generated and signed by a component that user-defined build steps cannot reach [@tb-handbook-13-2] [@tb-slsa]. The document cites SLSA 1.0, current when it was written; later versions keep the build levels and add a source track [@tb-handbook-13-2]. Build level 3 says nothing about source review or about the dependencies themselves; those come from branch protection and the curated registry.
+The target is SLSA build level 3: builds isolated from one another with no shared writable caches, and provenance generated and signed by a component that user-defined build steps cannot reach [@tb-handbook-13-2] [@tb-slsa]. The levels cited are those of the SLSA 1.0 build track. Version 1.1 replaced it in April 2025 and version 1.2 followed in November 2025; both keep the build levels, and 1.2 adds a source track [@tb-slsa-1-2]. Build level 3 says nothing about source review or about the dependencies themselves; those come from branch protection and the curated registry.
 
 # Problem and Context {#sec-problem_and_context}
 
-The delivery baseline found no SBOM or provenance for any artefact, and the supply chain assessment that followed found six pipeline actions used across most repositories running with long-lived cloud credentials [@tb-handbook-11-6]. It set level 3 as the target for the order service within a year [@tb-handbook-13-6], in line with level 3 for tier 1 artefacts [@tb-handbook-13-2]. The order service then deployed about 25 times a week from a repository-specific pipeline on a shared self-hosted runner and signed its image with a long-lived key stored as a pipeline secret [@tb-handbook-13-6].
+The delivery baseline found no SBOM or provenance for any artefact, and the supply chain assessment that followed found six pipeline actions used across most repositories running with long-lived cloud credentials [@tb-handbook-11-6]. It set level 3 as the target for the order service within a year [@tb-handbook-13-6], in line with level 3 for tier 1 artefacts [@tb-handbook-13-2]; the delivery roadmap moved the date to the end of 2025. At that time, in 2024, the order service deployed about 25 times a week from a repository-specific pipeline on a shared self-hosted runner and signed its image with a long-lived key stored as a pipeline secret [@tb-handbook-13-6]. The platform hardening then replaced the runner and moved the key to an external secrets manager, but the build still received the key and recorded no provenance [@tb-assumptions].
 
 At level 2 a malicious dependency running during the build can influence the output or the provenance; at level 3 the provenance is out of its reach [@tb-handbook-13-2]. A signature is only as good as the check made on it: a policy that checks only for a valid signature accepts images signed by any identity the certificate authority trusts, including identities an attacker can obtain [@tb-handbook-13-5].
 
@@ -70,13 +70,13 @@ At level 2 a malicious dependency running during the build can influence the out
 
 # Architecture Overview {#sec-architecture_overview}
 
-@fig-build-path shows the build path. The service repository calls the template by commit hash. The template runs the build job on a fresh hosted runner, which fetches packages from the curated registry against the lock file and then builds with no network access. The provenance job, inside the template and out of reach of the application's steps, takes the image digest, obtains a short-lived certificate for the template's workload identity and signs the image and its provenance. Images and attestations go to the internal container registry, and admission in each tier 1 namespace verifies them before a workload starts [@tb-handbook-13-6].
+@fig-build-path shows the build path. The service repository calls the template by commit hash. The template runs the build job on a fresh hosted runner, which fetches packages from the curated registry against the lock file and then builds with no network access. The provenance job, inside the template and out of reach of the application's steps, receives the finished image as an archive, computes its digest, obtains a short-lived certificate for the template's workload identity, signs the image and its provenance, and pushes them to the internal container registry. The build job has no credential for that registry [@tb-assumptions]. Admission in each tier 1 namespace verifies them before a workload starts [@tb-handbook-13-6].
 
 ```diagram
 type: c4-container
 id: fig-build-path
 title: "The trusted build path for a tier 1 image"
-alt: "The service repository calls the trusted build template by commit hash. The template runs an isolated build job on a fresh hosted runner, which fetches packages from the curated registry using the lock file and builds without network access, then pushes the image to the internal container registry. The provenance job inside the template gets a short-lived certificate from the keyless signing service with the template's workload identity and stores signed provenance in the registry. Admission in the tier 1 namespace verifies the signer, repository and branch before a workload starts."
+alt: "The service repository calls the trusted build template by commit hash. The template runs an isolated build job on a fresh hosted runner, which fetches packages from the curated registry using the lock file and builds without network access, then hands the image as an archive to the provenance job inside the template. The provenance job gets a short-lived certificate from the keyless signing service with the template's workload identity and pushes the image and its signed provenance to the internal container registry. Admission in the tier 1 namespace verifies the signer, repository and branch before a workload starts."
 legend: auto
 orientation: landscape
 style: outline
@@ -97,10 +97,10 @@ relations:
   - {from: repo, to: template, label: "Calls by commit hash", technology: "Workflow call"}
   - {from: template, to: build, label: "Runs", technology: "Job"}
   - {from: pkg, to: build, label: "Packages by lock file"}
-  - {from: build, to: oci, label: "Image digest"}
-  - {from: template, to: prov, label: "Digest and source", technology: "Job outputs"}
+  - {from: build, to: prov, label: "Image archive", technology: "Job artefact"}
+  - {from: template, to: prov, label: "Runs", technology: "Job"}
   - {from: prov, to: signer, label: "Identity token"}
-  - {from: prov, to: oci, label: "Signed provenance"}
+  - {from: prov, to: oci, label: "Image, signed provenance"}
   - {from: oci, to: admission, label: "Image and attestations"}
 ```
 
@@ -110,7 +110,7 @@ Signatures are recorded in a private deployment of the signing service's transpa
 
 ## The admission policy {#sec-admission-policy}
 
-A tier 1 namespace admits a workload only when its image has:
+A tier 1 namespace admits a workload built by its service only when the image has:
 
 | Check | Value for the order namespace |
 | :--- | :--- |
@@ -123,6 +123,8 @@ A tier 1 namespace admits a workload only when its image has:
 
 : Admission checks for the order namespace {#tbl-admission}
 
+Images the service does not build, such as a monitoring agent, are checked under the vendor rules in @sec-variations_and_options.
+
 The repository and the branch are the checks that matter most. A policy that matched the template identity alone would admit an image of any repository that uses the template [@tb-handbook-13-5]. Version 1.1 makes them mandatory fields of the policy generator, after a copied policy without them admitted a foreign image in staging (@sec-key_decisions).
 
 ## Caches {#sec-caches}
@@ -131,11 +133,13 @@ Build caches are content-addressed and integrity-checked, and pull request build
 
 # Architecture Building Blocks {#sec-architecture_building_blocks}
 
+Each building block states a capability; the solution building blocks in @sec-solution_building_blocks say what provides it today.
+
 <!-- reference-abbs -->
 
 # Solution Building Blocks {#sec-solution_building_blocks}
 
-The handbook leaves products open, and so does this document: each solution building block names a kind of product, not a vendor [@tb-assumptions]. The retired shared runner is listed so that a service's conformance can be checked against what it replaces.
+Each solution building block names a kind of product, not a vendor, so that a service can conform with whatever product the platform team runs [@tb-assumptions]. The order service's former build path is listed as retired so that a service's conformance can be checked against what it replaces.
 
 <!-- reference-sbbs -->
 
@@ -159,7 +163,7 @@ The handbook leaves products open, and so does this document: each solution buil
 
 | Attribute | Target | Evidence |
 | :--- | :--- | :--- |
-| Build integrity | SLSA build level 3 for every tier 1 image | Provenance from the template identity on every image in the namespace [@tb-handbook-13-6] |
+| Build integrity | SLSA build level 3 for every tier 1 image | Provenance from the template identity on every image the service builds [@tb-handbook-13-6] |
 | Build time | About 10 minutes or less for the order service | 9 minutes before, about 10 on the first template version, 8 after the cache redesign during the move [@tb-handbook-13-6] |
 | Deployment pace | About 25 deployments a week for the order service, unchanged | Deployment records [@tb-handbook-13-6] |
 | Admission accuracy | No legitimate deployment refused | None refused after enforcement; two locally built images refused [@tb-handbook-13-6] |
@@ -198,16 +202,16 @@ Feasibility is rated against the current design, with its controls. The image fr
 
 # Constraints {#sec-constraints}
 
-- Repositories must call a released version of the template by commit hash. Admission accepts only signer identities at released template commits, so a build from a template branch produces images no tier 1 namespace admits.
+- Repositories must call a released version of the template by commit hash. Admission accepts only signer identities at template commits on the list of accepted releases (@sec-governance), so a build from a template branch produces images no tier 1 namespace admits.
 - A build step that needs the network during the build phase is not allowed; downloads move to the fetch step and into the lock file.
-- The template runs only on the hosted runners; the shared self-hosted runner is retired for tier 1 builds.
+- The template runs only on hosted runners, and no build job may push to the container registry; the provenance job does.
 
 # Conformance {#sec-conformance}
 
 A tier 1 service conforms when:
 
 1. Its pipeline calls a released template version by commit hash and has no signing secret.
-2. Every image in its namespace carries provenance and SBOM attestations from the template identity.
+2. Every image it builds carries provenance and SBOM attestations from the template identity. Any other image in its namespace is verified under the vendor rules or runs under a documented exception (@sec-variations_and_options).
 3. Its namespace's admission policy was produced by the policy generator, names its repository and branch, and enforces in production.
 4. The policy's refusal tests pass: an image from another repository and an image built locally are refused [@tb-handbook-13-6].
 5. Its images are in the component inventory with their workloads and owner [@tb-handbook-14-6].
@@ -216,4 +220,8 @@ The platform team checks the five criteria when a service moves and every quarte
 
 # Governance {#sec-governance}
 
-The platform team owns the template and the policy generator. A change to either needs two reviewers from the platform team and a release; repositories update their pin through the dependency update tool. The security design authority approves changes to the admission checks and any exception longer than 30 days [@tb-assumptions]. This document is reviewed with each new tier 1 service and at least every six months; the next review is due by 12 June 2026.
+The platform team owns the template and the policy generator. A change to either needs two reviewers from the platform team and a release; repositories update their pin through the dependency update tool.
+
+Each namespace's policy takes its accepted template commits from one list of released versions, which the generator writes. A new release is added to the list before the update tool opens the pull requests that move the pins. The release before it stays accepted for 30 days, so services move at their own pace and an image built the week before can still be redeployed. A release with a security flaw is withdrawn: its commit leaves the list at once, the inventory lists the images whose provenance names it, and those services rebuild on the fixed release. Admission checks new workloads only, so pods already running continue until their replacement is ready; a pod rescheduled in between is refused, which makes the rebuild urgent. If tier 1 capacity is at risk, the two-person break-glass admits a named digest until the rebuild is done [@tb-assumptions].
+
+The security design authority approves changes to the admission checks and any exception longer than 30 days [@tb-assumptions]. This document is reviewed with each new tier 1 service and at least every six months; the next review is due by 12 June 2026.

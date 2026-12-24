@@ -26,7 +26,7 @@ document_control:
     - version: "1.0.1"
       date: "2025-10-03"
       author: "Checkout champion"
-      changes: "After the design review: token exchange by POST for a cart cookie, revocation checked on every request, T-14 for link previews"
+      changes: "After the design review: token exchange by POST for a cart cookie when the person opens the cart, revocation checked on every request, T-14 for link previews and scanners"
     - version: "1.1.0"
       date: "2025-12-12"
       author: "Checkout champion"
@@ -89,7 +89,7 @@ boundaries:
   - {id: marketing, label: Marketing, contains: [campaign]}
 relations:
   - {from: customer, to: bff, label: "save, share, convert"}
-  - {from: family, to: bff, label: "token, by POST"}
+  - {from: family, to: bff, label: "link; token by POST"}
   - {from: bff, to: family, label: "items, quantities"}
   - {from: bff, to: checkout, label: "cart requests, token"}
   - {from: checkout, to: carts, label: "carts, token hashes"}
@@ -118,15 +118,15 @@ Tokens are stored only as hashes, so the saved carts store cannot leak a working
 
 # Threats {#sec-threats}
 
+T-02 is the only threat rated high for both likelihood and impact: a shared view that shows the sharer's address is the competitor's leak. Five others are rated medium and high: T-01, T-05, T-06, T-08 and T-15. The team put T-05 beside T-02 for one reason. A share token shows items and quantities at worst, while a cart identifier that is not checked opens the owner's own view, with name and address. Both are closed in the service, not in the client. The sign-in codes showed why: a rule sat in the client library, and an app with an older version of it skipped the rule [@cart-handbook-4-6].
+
 <!-- threat-table -->
 
 <!-- risk-matrix -->
 
-The highest risks are T-02 and T-05: a link or an identifier that shows a customer's address. They are the competitor's leak and the commonest flaw in APIs that expose objects by identifier. Both are closed in the service, not in the client. The handbook's sign-in example shows why: a rule enforced only in a client library let a request through when the client changed [@cart-handbook-4-6].
-
 ## Abuse cases {#sec-abuse-cases}
 
-The session listed 11 abuse cases [@cart-handbook-3-6]; the four the handbook names are the first four rows, and the rest are the case's own [@cart-assumptions]. Each maps to threats in the table, and through them to the acceptance criteria in the security requirements.
+The session listed 11 abuse cases [@cart-handbook-3-6]; the first four rows are the ones the session ranked first [@cart-assumptions]. Each maps to threats in the table, and through them to the acceptance criteria in the security requirements.
 
 | Abuse case | Who | Threats |
 | :--- | :--- | :--- |
@@ -137,7 +137,7 @@ The session listed 11 abuse cases [@cart-handbook-3-6]; the four the handbook na
 | Change a cart identifier to read someone else's cart | Signed-in customer | T-05 |
 | Harvest links from referrers or logs | Outside attacker | T-06 |
 | Change the sharer's cart through the link | Link holder | T-07 |
-| Put a misleading message in a cart name | Link holder or sharer | T-09 |
+| Put script in a cart name to attack whoever displays it | Signed-in customer | T-09 |
 | Keep using a link after the sharer withdraws it | Link holder | T-11 |
 | Convert several carts to exceed a quantity limit | Bargain hunter | T-12 |
 | Scrape prices and stock through shared carts | Outside attacker | T-08 |
@@ -169,7 +169,7 @@ Feasibility is rated without the controls: a guessable link is exactly how the c
 
 # Mitigations {#sec-mitigations}
 
-Each mitigation is a backlog item. The session wrote 14 acceptance criteria for them, 12 automated as tests in the checkout pipeline [@cart-handbook-3-6]. The two manual ones are the limit on link opens, checked in the load test before the sale (T-08), and the absence of tokens from access logs, checked by inspection (T-06). The design review added three automated criteria for the token exchange, the cart cookie and revocation (T-06, T-11, T-14), and version 1.1 a manual one: the review of integrations that carry a token (T-15). That is 18 criteria, 15 of them automated. The security requirements document holds the criteria and their ASVS references. The work took about four person-days across the team, the champion and the specialists, against a feature estimate of 40 person-days [@cart-handbook-3-6].
+Each mitigation is a backlog item. The session wrote 14 acceptance criteria for them, 12 automated as tests in the checkout pipeline [@cart-handbook-3-6]. The two manual ones are the limit on link opens, checked in the load test before the sale (T-08), and the absence of tokens from access logs, checked by inspection (T-06). The design review added three automated criteria for the token exchange, the cart cookie and revocation (T-06, T-11, T-14), and version 1.1 a manual one: the review of integrations that carry a token (T-15). That is 18 criteria, 15 of them automated. The security requirements document holds the criteria and their ASVS references. The requirements work, before the design review, took about four person-days across the team, the champion and the specialists, against a feature estimate of 40 person-days [@cart-handbook-3-6].
 
 Three decisions shaped the design more than any single control:
 
@@ -181,26 +181,29 @@ Three decisions shaped the design more than any single control:
 
 The feature went live on 3 November 2025 and the penetration test before the sale found no issue in it [@cart-handbook-3-6] [@cart-assumptions]. A month later marketing started a campaign that emailed customers their saved carts with a "buy now" link. The link was built by a marketing tool outside the checkout team's control and carried the share token in clear in the email tracking system, where hundreds of marketing staff could read it [@cart-handbook-3-6]. The tool got the tokens by calling the share endpoint for each customer, which the internal service interface allowed [@cart-assumptions].
 
-Two things were wrong, and neither was in the shared view. The model had no flow out of the checkout team, so nobody asked who else could create a link. And the share endpoint trusted internal callers: it let a service create a link that no customer had chosen to share. The requirement that share links are visible only to the sharer and the people they choose had been applied to the feature, not to integrations other teams built on it [@cart-handbook-3-6]. Version 1.1 adds the campaign flows, the colleague as an attacker and T-15, and the share endpoint now accepts only the customer's own session. The exposed tokens were revoked, and the campaign now links to the signed-in cart page [@cart-handbook-3-6].
+Two things were wrong. The model had no flow out of the checkout team, so nobody asked who else could create a link. And the share endpoint trusted internal callers: it let a service create a link that no customer had chosen to share. The requirement that share links are visible only to the sharer and the people they choose had been applied to the feature, not to integrations other teams built on it [@cart-handbook-3-6]. Version 1.1 adds the campaign flows, the colleague as an attacker and T-15, and the share endpoint now accepts only the customer's own session. The exposed tokens were revoked, and the campaign now links to the signed-in cart page [@cart-handbook-3-6].
+
+The leak was also a personal data breach. The tracking system held about 31,000 links next to the email addresses they were sent to, so a colleague who opened one could see what a named customer meant to buy. The data protection officer assessed it on 9 December, the day after it was found. The readers were staff bound by confidentiality, the shared view shows no name or delivery address, and every token had been revoked. The officer judged a risk to customers unlikely, so the breach was documented under Article 33(5) of the GDPR and not notified to the supervisory authority under Article 33(1) [@cart-gdpr] [@cart-assumptions].
 
 # Residual Risk {#sec-residual_risk}
 
 | Threat | Residual | Why it remains | Owner |
 | :--- | :--- | :--- | :--- |
-| T-08 | Medium | The limits were set from last year's sale profile and have not yet held a sale peak | Checkout product owner |
+| T-08 | Medium | The limits, set from last year's sale profile, held through the November peak; the season is still running and automated clients keep probing | Checkout product owner |
 | T-15 | Medium | Review depends on other teams knowing that a token is a capability | Checkout product owner |
+| T-06, T-14 | Low, under exception EX-01 | The link stays in the message the sharer sent and its token in the URL of the first request: whoever stores either can open the cart for up to 14 days and sees items and quantities. EX-01 in the security requirements accepts this until 30 June 2026 | Checkout product owner |
 | T-02, T-05 | Low | Covered by tests that call the service directly, not through the storefront | Checkout champion |
 
 : Residual risk {#tbl-residual}
 
-The checkout product owner accepted these residual risks until the feature's review three months after launch, planned for February 2026.
+The checkout product owner accepted these residual risks until the feature's review three months after launch, planned for February 2026; the exception for T-06 and T-14 has its own date.
 
 # Assumptions {#sec-assumptions}
 
 - The service template's authentication, session handling and logging are correct; the checkout service's system model covers them [@cart-handbook-1-6].
 - The storefront loads no third-party script on the shared cart page; the page has its own content security policy.
-- Dates, the cart name limit, the retention period and the ratings are the case's own [@cart-assumptions].
+- The ratings are the judgement of the three people in the session; the fraud analyst set the likelihoods for prices and stock from last season's cases [@cart-assumptions].
 
 # Validation {#sec-validation}
 
-Every mitigation is checked by an acceptance criterion, except the open records of T-10, which the sharer sees, and the retention job of T-13, checked by its monthly report. The tests for T-02 and T-05 call the checkout service directly, without the storefront, so a client that forgets a rule cannot hide a gap, as the handbook's sign-in example recommends [@cart-handbook-4-6]. The penetration test before the sale covered the shared cart page and the conversion. Monitoring reports invalid-token opens per week, which feeds T-01 and T-08. The model is updated when a flow is added, including flows that other teams build on the feature.
+Every mitigation is checked by an acceptance criterion, except the open records of T-10, whose count the sharer sees, and the retention job of T-13, checked by its monthly report. The tests for T-02 and T-05 call the checkout service directly, without the storefront, so a client that forgets a rule cannot hide a gap [@cart-handbook-4-6]. The penetration test before the sale covered the shared cart page and the conversion. Monitoring reports invalid-token opens per week, which feeds T-01 and T-08. The model is updated when a flow is added, including flows that other teams build on the feature.

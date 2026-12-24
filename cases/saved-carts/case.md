@@ -1,6 +1,6 @@
 ---
 title: Secure design of saved carts
-summary: The checkout team gives a new sharing feature its security requirements, threat model and design review in four person-days, ships it before the sale, and then finds that the weakest point was an integration built by another team.
+summary: The checkout team gives a new sharing feature its security requirements and threat model in four person-days, reviews the design before the build, ships it before the sale, and then finds that the weakest point was an integration built by another team.
 source:
   title: Secure Software Delivery Handbook (release v1.0.0)
   url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd
@@ -51,7 +51,7 @@ without missing the sale?*
 
 | Objective | Measure | Target |
 | --- | --- | --- |
-| Proportionate effort | Person-days of security work against the 40-day feature | Under 10% *(assumed)* |
+| Proportionate effort | Person-days of requirements and threat modelling work against the 40-day feature | Under 10% *(assumed)* |
 | Every risk tested | Acceptance criteria automated as tests | At least 80% *(assumed)* |
 | No exposed addresses | Personal data reachable through a share link | None |
 | No abuse in season | Confirmed fraud through saved carts in the first three months | None |
@@ -111,16 +111,24 @@ attending: the champion, a fraud analyst and a product security engineer.
 ## Epilogue: what happened
 
 This section is written after the fact; the brief above is what the team started from.
-Requirements work took about four person-days against a 40-day feature. The catalogue gave
+Requirements work took about four person-days against a 40-day feature: 10%, so the effort
+target of under 10% was narrowly missed. The four days cover the abuse case session, the requirements,
+the threat model and the acceptance criteria. The design review and its six fixes took about three
+more, inside the feature's estimate; the load test and the penetration test belong to the
+sale preparation of the whole checkout and are not counted *(assumed)*. The catalogue gave
 18 requirements, 13 of them met by the template and platform; the session found 11 abuse
 cases, and the team wrote 14 acceptance criteria, 12 of them automated. The penetration
 test before the sale found nothing in the feature, and in three months there was no abuse,
-with about 2,000 blocked attempts a week to open expired or invalid links. A month after
+with about 2,000 blocked attempts a week to open expired or invalid links. No delivery address
+was reachable through a link, before or after launch. A month after
 launch, a marketing campaign put share tokens in clear into an email tracking system
 read by hundreds of marketing staff; the tokens were revoked and integrations that carry a
 capability token now need the owning team's review *(handbook 3.6)*. In the case, the
-marketing tool had created those links through the share endpoint, which now accepts only
-the customer's own session *(assumed)*.
+marketing tool had created those links, about 31,000 of them, through the share endpoint, which
+now accepts only the customer's own session. A link next to an email address shows colleagues
+what a customer meant to buy, so the data protection officer recorded a personal data breach.
+It was judged unlikely to put customers at risk, and was documented without being notified to
+the supervisory authority *(assumed)*.
 
 ## Provenance
 

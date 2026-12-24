@@ -16,7 +16,7 @@ Kicker: Engineering managers and the chief information security officer
 What the inventory and the update graph bought us, and the two gaps they did not close
 
 Note:
-On 20 July 2026 a critical remote code execution flaw was published in the JSON library almost every checkout service uses. This is how the response went, where it was faster than in 2021, and what we changed after it [@lib-handbook, Section 20.6].
+On 20 July 2026 a critical remote code execution flaw was published in the JSON library almost every checkout service uses. This is how the response went, where it was faster than in 2021, and what we changed after it.
 
 ---
 
@@ -28,7 +28,7 @@ A critical flaw, exploit code public, in almost every JVM component
 
 <!-- layout: cards -->
 Kicker: Against Log4Shell in 2021
-# We knew where we stood in 20 minutes, not nine days
+# We fixed 60 components in six days; in 2021 it took nine
 
 ## Find
 - 20 minutes to 60 components
@@ -39,8 +39,8 @@ Kicker: Against Log4Shell in 2021
 - Against about 60 in 2021
 
 ## Fix
-- 7-day target met
-- Last fix on day six
+- Six days, inside the 7-day target
+- Nine days in 2021
 
 Source: [@lib-handbook, Section 20.6]
 
@@ -111,17 +111,18 @@ The override sat in an internal library that all seven services used. The resolv
 
 <!-- layout: content -->
 Kicker: No gateway inside
-# Internal components had no mitigation, and two waited four days for a fix
+# Internal components had no mitigation, and nine missed the 48-hour target
 
 - Gateway protected only the 14 exposed services
 - 46 internal components relied on the fix alone
-- Two needed a framework upgrade first
-- Security and engineering heads accepted it in writing
+- 37 were fixed within 48 hours and seven a few hours late
+- Two waited four days for a framework upgrade
+- Written acceptance covered only those two
 
 Source: [@lib-assumptions]
 
 Note:
-This gap is the case's own reading of the handbook's targets: 48 hours to mitigate an Act finding, and a recorded risk acceptance when a target cannot be met.
+The target is 48 hours to mitigate an Act finding, or a recorded risk acceptance when that cannot be met. No status post showed that the seven had passed it. The playbook now counts overdue components, names their owners and gives a tier 1 approval 24 hours before the head of engineering decides.
 
 ---
 
@@ -138,13 +139,13 @@ Kicker: What changed
 - For platform-managed libraries
 
 ## Mitigation
-- Named in each runbook
-- Or a dated acceptance
+- In tier 1 runbooks by 30 October
+- Until then, a dated acceptance
 
-Source: [@lib-handbook, Section 20.6]
+Source: [@lib-assumptions]
 
 Note:
-The closure rule and the override check are the changes the handbook records. The internal mitigations and playbook version 2.0 are the case's own follow-up.
+The closure rule has applied since 31 July and the override check since 21 August, with playbook version 2.0. Naming the interim mitigations is still work for the engineering managers in this room: a feature switch or a network policy per tier 1 service, due on 30 October. Until a runbook names one, an Act component without a gateway needs a dated acceptance before the 48 hours end.
 
 ---
 
@@ -160,7 +161,7 @@ Kicker: Our own products
 Source: [@lib-assumptions]
 
 Note:
-Publishing statements as VEX documents in CSAF follows the handbook's advice on machine-readable advisories. The day-two timing is the case's own.
+The statements go out as VEX documents in CSAF, so partners' tools can read them. The policy now promises one working day; in July there was no promise, and the statement was out on the second day.
 
 ---
 

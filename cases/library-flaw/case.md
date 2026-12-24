@@ -50,12 +50,12 @@ prove that each is fixed, and tell partners where its own products stand?*
 | Protect | Act findings mitigated | 48 hours *(handbook 20.6)* |
 | Fix | Act findings fixed and verified | 7 days *(handbook 20.6)* |
 | Suppliers | Statements from critical delivery suppliers | Two days *(assumed)* |
-| Partners | Statement on the retailer's own products | One working day *(assumed)* |
+| Partners | Statement on the products the retailer distributes | One working day *(assumed)* |
 
 ## 5. Scope
 
 In scope: the 60 affected components of checkout, the gateway, the platform file and internal
-libraries, supplier statements, and the PSIRT's statements on the retailer's own products. Out of
+libraries, supplier statements, and the PSIRT's statements on the products the retailer distributes. Out of
 scope: the stores' point-of-sale and warehouse systems.
 
 ## 6. Stakeholders
@@ -67,7 +67,8 @@ scope: the stores' point-of-sale and warehouse systems.
 | Internal library owners | Release fixed libraries in graph order |
 | Engineering managers | Approve tier 1 updates; own interim mitigations |
 | PSIRT | Statements and advisories on the retailer's products |
-| Chief information security officer | Severity 1 decisions and risk acceptances |
+| Product security lead and head of engineering | Accept the risk of an Act finding together |
+| Chief information security officer | Informed of severity 1 and of risk acceptances; decides on notifications; approves the report and the playbook |
 
 ## 7. What is asked of the team
 
@@ -98,7 +99,9 @@ This section is written after the fact; the brief above is what the team started
 An SBOM query found the library in 60 components within 20 minutes; a gateway rule was live
 within three hours; all 14 internet-facing services were fixed within 30 hours, 58 of 60
 components within four days and the last two within six days, for about 12 person-days
-against an estimated 60 for Log4Shell. On day two, seven services showed as fixed when a
+against an estimated 60 for Log4Shell. The gateway rule did not cover the 46 internal
+components. When they were raised to Act on day two, nothing but the fix could protect them,
+and nine were still open 48 hours later *(assumed)*. Also on day two, seven services showed as fixed when a
 shared library's version override still pulled in the vulnerable version; the closure rule
 now accepts only the SBOM of the deployed image *(handbook 20.6)*.
 

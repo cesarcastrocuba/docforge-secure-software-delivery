@@ -50,8 +50,9 @@ closes the worst paths first, without stopping deployments?*
 ## 5. Scope
 
 In scope: the 40 checkout repositories, runners, platform administration and audit,
-pipeline credentials and secrets. Out of scope: the cloud landing zone and build
-provenance.
+pipeline credentials and secrets. Out of scope: the cloud landing zone, build
+provenance and the replacement of the legacy image registry, which the delivery programme's
+roadmap plans separately *(assumed)*.
 
 ## 6. Stakeholders
 
@@ -93,7 +94,10 @@ staged over two quarters *(handbook 15.6)*.
 This section is written after the fact; the brief above is what the team started from.
 The work took about 110 person-days of platform team time over two quarters and about two
 days per product team; deployments continued at about 120 a week with no outage caused by
-the changes, and every objective was met. A purple team exercise the following year,
+the changes. The plan was accepted in October 2024 with one exception: three of the 14
+credentials pushed images to a legacy registry that accepts only static keys, and they were
+revoked when that registry was retired in the next quarter *(handbook 15.3)*. From then on
+every objective was met. A purple team exercise the following year,
 starting from a compromised developer laptop, could not reach production through the
 pipeline. Three months after completion, a repository imported from an acquired company's
 instance sat outside the ruleset, with a copied long-lived token, until the weekly policy
@@ -101,5 +105,5 @@ check found it four days later *(handbook 15.6)*.
 
 ## Provenance
 
-The figures come from Sections 1.6, 15.1, 15.2, 15.3, 15.4 and 15.6 of the *Secure Software
+The figures come from Sections 1.6 and 15.1 to 15.6 of the *Secure Software
 Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.

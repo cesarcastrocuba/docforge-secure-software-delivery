@@ -19,6 +19,11 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
+  - id: base-handbook-2-1
+    title: "Secure Software Delivery Handbook, Section 2.1: The Secure Software Development Framework"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch02-secure-development-programmes-and-maturity.qmd"
   - id: base-handbook-2-2
     title: "Secure Software Delivery Handbook, Section 2.2: OWASP SAMM"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
@@ -99,6 +104,11 @@ sources:
     publisher: "OWASP Foundation"
     date: "2025-05-30"
     url: "https://github.com/OWASP/ASVS/tree/master/5.0"
+  - id: cart-gdpr
+    title: "Regulation (EU) 2016/679, General Data Protection Regulation"
+    publisher: "European Union"
+    date: "2016-04-27"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
   - id: cart-assumptions
     title: "Saved carts case: illustrative assumptions (cases/saved-carts/assumptions.yaml)"
     publisher: "DocForge secure software delivery examples"
@@ -154,6 +164,16 @@ sources:
     publisher: "Open Source Security Foundation"
     date: "2023-04-19"
     url: "https://slsa.dev/spec/v1.0/levels"
+  - id: tb-handbook-15-6
+    title: "Secure Software Delivery Handbook, Section 15.6: Hardening the shared build platform"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: tb-slsa-1-2
+    title: "Announcing SLSA v1.2"
+    publisher: "Open Source Security Foundation"
+    date: "2025-11-24"
+    url: "https://slsa.dev/blog/2025/11/announce-slsa-v1.2"
   - id: tb-ssdf
     title: "NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1"
     publisher: "National Institute of Standards and Technology"
@@ -191,6 +211,11 @@ sources:
     url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
   - id: plat-handbook-15-4
     title: "Secure Software Delivery Handbook, Section 15.4: Protecting source control"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"
+  - id: plat-handbook-15-5
+    title: "Secure Software Delivery Handbook, Section 15.5: Secrets in pipelines"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd"

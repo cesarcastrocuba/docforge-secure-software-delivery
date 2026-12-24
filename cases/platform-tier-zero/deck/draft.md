@@ -16,7 +16,7 @@ Kicker: Engineering managers and security operations
 Five waves, 120 deployments a week, and the repository that came in through the side door
 
 Note:
-The platform that builds and deploys checkout now has the controls of a tier 0 system. This is the order we did it in, what it cost the teams, and the gap we found after we thought we were done [@plat-handbook, Section 15.6].
+The platform that builds and deploys checkout now has the controls of a tier 0 system. This is the order we did it in, what it cost the teams, and the gap we found after we thought we were done.
 
 ---
 
@@ -45,7 +45,7 @@ Kicker: The platform at the start
 Source: [@plat-handbook, Sections 1.6 and 15.1]
 
 Note:
-The keys, the runners and the 13 unprotected repositories come from the delivery baseline; the administrators on everyday accounts and the pull request builds with deployment secrets come from the platform team's threat model with the OWASP CI/CD risks. That one stolen account was enough is the case's own reading of those findings, not a tested attack.
+The keys, the runners and the 13 unprotected repositories come from the delivery baseline; the administrators on everyday accounts and the pull request builds with deployment secrets come from the platform team's threat model with the OWASP CI/CD risks. Nobody had tested the full path from one stolen account to production; the title is our conclusion from the two reviews.
 
 ---
 
@@ -80,19 +80,19 @@ Kicker: The order
 - Privileged administrators; audit log; read-only job token
 - Organization rulesets on branches and workflow files
 - Pull request builds without secrets; ephemeral runner groups
-- Federated roles replace the 14 cloud keys
+- Federated roles replace stored cloud keys
 - Remaining secrets to an external manager
 
 Source: [@plat-handbook, Section 15.6]
 
 Note:
-Federated roles name the repository, the protected branch, the workflow and the environment, so they could only come after branches were protected.
+Federated roles name the repository, the protected branch, the workflow and the environment, so they could only come after branches were protected. Eleven of the 14 keys were replaced this way in August and September.
 
 ---
 
 <!-- layout: cards -->
 Kicker: Results
-# Every acceptance criterion held, and delivery never stopped
+# Four of five criteria held at acceptance, the fifth a month later
 
 ## Cost
 - About 110 platform days
@@ -104,12 +104,12 @@ Kicker: Results
 
 ## Controls
 - Rulesets on all 40 repositories
-- No long-lived cloud keys
+- Last cloud keys gone in November
 
 Source: [@plat-handbook, Section 15.6]
 
 Note:
-All runners are ephemeral, pull request builds have no secrets, and security operations receives the platform's audit log.
+All runners are ephemeral, pull request builds have no secrets, and security operations receives the platform's audit log. The late criterion was the cloud keys: in October three of the 14 were still needed by a legacy image registry that accepts only static keys. They were accepted as an exception for five weeks and revoked on 14 November.
 
 ---
 
@@ -162,7 +162,7 @@ events:
 Source: [@plat-handbook, Section 15.6]
 
 Note:
-The handbook gives day 0 and day 4. The exact days of the revocation and the ruleset change are the case's own reading. A detection on the audit log now alerts within minutes of an import or of a change that drops a repository from a ruleset.
+Day 0 is 13 January 2025. A detection on the audit log now alerts within minutes of an import or of a change that drops a repository from a ruleset.
 
 ---
 
@@ -185,7 +185,7 @@ Kicker: What changed
 Source: [@plat-handbook, Section 15.6]
 
 Note:
-The ruleset default and the change process for imports are the handbook's fixes. The detection and its response, a full secret scan of the imported history and a workflow review, are the case's own. The weekly policy check stays as a second line. It found the gap; it found it four days late.
+The analyst who gets the alert for an import starts two checks: a full secret scan of the imported history and a review of its workflows. The weekly policy check stays as a second line. It found the gap; it found it four days late.
 
 ---
 

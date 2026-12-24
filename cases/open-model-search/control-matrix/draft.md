@@ -39,11 +39,11 @@ It answers two questions. For the security design authority: which tasks does th
 
 <!-- standards -->
 
-The task names are short labels; the full text of each task is in SP 800-218A. Where the retailer reports against NIST CSF 2.0, the matrix names the subcategory.
+The task names are short labels; the full text of each task is in SP 800-218A. Where the retailer reports against NIST CSF 2.0, the matrix names the subcategory, the same one that the matrix of the trusted build path uses for a shared task.
 
 # Method {#sec-method}
 
-Only tasks that the pipeline touches are listed: 30 of the profile's tasks. The tasks of the platform's trusted build path, which builds the query service and the indexer like any other service, are left to that path's own matrix; PW.6.1 is listed as excluded because a reader might expect it here.
+The matrix lists 30 of the profile's tasks. The pipeline touches 29 of them; the thirtieth, PW.6.1, is listed as excluded because a reader might expect it here. The tasks of the platform's trusted build path, which builds the query service and the indexer like any other service, are left to that path's own matrix.
 
 | Source | What it gave the matrix |
 | :--- | :--- |
@@ -56,9 +56,11 @@ Only tasks that the pipeline touches are listed: 30 of the profile's tasks. The 
 
 : Evidence behind the statuses {#tbl-sources}
 
-A task is **implemented** when the pipeline meets it for every release and the evidence comes from the pipeline's own records; **partial** when it holds for part of the task; **planned** when the work is scheduled; **not-implemented** when nothing is scheduled. The statuses, owners and evidence are the case's own [@srch-assumptions].
+A task is **implemented** when the pipeline meets it for every release and the evidence comes from the pipeline's own records; **partial** when it holds for part of the task; **planned** when the work is scheduled; **not-implemented** when nothing is scheduled. Product security checked each status against its evidence before approval [@srch-assumptions].
 
 # Statement of Applicability {#sec-statement_of_applicability}
+
+The summary counts all 30 listed tasks, including the excluded one. The table after it gives the status, owner and evidence of each.
 
 <!-- control-summary -->
 
@@ -76,7 +78,7 @@ Twenty-one tasks are implemented, most of them by the decision to treat the mode
 
 <!-- control-coverage -->
 
-Two of the new tasks of SP 800-218A carried the canary. PW.3.3, adversarial samples in testing data, is what made the gate useful: on 3 June a candidate model improved relevance by about 4 percent but let 61 percent of the adversarial listings back into the top ten, and the gate blocked it [@srch-assumptions]. Without those listings in the suite, the upgrade would have looked like a plain improvement. PS.1.2, protection of testing data, follows from it: whoever can edit the adversarial set can weaken the gate, so the set lives in a versioned repository with restricted write access.
+Two of the new tasks of SP 800-218A carried the canary. PW.3.3, adversarial samples in testing data, is what made the gate useful: on 3 June a candidate model improved relevance by about 4 percent but let 64 adversarial cases into the top ten, and the gate blocked it [@srch-assumptions]. All 64 used terms stuffed in plain sight or misleading titles, a class of 105 cases written in February: 61 percent of the class against a limit of 2 percent, where the approved model fails in one case. The limit has applied to each abuse class since 8 May, so that cases the indexer neutralises cannot dilute the ones that depend on the model. The April listings stayed out, because the indexer strips hidden text before any model reads it. Without the February cases, the upgrade would have looked like a plain improvement. PS.1.2, protection of testing data, follows from it: whoever can edit the adversarial set can weaken the gate, so the set lives in a versioned repository with restricted write access.
 
 @fig-llm shows how the pipeline answers the risks of the OWASP Top 10 for LLM Applications 2025 [@srch-owasp-llm]. An embedding model turns text into vectors and generates nothing, so five of the ten do not apply. A **full** cell is answered by a control that holds for every release; a **partial** cell has a known gap.
 
@@ -84,7 +86,7 @@ Two of the new tasks of SP 800-218A carried the canary. PW.3.3, adversarial samp
 type: coverage-matrix
 id: fig-llm
 title: "OWASP risks for LLM applications and the search model pipeline"
-alt: "Coverage matrix in three groups. Supply: supply chain is partly answered, because model files have checksums but no signatures; data and model poisoning is partly answered, because seller text is cleaned but click data has no controls. Runtime: vector and embedding weaknesses are partly answered by hidden-text removal, description caps and the gate, with the seller limit new; unbounded consumption and sensitive information disclosure are fully answered. Not applicable: prompt injection, improper output handling, excessive agency, system prompt leakage and misinformation, because the model generates no text and calls no tools."
+alt: "Coverage matrix in three groups. Supply: supply chain is partly answered, because model files have checksums but no signatures; data and model poisoning is partly answered, because seller text is cleaned but click data has no controls. Runtime: vector and embedding weaknesses are partly answered by hidden-text removal, description caps and the gate, with the seller limit new; sensitive information disclosure is partly answered, because names typed into queries stay in the logs for 90 days; unbounded consumption is fully answered. Not applicable: prompt injection, improper output handling, excessive agency, system prompt leakage and misinformation, because the model generates no text and calls no tools."
 legend: none
 columns:
   - id: supply
@@ -97,7 +99,7 @@ columns:
     items:
       - {label: "LLM08 Vector and embedding weaknesses", coverage: partial}
       - {label: "LLM10 Unbounded consumption", coverage: full}
-      - {label: "LLM02 Sensitive information disclosure", coverage: full}
+      - {label: "LLM02 Sensitive information disclosure", coverage: partial}
   - id: na
     label: No generated text or tools
     items:
@@ -108,11 +110,13 @@ columns:
       - {label: "LLM09 Misinformation", coverage: not-applicable}
 ```
 
-Vector and embedding weaknesses stay partial although the April trick is answered: the gate tests the abuse the team has seen, and the per-seller limit in the top ten went live only on 15 May, three days before all traffic [@srch-assumptions]. The weekly audit of the top ten for the 500 most popular queries is the control for what the suite does not yet know.
+Sensitive information disclosure is partial because log masking recognises email addresses, phone numbers and order numbers, not names. A name typed into a query stays in the log for 90 days, next to a session pseudonym and not a customer identifier; the data protection officer accepted that remainder [@srch-assumptions].
+
+Vector and embedding weaknesses stay partial although hidden text is answered at indexing: visible stuffing is held back only by the pinned model, the seller limit and the gate. The gate tests only abuse the team has thought of, and the per-seller limit in the top ten went live only on 15 May, three days before all traffic [@srch-assumptions]. The weekly audit of the top ten for the 500 most popular queries (SC-11) is the control for what the suite does not yet know.
 
 The six partial tasks fall into three groups:
 
-- **Model integrity without signatures.** PS.1.3 and PS.3.2: the checksum pinned in the search repository stops any file swap after admission, but nothing binds an admitted version to its publisher, and the publisher's own training cannot be traced from a model card [@srch-assumptions]. Exception EX-01 of the requirements accepts this until the end of 2026, with two maintainers approving each entry and the gate as compensating controls.
+- **Model integrity without signatures.** PS.1.3 and PS.3.2: the checksum pinned in the search repository stops any file swap after pinning. Nothing yet proves that a pinned entry passed admission (PS.1.3). Exception EX-01 of the requirements accepts this until the end of 2026, with two maintainers approving each entry and the gate as compensating controls. Nothing binds an admitted version to its publisher either, and the publisher's own training cannot be traced from a model card (PS.3.2). The retailer's signature will not change that, so it is a separate accepted residual [@srch-assumptions].
 - **Data that is not the model's.** PW.3.1 and PW.3.2: seller text is cleaned before embedding, and the evaluation set and index are traceable, but click data has no analysis or provenance. That is the reason ADR 0001 ruled out fine-tuning for now.
 - **Upstream.** PO.1.3 and RV.1.1: a public hub accepts no requirements and publishes no advisory feed for models; the registry's admission criteria and the runtime's advisories are what the retailer has.
 
@@ -120,7 +124,8 @@ The six partial tasks fall into three groups:
 
 | Tasks | Gap | Treatment | Owner | Due |
 | :--- | :--- | :--- | :--- | :--- |
-| PS.1.3, PS.3.2 | Admitted versions not bound to their publisher | Admission service signs entries after scanning; signature verified at load (SC-24) | Platform team | 31 December 2026 (EX-01) |
+| PS.1.3 | Nothing proves that a pinned entry passed admission | Admission service signs entries after scanning; signature verified at load (SC-24) | Platform team | 31 December 2026 (EX-01) |
+| PS.3.2 | Admitted versions not bound to their publisher, who signs no releases | Accepted residual: a new version is pinned no earlier than 30 days after publication, and passes the gate | Data science | Reviewed in the quarterly model review |
 | PO.5.3 | Experiment environment not monitored | Runtime monitoring of the experiment project, where new model files are first loaded | Platform team | September 2026 |
 | PW.3.1, PW.3.2 | No integrity or provenance controls on click data | Bot filtering, per-seller click anomaly checks and dataset records before any fine-tune | Data science | Before a fine-tuning proposal |
 | RV.1.2 | Search not yet in the external tester's scope | Search and the indexer in the September test, with seller abuse in scope | Product security | September 2026 |
@@ -129,7 +134,7 @@ The six partial tasks fall into three groups:
 
 : Gaps and treatment {#tbl-treatment}
 
-The treatments, owners and dates are the case's own [@srch-assumptions].
+The head of search reports the open rows to the security design authority every quarter [@srch-assumptions].
 
 # Approval {#sec-approval}
 

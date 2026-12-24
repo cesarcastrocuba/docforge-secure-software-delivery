@@ -25,16 +25,16 @@ document_control:
     - version: "1.1.0"
       date: "2024-05-10"
       author: "Product security"
-      changes: "Quick wins closed (console, scheduled job key); T-01 kept open after the credentials moved to the secrets manager but stayed long-lived; measure redefined; acceptance tied to the roadmap"
+      changes: "Quick wins closed (console, scheduled job key); T-01 kept open after the credentials moved to the secrets manager but stayed long-lived; measure redefined; T-15 and T-16 from the platform team's session in March; acceptance tied to the roadmap"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
 
-This model covers the delivery system of Quillmere's checkout: about 40 repositories holding 60 deployable services and libraries, the cloud source control service, the pipelines and their hosted and self-hosted runners, the package and image registries, the pipeline secrets and the deployment tools that reach the managed Kubernetes clusters [@base-handbook-1-6]. Production itself is out of scope; this model asks who can change what runs there. It follows the four questions of the OWASP Threat Modeling process and applies STRIDE to each element of the data-flow diagram, keeping the threats that a plausible attacker could use against this system, with the delivery threat classes of the handbook as the checklist: unauthorized changes, compromised accounts and repositories, modified sources, compromised builds and runners, malicious dependencies, modified packages, compromised registries and stolen pipeline credentials [@base-handbook-1-2].
+This model covers the delivery system of Quillmere's checkout: about 40 repositories holding 60 deployable services and libraries, the cloud source control service, the pipelines and their hosted and self-hosted runners, the package and image registries, the pipeline secrets and the deployment tools that reach the managed Kubernetes clusters [@base-handbook-1-6]. Production itself is out of scope; this model asks who can change what runs there. It follows the four questions of the OWASP Threat Modeling process and applies STRIDE to each element of the data-flow diagram, keeping the threats that a plausible attacker could use against this system, with eight delivery threat classes as the checklist: unauthorized changes, compromised accounts and repositories, modified sources, compromised builds and runners, malicious dependencies, modified packages, compromised registries and stolen pipeline credentials [@base-handbook-1-2].
 
 <!-- standards -->
 
-The chief information security officer asked for the baseline after a competitor disclosed a breach through a stolen pipeline token, and gave six weeks without stopping delivery [@base-handbook-1-6]. Two product security engineers and one platform engineer for half their time mapped every path from a change to production and checked each against the four assurances: what we wrote, what we used, how we built it and what we shipped [@base-handbook-1-6]. Version 1.0 recorded what they found after five weeks. Version 1.1 records the first two months of fixes and why the most important threat stays open.
+The chief information security officer asked for the baseline after a competitor disclosed a breach through a stolen pipeline token, and gave six weeks without stopping delivery [@base-handbook-1-6]. Two product security engineers and one platform engineer for half their time mapped every path from a change to production and checked each against the four assurances: what we wrote, what we used, how we built it and what we shipped [@base-handbook-1-6]. Version 1.0 recorded what they found after five weeks. Version 1.1 records the first two months of fixes, why the most important threat stays open, and two threats that the platform team found in March when it went through the OWASP CI/CD risks: pull request builds that run with deployment secrets, and administrators on everyday accounts [@plat-handbook-15-1].
 
 ## Assets {#sec-assets}
 
@@ -44,7 +44,7 @@ The chief information security officer asked for the baseline after a competitor
 | Pipeline identities | Can change production without review | Pipeline secrets; scheduled job host |
 | Pipeline definitions | Decide which secrets a job gets and what it deploys | Workflow files in each repository |
 | Built artefacts | What actually runs | Package and image registries |
-| Registry push keys | Decide which images enter the registries | Pipeline secrets |
+| Registry push keys and image signing key | Decide which images enter the registries and which look genuine | Pipeline secrets |
 | Delivery speed | About 120 deployments a week [@base-handbook-1-6] | The pipelines themselves |
 
 : Assets {#tbl-assets}
@@ -116,39 +116,52 @@ relations:
 
 : Trust boundaries and their state at the baseline {#tbl-boundaries}
 
-A boundary is only as strong as the weakest route across it. Branch protection on application code protects nothing if the workflow file that decides which secrets a job receives can be changed without the same review [@base-handbook-1-2].
+A boundary is only as strong as the weakest route across it. Branch protection on application code does not help if the workflow file that decides which secrets a job receives can be changed without the same review [@base-handbook-1-2].
 
 # Threats {#sec-threats}
+
+Three threats are rated high in both likelihood and impact. T-01 is the competitor's breach and T-02 the route around every review the retailer already had; the plan addresses both first. T-05 comes later because it needs a registry product and a policy that teams can live with; until then its risk is accepted. T-08 and T-10 were closed as quick wins in the first weeks, because closing them needed no change to how teams deliver.
 
 <!-- threat-table -->
 
 <!-- risk-matrix -->
 
-Three threats are rated high in both likelihood and impact. T-01 is the competitor's breach and T-02 the route around every review the retailer already had; the plan addresses both first. T-05 comes later because it needs a registry product and a policy that teams can live with, and its acceptance is the longest. T-08 and T-10 were closed as quick wins in the first weeks, because closing them needed no change to how teams deliver.
-
 ## How an attacker would change what runs in checkout {#sec-attack-tree}
 
-@fig-attack-tree puts the threats together from the attacker's side: any one leaf is enough. Each leaf names the control the plan puts in its way.
+Two trees put the open high-impact threats together from the attacker's side: @fig-attack-tree-people goes through the source and the people with access to it, @fig-attack-tree through the pipeline and the build. Any one leaf is enough, and each names the control the plan puts in its way.
+
+```diagram
+type: attack-tree
+id: fig-attack-tree-people
+title: "Change what runs in checkout production: source and people"
+alt: "Attack tree. An attacker changes what runs in checkout production through the source or through privileged access. Changing the source: pushing to an unprotected repository, answered by protection on all 40; or taking over an engineer's account, answered by phishing-resistant sign-in. Using privileged access: the incident script, answered by break-glass access; or a phished platform administrator, answered by separate accounts with hardware keys."
+nodes:
+  - {id: goal, label: "Change what runs in checkout production"}
+  - {id: change, label: "Change the source", parent: goal}
+  - {id: privileged, label: "Use privileged access", parent: goal}
+  - {id: unprotected, label: "Push to an unprotected repository", parent: change, feasibility: medium, mitigations: ["Protection on all 40"]}
+  - {id: account, label: "Take over an engineer's account", parent: change, feasibility: medium, mitigations: ["Phishing-resistant sign-in"]}
+  - {id: script, label: "Use the incident script", parent: privileged, feasibility: medium, mitigations: ["Break-glass access"]}
+  - {id: admin, label: "Phish a platform administrator", parent: privileged, feasibility: medium, mitigations: ["Separate accounts, hardware keys"]}
+```
+
+Feasibility is rated as the baseline found the system. Editing a workflow file needs only one engineer's account; using a pipeline key needs the key, which a workflow edit can print, or a copy taken from a runner. The admin console and the scheduled job key are in neither tree because they were closed in the first weeks. A modified image (T-06) needs a registry key, which is a pipeline secret, so it starts from the leaves that reach one; an old copy of such a key (T-11) opens the same route. T-07 and T-12 hide what an attacker did and T-14 stops deployments, so none of the three changes what runs.
 
 ```diagram
 type: attack-tree
 id: fig-attack-tree
-title: "Change what runs in checkout production"
-alt: "Attack tree. An attacker changes what runs in checkout production by acting as the pipeline: using a pipeline key, answered by federation, or editing a workflow file, answered by workflow ownership; by changing the source: pushing to an unprotected repository, answered by protection on all repositories; by tampering with the build: poisoning a shared runner, answered by ephemeral runners, or publishing a malicious package version, answered by the curated registry; or by using the incident script, answered by break-glass access."
+title: "Change what runs in checkout production: pipeline and build"
+alt: "Attack tree. An attacker changes what runs in checkout production through the pipeline or the build. Acting as the pipeline: using a stolen pipeline key, answered by federation; editing a workflow file, answered by workflow ownership; or reading deployment secrets from a pull request build, answered by untrusted runners without secrets. Tampering with the build: poisoning a shared runner, answered by ephemeral runners; or publishing a malicious package version, answered by the curated registry."
 nodes:
   - {id: goal, label: "Change what runs in checkout production"}
   - {id: identity, label: "Act as the pipeline", parent: goal}
-  - {id: change, label: "Change the source", parent: goal}
   - {id: build, label: "Tamper with the build", parent: goal}
   - {id: key, label: "Use a stolen pipeline key", parent: identity, feasibility: high, mitigations: ["Federation"]}
   - {id: workflow, label: "Edit a workflow file", parent: identity, feasibility: high, mitigations: ["Workflow ownership"]}
-  - {id: unprotected, label: "Push to an unprotected repository", parent: change, feasibility: medium, mitigations: ["Protection on all 40"]}
+  - {id: prbuild, label: "Read secrets from a pull request build", parent: identity, feasibility: medium, mitigations: ["Untrusted runners, no secrets"]}
   - {id: runner, label: "Poison a shared runner", parent: build, feasibility: medium, mitigations: ["Ephemeral runners"]}
   - {id: package, label: "Publish a malicious package version", parent: build, feasibility: high, mitigations: ["Curated registry"]}
-  - {id: console, label: "Use the incident script", parent: goal, feasibility: medium, mitigations: ["Break-glass access"]}
 ```
-
-Feasibility is rated as the baseline found the system. Editing a workflow file needs only one engineer's account; using a pipeline key needs the key, which a workflow edit can print, or a copy taken from a runner. The admin console and the scheduled job key are not in the tree because they were closed in the first weeks. A modified image (T-06) needs a registry key, which is a pipeline secret, so it starts from the leaves that reach one.
 
 # Mitigations {#sec-mitigations}
 
@@ -158,6 +171,8 @@ Feasibility is rated as the baseline found the system. Editing a workflow file n
 | Scheduled job on a workload identity; its key revoked | T-10 | Platform engineering | Quick win, done in March |
 | Federation for all pipeline identities | T-01, T-12 | Platform engineering | First |
 | Ephemeral runners, with a second hosted pool | T-04, T-14 | Platform engineering | First |
+| Untrusted runner group without secrets for pull request builds | T-15 | Platform engineering | First |
+| Separate privileged accounts with hardware keys for administrators | T-16 | Platform engineering | First |
 | Phishing-resistant MFA for source control | T-13 | Platform engineering | First |
 | Branch and workflow protection on all repositories | T-02, T-03 | Platform engineering | Second |
 | Break-glass for the incident script | T-09 | Platform engineering | Second |
@@ -167,13 +182,15 @@ Feasibility is rated as the baseline found the system. Editing a workflow file n
 
 : Controls, the threats they answer and the order of the plan {#tbl-controls}
 
-Quick wins come first because they close a high-impact route without changing how teams deliver. The rest of the order ranks the gaps by the threat classes of the handbook: stolen pipeline credentials and editable pipeline definitions first [@base-handbook-1-6]. Consumption of malicious dependencies comes before publication, because the retailer consumes far more open-source packages than it publishes [@base-handbook-1-2]. The plan takes 12 months and about 0.6 million euros, mostly platform engineering time [@base-handbook-1-6].
+Quick wins come first because they close a high-impact route without changing how teams deliver. The rest of the order ranks the gaps by threat class: stolen pipeline credentials and editable pipeline definitions first [@base-handbook-1-6]. Consumption of malicious dependencies comes before publication, because the retailer consumes far more open-source packages than it publishes [@base-handbook-1-2]. The plan takes 12 months and about 0.6 million euros, mostly platform engineering time [@base-handbook-1-6].
+
+The table ranks what matters most; it is not a calendar. The platform team's migration plan of 22 March sets the calendar in waves from April to September 2024. It starts with the administrator accounts and protects branches in May and June, before runners in July and credentials in August. The reason is technical: a federated role trusts a protected branch, so the branch must be protected before the role exists [@base-assumptions].
 
 ## What two months showed {#sec-two-months}
 
 By April, all 14 credentials had moved from pipeline secrets to the cloud secrets manager, and the measure "long-lived credentials in pipelines" read zero [@base-handbook-1-6]. A follow-up review found that the pipelines read the same long-lived credentials from the secrets manager at the start of each job: an attacker able to run a job could still obtain them. The measure had counted where credentials were stored, not whether they were long-lived [@base-handbook-1-6].
 
-Version 1.1 therefore keeps T-01 open and redefines its measure as "pipeline identities without a short-lived federated credential", which resets the count to 14 [@base-handbook-1-6]. Federation is planned to finish in the third quarter of 2024 [@base-assumptions].
+Version 1.1 therefore keeps T-01 open and redefines its measure as "pipeline identities without a short-lived federated credential", which resets the count to 14 [@base-handbook-1-6]. Federation is planned to finish in the third quarter of 2024 [@base-assumptions]. Two rules follow for every other measure in this document: it counts the property that reduces the risk, and someone checks it against the systems before it is reported.
 
 # Residual Risk {#sec-residual_risk}
 
@@ -185,6 +202,7 @@ Version 1.1 therefore keeps T-01 open and redefines its measure as "pipeline ide
 | T-05 | Medium | A policy reduces but does not remove malicious versions published upstream | Product security |
 | T-06 | Medium | Provenance proves where an image was built, not that its source was safe | Platform engineering |
 | T-09 | Medium | A break-glass path must exist for incidents | Head of platform engineering |
+| T-16 | Medium | An administrator can still change every setting; hardware keys and the audit log limit misuse, they do not prevent it | Head of platform engineering |
 
 : Residual risk {#tbl-residual}
 
@@ -196,8 +214,8 @@ Until federation finishes, T-01 stays high; the chief information security offic
 - Engineers' workstations are managed devices under the endpoint controls of the security architecture cases.
 - The shared service template, which already enforces authentication and structured logging in every service, stays the default for new services [@base-handbook-1-6].
 
-Dates and the ratings of the threat list are the case's own [@base-assumptions].
+The team rated likelihood and impact in the review session of each version, from what the baseline found and not from incident statistics, of which the retailer has none for its delivery system [@base-assumptions].
 
 # Validation {#sec-validation}
 
-Each path in the diagram was walked with a platform engineer, from a commit or a console to a running pod, and each credential was traced to what it could do in the cloud. The four routes that were not on any list were found this way, not by a scanner [@base-handbook-1-2]. The model is reviewed when a path is added or removed, and each monthly measure is checked against the threat it is meant to show.
+Each path in the diagram was walked with a platform engineer, from a commit or a console to a running pod, and each credential was traced to what it could do in the cloud. The four routes that were not on any list were found this way, not by a scanner [@base-handbook-1-2]. The threats marked mitigated were tested in March: a sign-in to the console from the office network without the privileged access path was refused, and a call with the scheduled job's old key was rejected by the cloud [@base-assumptions]. The model is reviewed when a path is added or removed, and at each phase gate of the roadmap.

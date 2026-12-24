@@ -5,7 +5,7 @@ author: "Product security"
 doc_type: "presentation"
 language: "en"
 template: "modern"
-date: "2026-03-13"
+date: "2026-10-09"
 topic: "Secure software delivery"
 variants: [full, condensed]
 ---
@@ -16,7 +16,7 @@ Kicker: Leadership team review
 What the programme changed, what it cost and what our measures missed
 
 Note:
-Leadership asked for results, costs, remaining gaps and a proposal for the third year [@base-handbook, Section 23.6]. We show each baseline weakness with its value today, then the gap we found while preparing this review.
+Leadership asked for results, costs, remaining gaps and a proposal for the third year. Two years count from July 2024, when the roadmap started. We show each baseline weakness with its value today, then the gap we found while preparing this review.
 
 ---
 
@@ -75,7 +75,7 @@ Every weakness of the baseline has a value today
 <!-- layout: content -->
 <!-- condensed: keep -->
 Kicker: Scorecard
-# Checkout's baseline weaknesses are closed except provenance for two services
+# Checkout's baseline weaknesses are closed, except full provenance in two teams' services
 
 | Measure | Baseline | Now |
 | :--- | :--- | :--- |
@@ -83,7 +83,7 @@ Kicker: Scorecard
 | Runners | Three shared, stateful | Ephemeral and hosted |
 | Branch and workflow protection | 27 of 40 repositories | 40 of 40 |
 | SBOM for checkout production images | None | All |
-| Provenance at SLSA Build Level 3 | None | Order, payments, checkout |
+| Provenance at SLSA Build Level 3 | None | Order, payments, checkout only |
 | Median days to fix a critical dependency flaw | 31 | 9 |
 | Dependency policy | A wiki page | Three-page policy, internal registry |
 | Lead time from merge to production | Three days | Under four hours |
@@ -91,7 +91,7 @@ Kicker: Scorecard
 Source: [@base-handbook, Section 23.6]
 
 Note:
-Delivery held at about 120 deployments a week throughout. The last three long-lived credentials went when the legacy registry was retired. Provenance covers order, payments and checkout; storefront and customer accounts follow this year. These values cover the 40 repositories in the service catalogue only.
+Delivery held at about 120 deployments a week throughout. The last three long-lived credentials went when the legacy registry was retired. The roadmap promised level 3 for every checkout and loyalty image by December 2025. We missed that: storefront, customer accounts and loyalty have level 2 provenance, and their namespaces still run the admission policy in audit mode. So the P3 gate is not met and the plateau stays open. In December 2025 the chief information security officer renewed the acceptance of threat T-06, a modified image that nothing refuses, for the images of storefront, customer accounts and loyalty only. It expires on 30 June 2027, when they must have moved; the head of platform engineering owns the move. These values cover the 40 repositories in the service catalogue only.
 
 ---
 
@@ -114,7 +114,7 @@ Kicker: What it bought
 Source: [@base-handbook, Section 23.6]
 
 Note:
-We do not claim payback yet: the savings we can measure are small next to the cost on the next slide. The bigger benefit, the breach that did not happen, cannot be measured.
+The library flaw is the response of July 2026; the 70 days are 48 saved there and 22 in the last PCI DSS preparation. We do not claim payback: the savings we can measure are small next to the cost. The bigger benefit, the breach that did not happen, cannot be measured.
 
 ---
 
@@ -122,33 +122,35 @@ We do not claim payback yet: the savings we can measure are small next to the co
 Kicker: SAMM reassessment
 # The product line met eight of its nine maturity targets
 
-- Average across streams: 1.1 at baseline, 1.8 at the reassessment
+- Average of 30 streams: 1.1 at baseline, 1.8 in January 2026
 - Build process at level 3 for the payment service
 - Threat assessment reached 1.5 against a target of 2
-- Loyalty SSDF attestation signed without exceptions
+- Loyalty SSDF attestation signed in April, no exceptions
 - Median time to fix critical findings across the product line: 34 days to 9
 
 Source: [@base-handbook, Section 2.6]
 
 Note:
-Threat assessment is the one target we missed. Champions run it, and it is the practice that slips first when teams are busy. It stays a target for the third year.
+Threat assessment is the one target we missed. Champions run it, and it is the practice that slips first when teams are busy. It stays a target for the third year. The nine target streams gained 12 points and the other streams 9, mostly from platform defaults and training; 21 points over 30 streams is the 0.7. The attestation came four months after the plan ended. Root-cause reviews and build tool settings closed in January. The December review of the build path had also found three practices open again on the platform loyalty shares: repository exclusions from the branch rules, laptops that could push images, and no retention rule for attestations. They closed on 31 March, and the chief technology officer signed on 17 April. The SSDF asks for provenance and a way to verify a release, not for a SLSA level, so level 2 for loyalty is no exception.
 
 ---
 
 
 <!-- layout: comparison -->
 Kicker: What it cost
-# Checkout's programme cost more than the plan because it ran longer and wider
+# Checkout cost 1.4 million euros, more than twice its first plan
 
-| Figure | Scope | Period |
+| Checkout | Million euros | What it covers |
 | :--- | :--- | :--- |
-| About 1.1 million euros planned | Product line, people time included | 18 months |
-| About 1.4 million euros spent {.highlight} | Checkout, plus external testing and the bug bounty | Two years |
+| Plan of 2024 | About 0.6 | 12 months of platform work |
+| Testing and bug bounty | About 0.4 | Never in the plan |
+| Second year of work | About 0.4 | Not foreseen in the plan |
+| Spent in two years {.highlight} | About 1.4 | All of the above |
 
-Source: [@base-handbook, Sections 2.6 and 23.6]
+Source: [@base-assumptions]
 
 Note:
-The two figures are not the same scope. The plan covered the product line's practices for 18 months; the checkout figure adds external testing, the bug bounty and the six months after the plan. We will report both on one basis from the third year.
+The 0.6 and the 1.4 million come from the budget and the accounts; the split of the difference is product security's estimate. We planned the build and forgot the running: a second year of platform and product security time, and the external testing that shows whether the controls hold. The 1.1 million plan for the whole product line contained the 0.6, not the 1.4; the rest came from the platform and testing budgets. From the third year, testing and running costs are in the plan from the start.
 
 ---
 
@@ -206,7 +208,7 @@ Kicker: Proposal for the third year
 
 ## Count it
 - Acquired systems on the scorecard
-- Their baseline measured by end of June
+- Their baseline measured by end of January
 
 ## Close it
 - Paved road for their pipelines
@@ -219,7 +221,7 @@ Kicker: Proposal for the third year
 Source: [@base-handbook, Section 23.6]
 
 Note:
-The order repeats the one that worked for checkout: credentials and protection first, then registry and provenance. The head of platform engineering owns it; the cost comes to the budget review in June with the measured baseline.
+The order repeats the one that worked for checkout: credentials and protection first, then registry and provenance. The head of platform engineering owns it; the cost comes to the budget review in February 2027 with the measured baseline.
 
 ---
 

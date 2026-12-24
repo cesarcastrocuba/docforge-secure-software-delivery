@@ -81,7 +81,7 @@ Kicker: April to June
 type: incident-timeline
 id: fig-deck-canary
 title: "Canary to the blocked upgrade"
-alt: "Timeline. The canary starts on 13 April with 5 percent of traffic. On 22 April merchandising finds 212 marketplace listings with hidden search terms in the top ten, and they are suppressed the same day. By 30 April a catalogue-wide check has cleaned over a thousand more listings. On 8 May the requirements are updated. All traffic moves on 18 May. On 3 June the gate blocks a candidate model that would have let most adversarial listings back."
+alt: "Timeline. The canary starts on 13 April with 5 percent of traffic. On 22 April merchandising finds 212 marketplace listings with hidden search terms in the top ten, and they are suppressed the same day. By 30 April a catalogue-wide check has cleaned over a thousand more listings. On 8 May the requirements are updated. All traffic moves on 18 May. On 3 June the gate blocks a candidate model that let 61 percent of the visible-stuffing cases into the top ten, against a limit of 2 percent."
 phases:
   - {id: canary, label: Canary}
   - {id: rollout, label: Rollout}
@@ -127,21 +127,23 @@ Marketplace sellers send listings through the marketplace listings API as well a
 ---
 
 <!-- layout: comparison -->
+<!-- condensed: keep -->
 Kicker: Against the targets of the brief
-# Search improved, and the gate earned its place
+# Search met every target, and the gate stopped one bad upgrade
 
 | Measure | Target | Result |
 | :--- | :--- | :--- |
 | Searches with no result | Below 4 percent | About 3 percent, from 11 |
 | Unpinned model files in production | None | None |
 | Changes released without the gate | None | None |
-| Hidden-text listings in weekly audits | None | None since 18 May |
+| Stuffed listings in weekly audits | None | None since 18 May |
+| Search when the model fails | Keyword results | Yes, in every fault-injection test |
 | Upgrades blocked by the gate | Not a target | One, on 3 June {.highlight} |
 
 Source: [@srch-assumptions]
 
 Note:
-The blocked candidate improved relevance by about 4 percent and let 61 percent of the adversarial listings back into the top ten. Without the April listings in the suite it would have shipped as an improvement. Serving costs about 6,500 euros a month.
+The blocked candidate improved relevance by about 4 percent and let 64 adversarial cases into the top ten. All 64 have terms stuffed in plain sight or misleading titles, a class of 105 cases: 61 percent, against a limit of 2, where our approved model lets one through. Since May the limit applies to each class of abuse; before, the many cases the indexer strips could have hidden a few that depend on the model. The April listings stayed out, because the indexer strips hidden text whatever the model. The cases that caught it were written in February; without them it would have shipped as an improvement. Serving costs about 6,500 euros a month.
 
 ---
 
@@ -164,7 +166,7 @@ Kicker: What we ask the council to approve
 Source: [@srch-sp800-218a]
 
 Note:
-SP 800-218A adds tasks for exactly these: protecting model weights, analysing data for poisoning before use and tracking its provenance. Our matrix of June shows them partial. Data science would like to fine-tune on clicks this year; we recommend waiting until bot and seller click anomalies are filtered and the dataset is recorded.
+SP 800-218A adds tasks for exactly these: protecting model weights, analysing data for poisoning before use and tracking its provenance. Our matrix of June shows them partial. Our signature proves that a file passed our own admission. It does not protect us from a compromised publisher, who signs nothing, so we wait 30 days after publication before we pin a new version. Data science would like to fine-tune on clicks this year; we recommend waiting until bot and seller click anomalies are filtered and the dataset is recorded.
 
 ---
 

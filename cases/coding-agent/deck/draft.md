@@ -16,7 +16,7 @@ Kicker: Engineering managers and product security
 520 pull requests, nine blocked pipeline edits and one injection the sandbox stopped
 
 Note:
-Since March a background coding agent has taken routine issues in the 40 checkout repositories. This is what it cost, what it returned, and what happened the one time something it read tried to turn it against us [@agent-handbook, Section 10.6].
+Since March a background coding agent has taken routine issues in the 40 checkout repositories. This is what it cost, what it returned, and what happened the one time something it read tried to turn it against us.
 
 ---
 
@@ -69,7 +69,7 @@ The cost of the chosen design is platform effort to build and maintain it. The o
 
 <!-- layout: cards -->
 Kicker: The boundaries
-# The agent can do little, so an attacker who steers it can do little
+# Whoever steers the agent meets limits that do not depend on it
 
 ## Sandbox
 - Disposable, per task
@@ -86,7 +86,7 @@ Kicker: The boundaries
 Source: [@agent-handbook, Section 10.6]
 
 Note:
-The three reachable hosts are source control, the internal package mirror and the approved model endpoint. Agent pull requests run without secrets and are labelled; only issues from team members can be assigned to the agent. None of these limits depends on the agent obeying its instructions: each is enforced by the sandbox, the source control platform or the pipeline, so an injected instruction meets the same walls as a well-behaved task.
+The three reachable hosts are source control, the internal package mirror and the approved model endpoint. Agent pull requests run without secrets and are labelled; only issues from team members can be assigned to the agent. None of these limits depends on the agent obeying its instructions: each is enforced by the sandbox, the source control platform or the pipeline, so an injected instruction meets the same limits as a well-behaved task. The two read-only tools run inside the sandbox and add no host.
 
 ---
 
@@ -96,7 +96,7 @@ Kicker: First quarter
 
 ## Outcome
 - 71% merged after review
-- 18% closed, 11% revised
+- 11% revised, 18% closed
 
 ## Cost
 - About 35 person-days to build
@@ -109,7 +109,7 @@ Kicker: First quarter
 Source: [@agent-handbook, Section 10.6]
 
 Note:
-The 11 percent revised were pull requests that engineers changed before merging. The capacity figures are the teams' own estimates, not measured time.
+The three groups add up to all 520: merged after review, revised by engineers first, and closed without merging. The capacity figures are the teams' own estimates, not measured time.
 
 ---
 
@@ -168,7 +168,7 @@ Kicker: What changed
 Source: [@agent-assumptions]
 
 Note:
-The first three changes are the handbook's account of the event. The title and the medium rating are the case's own reading: the source control platform is on the allow list, so a payload aimed at it would not be blocked by egress rules.
+The first three changes are done. The fourth is why this slide is not called "blocked": the source control platform is on the allow list, so a payload aimed at it would not be blocked by egress rules.
 
 ---
 

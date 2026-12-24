@@ -13,8 +13,8 @@ assumptions:
     why: "The handbook gives durations (two sprints, eight weeks, a month after launch, three months), not calendar dates."
     status: proposed
   - id: objectives
-    value: "security effort under 10% of the feature estimate; at least 80% of acceptance criteria automated"
-    used_in: [case]
+    value: "requirements and threat modelling effort under 10% of the feature estimate; at least 80% of acceptance criteria automated; the four person-days cover the abuse case session, the requirements, the threat model and the acceptance criteria; the design review and its six fixes about three person-days more, inside the feature estimate; the load test and the penetration test part of the sale preparation of the whole checkout and not counted"
+    used_in: [case, arch-review, deck]
     why: "The handbook reports four person-days against 40 and 12 of 14 criteria automated, not the targets set beforehand."
     status: proposed
   - id: feature-limits
@@ -23,7 +23,7 @@ assumptions:
     why: "The handbook gives the 128-bit tokens, the 14-day expiry and the 20-cart limit only."
     status: proposed
   - id: threat-ratings
-    value: "the threats T-01 to T-15 (T-14 from the design review, T-15 from the campaign leak) with their STRIDE category, likelihood, impact and residual risk; the data flow diagram, its zones and trust boundaries; the attack tree leaves and their feasibility; the seven abuse cases beyond the four the handbook names; the inventory service in the diagram"
+    value: "the threats T-01 to T-15 (T-14 from the design review, T-15 from the campaign leak) with their STRIDE category, likelihood, impact and residual risk; the data flow diagram, its zones and trust boundaries; the attack tree leaves and their feasibility; who set which ratings; the seven abuse cases beyond the four the handbook names; the inventory service in the diagram"
     used_in: [threat-model]
     why: "The handbook lists four of the eleven abuse cases and the controls, not a rated threat list or a diagram."
     status: proposed
@@ -33,18 +33,18 @@ assumptions:
     why: "The handbook gives the counts (18 requirements, 13 met, 14 criteria, 12 automated) and five criteria, not the list or its ASVS mapping."
     status: proposed
   - id: token-exchange
-    value: "a GET of the share link returns a page with no cart data; the page posts the token, which is exchanged for a __Host- cookie scoped to the cart and removed from the address; no-referrer; tokens dropped from logs; only the token hash is stored; the fragment alternative kept for later (AR-10)"
+    value: "a GET of the share link returns a page with no cart data; the page posts the token only when the person presses Open cart, so scanners that run scripts open nothing; it is exchanged for a __Host- cookie scoped to the cart, which ends with the link, and removed from the address; no-referrer; tokens dropped from logs; only the token hash is stored; the fragment alternative kept for later (AR-10), after which SC-20 stays partial and EX-01 covers the link alone"
     used_in: [threat-model, security-requirements, arch-review]
     why: "The handbook gives random 128-bit tokens that expire; how the token is handled after the first open is the case's design."
     status: proposed
   - id: review-findings
-    value: "the reviewers and what they found; findings AR-01 to AR-10 with their severity, owners and due dates (AR-07 recorded in February for fixes in place on 12 December 2025); the sequence of opening a shared cart; the load test at three times the expected rate; the T-08 limits set from the previous year's sale profile"
+    value: "the reviewers and what they found; the limits on link opens holding through the November sale peak; findings AR-01 to AR-10 with their severity, owners and due dates (AR-07 recorded in February for fixes in place on 12 December 2025); the sequence of opening a shared cart; the load test at three times the expected rate; the T-08 limits set from the previous year's sale profile"
     used_in: [arch-review]
     why: "The handbook gives the 30-minute design review as a practice (6.2.4) and for the refund flow (6.6), not a review of saved carts."
     status: proposed
   - id: leak-timeline
-    value: "the marketing tool created a share link per customer through the share endpoint, which accepted internal callers; the endpoint now accepts only the customer's own session; the leak noticed on day 5 when a marketing analyst asked why tracking reports contained cart links; tokens revoked the same day; campaign relinked on day 6; catalogue rule on day 9; the open records could not tell a customer's click from a colleague's, so every exposed token was treated as used"
-    used_in: [threat-model, arch-review, deck]
+    value: "the marketing tool created a share link per customer through the share endpoint, which accepted internal callers; the endpoint now accepts only the customer's own session; the leak noticed on day 5 when a marketing analyst asked why tracking reports contained cart links; day 0 is 3 December 2025; about 31,000 links created; tokens revoked the same day, 8 December; campaign relinked on day 6; catalogue rule on day 9, 12 December; the open records could not tell a customer's click from a colleague's, so every exposed token was treated as used; the data protection officer's assessment of 9 December: a personal data breach among staff bound by confidentiality, no names or delivery addresses in the shared view, unlikely to result in a risk, documented and not notified"
+    used_in: [case, threat-model, arch-review, deck]
     why: "The handbook gives the leak, the revocation, the relink and the new catalogue rule, not when or how the leak was found or whether a token was used."
     status: proposed
   - id: edge-blocking

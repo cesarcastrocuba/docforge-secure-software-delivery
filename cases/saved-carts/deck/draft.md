@@ -1,5 +1,5 @@
 ---
-title: "Saved carts: four person-days of security, one leak"
+title: "Saved carts: four person-days of requirements, one leak"
 subtitle: "What the requirements work bought, and the leak no review asked about"
 author: "Checkout champion"
 doc_type: "presentation"
@@ -12,11 +12,11 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Champions guild and engineering managers
-# Saved carts: four person-days of security, one leak
+# Saved carts: four person-days of requirements, one leak
 What the requirements work bought, and the leak no review asked about
 
 Note:
-Saved carts went live before the sale. This is what the security work cost, what it found, and the one thing we got wrong, so that other teams can reuse the method [@cart-handbook, Section 3.6].
+Saved carts went live before the sale. This is what the security work cost, what it found, and the one thing we got wrong, so that other teams can reuse the method.
 
 ---
 
@@ -92,7 +92,7 @@ Kicker: The work
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The catalogue gave generic limits; the session turned them into feature rules such as 20 carts at most and re-pricing at conversion. The other seven abuse cases, which are the case's own, are in the threat model.
+The catalogue gave generic limits; the session turned them into feature rules such as 20 carts at most and re-pricing at conversion. All eleven abuse cases are in the threat model, each with the threat it maps to.
 
 ---
 
@@ -115,15 +115,15 @@ Kicker: Three design decisions
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The session required items and quantities only. In the case, the design review caught that the draft met the rule by hiding the owner's fields, which would have shared any field added later.
+The session required items and quantities only. The design review caught that the draft met the rule by hiding the owner's fields, which would have shared any field added later.
 
 ---
 
 <!-- layout: content -->
 Kicker: Results
-# Four person-days stopped abuse of the feature itself
+# The requirements work stopped abuse of the feature itself
 
-- Security work: about 4 person-days against a 40-day feature
+- Requirements work: about 4 person-days, 10% of a 40-day feature
 - Penetration test before the sale: no issue in the feature
 - First three months: no abuse recorded by the fraud team
 - About 2,000 attempts a week to open invalid links, blocked
@@ -131,7 +131,7 @@ Kicker: Results
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-Most blocked attempts come from a small number of automated clients. Against 128-bit tokens they find nothing. The case plans edge blocking before the next sale.
+Most blocked attempts come from a small number of automated clients. Against 128-bit tokens they find nothing. Edge blocking is planned before the next sale. Our target was under 10%, so we missed it by a hair. The four days are the abuse case session, the requirements, the threat model and the criteria. The design review and its six fixes took about three more, inside the feature's estimate. The load test and the penetration test cover all of checkout before the sale and are not counted.
 
 ---
 
@@ -168,7 +168,7 @@ events:
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The days, and how the leak was noticed, are the case's own. The open records could not tell a customer's click from a colleague's, so every exposed token was treated as used and revoked.
+Day 0 is 3 December. Nobody was looking for this: a marketing analyst noticed the links in a report. The open records could not tell a customer's click from a colleague's, so every exposed token was treated as used and revoked: about 31,000 of them. The data protection officer documented the leak as a personal data breach; the shared view shows no name or address, and no notification was needed.
 
 ---
 
@@ -191,7 +191,7 @@ Kicker: What changed
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The shared view held. What failed was the boundary: the model had no flow out of the checkout team, and in the case, the share endpoint also trusted internal callers.
+The shared view held. What failed was the boundary: the model had no flow out of the checkout team, and the share endpoint also trusted internal callers.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Worked secure software delivery cases from the *Secure Software Delivery Handbook*, each with the documents a security team writes
 for it, built with [DocForge](https://github.com/cesarcastrocuba/docforge) and its
-Architecture package.
+security and architecture packs.
 
 Every case happens in the handbook's reference retailer, Quillmere Retail Group, the same
 fictitious company as the
@@ -13,7 +13,8 @@ examples, so the documents of one case are the context of the next.
 
 ## Cases
 
-The cases are being written; this table lists each one as it is merged.
+All seven cases are published. They share one company, one platform and one timeline, from the
+delivery baseline of February 2024 to the second-year review of October 2026.
 
 | Case | The question | Documents |
 | --- | --- | --- |

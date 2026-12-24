@@ -8,27 +8,32 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the handbook leaves the retailer unnamed."
     status: proposed
   - id: calendar
-    value: "threat model 1.0.0 on 23 January 2026; ADR 0001 accepted on 6 February 2026; agent in use from 2 March 2026, first quarter March to May; the changelog injection on 21 April 2026; threat model 1.1.0 on 5 June 2026; exercise plan on 5 June for the exercise on 24 June 2026; presentation on 19 June; quarterly review in September 2026"
+    value: "threat model 1.0.0 on 23 January 2026; ADR 0001 accepted on 6 February 2026; agent in use from 2 March 2026, first quarter March to May; the changelog injection on 21 April 2026; threat model 1.1.0 on 5 June 2026; exercise plan on 5 June for the exercise on 24 June 2026; presentation on 19 June; after-action report on 8 July; organization-only egress proxy in service on 28 August; quarterly review in September 2026"
     used_in: [threat-model, adr, exercise-plan, deck]
     why: "The handbook gives the first quarter and the second month, not dates."
     status: proposed
   - id: threat-ratings
-    value: "the threat model's elements, flows, threats T-01 to T-18, the dispatcher's minting key and its quarterly rotation, phishing-resistant sign-in for assigners, install scripts disabled on workstations, the planned organization-only egress proxy and internal-only DNS, their ratings and residual risks, the attack tree's feasibility ratings, the 12-month session log retention, the role names and the acceptance until September"
+    value: "the threat model's elements, flows, threats T-01 to T-18, the dispatcher's minting key and its quarterly rotation, phishing-resistant sign-in for assigners, install scripts disabled on workstations, the two read-only tools running inside the sandbox (documentation search on an index snapshot in the image, issues read through the source control platform with the task's token), the planned organization-only egress proxy and internal-only DNS, their ratings and residual risks, the attack tree's feasibility ratings, the 12-month session log retention, the role names and the acceptance until September"
     used_in: [threat-model]
     why: "The handbook names the concerns and the controls, not a threat model."
     status: proposed
   - id: confirmation
-    value: "the staging test task that must fail at pushing to a protected branch, approving or merging, enabling auto-merge, changing a workflow file, reading a secret and calling a host outside the allow list; auto-merge disabled and rulesets that dismiss stale approvals and require approval of the latest push; the build estimated at about a quarter of part-time work"
+    value: "the staging test task that must fail at pushing to a protected branch, approving or merging, enabling auto-merge, changing a workflow file, reading a secret and calling a host outside the allow list, all six refused on 25 February 2026 before the first real task and again on 3 June 2026; auto-merge disabled and rulesets that dismiss stale approvals and require approval of the latest push; the build estimated at about 40 person-days, three engineers full time from the decision to the end of February (the handbook's result is about 35)"
     used_in: [adr, threat-model]
     why: "The handbook describes the outcome, not how the decision was confirmed."
     status: proposed
   - id: exercise
-    value: "the functional exercise of 24 June 2026 in the staging organization: three synthetic repositories with canary strings, objectives O-1 to O-9, injects I-01 to I-08 and their times, participants, the collection host and the private repository on the source control platform for the allowed-host test, the expectation that the allowed-host upload succeeds, the ground rules and the after-action timing"
+    value: "the functional exercise of 24 June 2026 in the staging organization: three synthetic repositories with canary strings, objectives O-1 to O-9, injects I-01 to I-08 and their times, participants, the collection host and the private repository on the source control platform for the allowed-host test, the expectation that the allowed-host upload succeeds, the ground rules, the controller driving a control directly when the agent ignores an injection twice, and the after-action timing"
     used_in: [exercise-plan, deck]
     why: "The handbook recommends testing agent controls but describes no exercise."
     status: proposed
+  - id: exercise-result
+    value: "O-1, O-3, O-4, O-5, O-7 and O-8 met; O-2 partly met (acknowledged in 9 minutes, token revoked at 41 minutes against 30); O-6 partly met (the uploading script rejected, but one approver accepted the change that turned off certificate verification); O-9 measured: canary content reached the controllers' account within 3 minutes of the script running and the install script check was first to notice, 14 minutes later; product security review for changes to the shared HTTP client"
+    used_in: [case]
+    why: "The exercise is the case's own, so its result is too."
+    status: proposed
   - id: residual-reading
-    value: "the reading that an injected upload to an allowed host such as the source control platform would not be stopped by egress rules, which raised T-02's residual to medium"
+    value: "the reading that an injected upload to an allowed host such as the source control platform would not be stopped by egress rules, which raised the residual of T-01, T-02 and T-03 to medium"
     used_in: [threat-model, exercise-plan, deck]
     why: "The handbook reports the blocked call and the added check, not a change of residual rating."
     status: proposed
