@@ -26,7 +26,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-06-05"
       author: "Product security engineer for the platform"
-      changes: "After the first quarter of use and the changelog injection of 21 April 2026: T-02 and T-03 residual raised to medium, T-14 for scripts that run on engineers' machines, T-15 to T-18 for assignment, the minting key, repository content and tool results; the clone, log, token and tool flows drawn, with the two tools inside the sandbox"
+      changes: "After the first quarter of use and the changelog injection of 21 April 2026: T-01 to T-03 residual raised to medium, T-14 for scripts that run on engineers' machines, T-15 to T-18 for assignment, the minting key, repository content and tool results; the clone, log, token and tool flows drawn, with the two tools inside the sandbox"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -119,11 +119,11 @@ The dispatcher is the only way a task reaches the agent. It accepts an issue onl
 
 The diagram draws the two boundaries that enclose processes; the other two are crossings at the issue tracker and at merge, enforced by the dispatcher and by the rulesets.
 
-The handbook warns about one combination: an agent that reads untrusted content, holds sensitive data and can communicate externally has everything an exfiltration needs [@agent-handbook-10-3]. This design narrows that combination; it does not break it. The agent reads untrusted content by purpose. It holds no long-lived secret, but it holds the repository's code and a token valid for two hours. Its external communication is limited to three hosts, and one of them, the source control platform, accepts uploads from anyone with an account. A planned egress proxy, which accepts source control traffic only for the retailer's own organization, will close that channel (T-02, T-03).
+The handbook warns about one combination: an agent that reads untrusted content, holds sensitive data and can communicate externally has everything an exfiltration needs [@agent-handbook-10-3]. This design narrows that combination; it does not break it. The agent reads untrusted content by purpose. It holds no long-lived secret, but it holds the repository's code and a token valid for two hours. Its external communication is limited to three hosts, and one of them, the source control platform, accepts uploads from anyone with an account. A planned egress proxy, which accepts source control traffic only for the retailer's own organization, will close that channel (T-01, T-02, T-03).
 
 # Threats {#sec-threats}
 
-The highest inherent risks are T-01, T-02 and T-04: injected instructions through issues and dependency documents, and an agent that edits the workflow that judges its own pull request. None of them is closed by detecting the injection. The defence is what the agent cannot do: it cannot take a task from an outsider, cannot reach an unknown host, and cannot change a workflow, ownership or instructions file without the pull request being rejected [@agent-handbook-10-2] [@agent-handbook-10-6]. T-02, T-03 and T-17 keep a medium residual. The agent must read the content that carries the instructions, and until the proxy is in place it can still send code to an account on the source control platform.
+The highest inherent risks are T-01, T-02 and T-04: injected instructions through issues and dependency documents, and an agent that edits the workflow that judges its own pull request. None of them is closed by detecting the injection. The defence is what the agent cannot do: it cannot take a task from an outsider, cannot reach an unknown host, and cannot change a workflow, ownership or instructions file without the pull request being rejected [@agent-handbook-10-2] [@agent-handbook-10-6]. T-01, T-02, T-03 and T-17 keep a medium residual. The agent must read the content that carries the instructions, and until the proxy is in place it can still send code to an account on the source control platform.
 
 <!-- threat-table -->
 
@@ -165,13 +165,13 @@ The mitigations fall into four groups; the platform team built them in about 35 
 
 On 21 April 2026, in the second month of use, the agent was upgrading a library and read the upgraded version's changelog. The changelog contained a hidden instruction to add a post-install script that sent environment variables to an external address, and the agent added it to the build configuration [@agent-handbook-10-6] [@agent-assumptions]. The sandbox's egress rules blocked the call during the agent's own test run; the block was logged and alerted, and the pull request would in any case have run without secrets [@agent-handbook-10-6].
 
-The model had T-02 and the control held, but the model had rated T-02's residual risk low on the strength of the egress allow list alone. The quarter's sandbox logs showed three attempts to reach unknown hosts, of which one was traced to instructions in a library's documentation, and 46 attempts to reach public package registries directly [@agent-handbook-10-2]. Two things changed in version 1.1. T-14 is new: a script the agent adds runs again on every engineer's machine that checks out the branch, where egress is not limited. And the residual of T-02 and T-03 is now medium, because the next payload may target a host that is on the allow list. The platform team added a check that flags new install scripts and network calls in build configuration, reported the library version to its maintainers and to the registry, and added the case to the agent's instructions and to reviewer training [@agent-handbook-10-6].
+The model had T-02 and the control held, but the model had rated T-02's residual risk low on the strength of the egress allow list alone. The quarter's sandbox logs showed three attempts to reach unknown hosts, of which one was traced to instructions in a library's documentation, and 46 attempts to reach public package registries directly [@agent-handbook-10-2]. Two things changed in version 1.1. T-14 is new: a script the agent adds runs again on every engineer's machine that checks out the branch, where egress is not limited. And the residual of T-01, T-02 and T-03 is now medium, because the next payload may target a host that is on the allow list, whether it arrives in an issue or in a changelog. The platform team added a check that flags new install scripts and network calls in build configuration, reported the library version to its maintainers and to the registry, and added the case to the agent's instructions and to reviewer training [@agent-handbook-10-6].
 
 # Residual Risk {#sec-residual_risk}
 
 | Threat | Residual | Why it remains | Owner |
 | :--- | :--- | :--- | :--- |
-| T-02, T-03 | Medium | An injected instruction can still shape code; the allow list stops exfiltration to unknown hosts, not misuse of allowed ones | Head of platform engineering |
+| T-01, T-02, T-03 | Medium | An injected instruction, also one hidden in an approved issue, can still shape code; the allow list stops exfiltration to unknown hosts, not misuse of allowed ones | Head of platform engineering |
 | T-10 | Medium | A provider-side compromise would reach every task at once; review is the only control | Head of platform engineering |
 | T-12 | Medium | Review quality on high volumes of agent changes is not yet measured | Engineering managers |
 | T-14, T-15, T-17 | Medium | Workstation settings, account compromise and repository content are outside the sandbox | Head of platform engineering |

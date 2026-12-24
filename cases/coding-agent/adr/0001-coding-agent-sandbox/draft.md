@@ -39,7 +39,7 @@ In order of weight:
 - The agent cannot change what judges its own work: workflow, ownership and instructions files, branch protection, approvals [@agent-handbook-10-2].
 - Every change is attributable to the agent, to a session and to the human who asked for it [@agent-handbook-10-4].
 - The agent builds and tests exactly as the pipeline does, so its pull requests pass for the right reasons.
-- The platform team of eight [@agent-handbook-15-6] can build it in a quarter and run it alongside its other work [@agent-assumptions].
+- The platform team of eight [@agent-handbook-15-6] can build it in the first quarter of 2026 and run it alongside its other work [@agent-assumptions].
 
 # Considered Options {#sec-considered_options}
 
@@ -62,7 +62,7 @@ Chosen option: "Managed sandbox, own identity, restricted paths", because it is 
 - Good, because an injected change can reach checkout only as a pull request on an agent branch, built without secrets, that a second human must approve.
 - Good, because the agent uses a distinct identity, so its actions are separate from any developer's in the audit log and the platform's rulesets apply to it like to any other identity [@agent-handbook-10-2].
 - Good, because the sandbox image is the pipeline's image, so a change that passes in the sandbox passes in the pipeline for the same reasons.
-- Bad, because the platform team builds and maintains the sandbox, the identity and the checks; the build is estimated at about a quarter of part-time work for a few engineers [@agent-assumptions].
+- Bad, because the platform team builds and maintains the sandbox, the identity and the checks; the build is estimated at about 40 person-days, three engineers full time from this decision to the end of February [@agent-assumptions].
 - Bad, because an agent that cannot touch workflow files cannot finish tasks whose real fix is in the pipeline; an engineer has to take those over.
 - Bad, because one of the three reachable hosts, the source control platform, accepts uploads from any account. An injected script could copy the repository's code there. The threat model tracks this, and the platform team will look for a proxy that accepts traffic only for the retailer's own organization [@agent-assumptions].
 - Neutral, because model and compute costs recur every month and must be weighed against the capacity returned; the decision is reviewed after the first quarter.

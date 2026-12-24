@@ -18,7 +18,7 @@ assumptions:
     why: "The handbook names the concerns and the controls, not a threat model."
     status: proposed
   - id: confirmation
-    value: "the staging test task that must fail at pushing to a protected branch, approving or merging, enabling auto-merge, changing a workflow file, reading a secret and calling a host outside the allow list, all six refused on 25 February 2026 before the first real task and again on 3 June 2026; auto-merge disabled and rulesets that dismiss stale approvals and require approval of the latest push; the build estimated at about a quarter of part-time work"
+    value: "the staging test task that must fail at pushing to a protected branch, approving or merging, enabling auto-merge, changing a workflow file, reading a secret and calling a host outside the allow list, all six refused on 25 February 2026 before the first real task and again on 3 June 2026; auto-merge disabled and rulesets that dismiss stale approvals and require approval of the latest push; the build estimated at about 40 person-days, three engineers full time from the decision to the end of February (the handbook's result is about 35)"
     used_in: [adr, threat-model]
     why: "The handbook describes the outcome, not how the decision was confirmed."
     status: proposed
@@ -33,7 +33,7 @@ assumptions:
     why: "The exercise is the case's own, so its result is too."
     status: proposed
   - id: residual-reading
-    value: "the reading that an injected upload to an allowed host such as the source control platform would not be stopped by egress rules, which raised the residual of T-02 and T-03 to medium"
+    value: "the reading that an injected upload to an allowed host such as the source control platform would not be stopped by egress rules, which raised the residual of T-01, T-02 and T-03 to medium"
     used_in: [threat-model, exercise-plan, deck]
     why: "The handbook reports the blocked call and the added check, not a change of residual rating."
     status: proposed
