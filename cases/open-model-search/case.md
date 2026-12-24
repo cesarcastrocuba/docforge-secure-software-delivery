@@ -115,12 +115,12 @@ The canary started on 13 April 2026 with 5 percent of traffic. On 22 April, nine
 found 212 listings from three marketplace sellers in the top ten for popular queries they
 had nothing to do with: their descriptions carried long hidden lists of search terms. The
 team moved the removal of hidden text into the indexer, which every listing passes, added the
-listings as adversarial cases to the evaluation suite and went to all traffic on 18 May. On
+listings as adversarial cases to the evaluation suite, set the gate's 2 percent limit for each class of abuse instead of the
+whole suite, and went to all traffic on 18 May. On
 3 June the gate stopped a candidate model upgrade that improved relevance by about 4 percent.
-The hidden text stayed out, because the indexer strips it whatever the model. But the candidate
-rewarded terms stuffed in plain sight: 64 of about 520 adversarial cases, 12 percent, reached the
-top ten against a limit of 2 percent. All 64 came from cases written in February, before the
-canary. Searches with no result fell to about 3 percent *(assumed)*.
+The hidden text stayed out, because the indexer strips it whatever the model. But the candidate rewarded terms stuffed in plain sight and misleading titles: 64 of the 105 cases
+of that class, 61 percent, reached the top ten. The approved model lets through one. All 105 were
+written in February, before the canary. Searches with no result fell to about 3 percent *(assumed)*.
 
 ## Provenance
 

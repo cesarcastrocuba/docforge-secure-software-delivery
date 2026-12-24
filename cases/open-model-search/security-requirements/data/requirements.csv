@@ -5,7 +5,7 @@ SC-03,V15.1.4,Model files are documented as risky components: only safetensors a
 SC-04,V15.2.5,The model runs isolated on inference nodes with no network egress that read only the registry entries they serve,3,met,inspection,Network policy of the inference namespace; registry access policy,Platform team
 SC-05,V15.1.1,The model version is reviewed each quarter against newer versions and reported issues,1,met,review,Quarterly model review record; remediation policy,Data science
 SC-06,V15.2.1,The serving runtime and tokenizer libraries are within their remediation time frames,1,met,test,Composition analysis in the search pipeline,Search team
-SC-07,V15.1.1,No change to the model; the index pipeline or the ranking blend is released unless the evaluation suite passes for relevance and for adversarial listings,1,met,test,Pipeline gate job; gate results per release,Search team
+SC-07,V15.1.1,No change to the model; the index pipeline or the ranking blend is released unless the evaluation suite passes for relevance and for each class of adversarial listings,1,met,test,Pipeline gate job; gate results per release,Search team
 SC-08,V2.2.3,Product vectors carry the model checksum that produced them and the query service serves only vectors made by its own pinned model,2,met,test,Index integration test with mixed versions,Search team
 SC-09,V2.2.1,Indexing removes hidden text before embedding: text hidden by markup or styling and zero-width or other invisible characters,1,met,test,Indexer unit tests with the April listings,Search team
 SC-10,V2.2.2,Hidden-text removal and length limits run in the indexing pipeline; the seller portal's own checks are not relied on,1,met,test,Indexer tests on listings sent through the marketplace listings API,Search team

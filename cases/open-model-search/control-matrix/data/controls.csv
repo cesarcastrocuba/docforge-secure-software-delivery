@@ -4,15 +4,15 @@ PO.1.2,Security requirements for the software,yes,Semantic search has its own re
 PO.1.3,Requirements communicated to model suppliers,yes,The open model comes from a public hub that accepts no requirements; the registry's admission criteria take their place,partial,Platform team,Registry admission criteria; licence review record,GV.SC-05
 PO.2.1,Roles for the model's life cycle,yes,Someone must own the registry entry; the gate and the decision to release a model,implemented,Head of search,Registry entry owner; gate ownership in the search repository,GV.RR-02
 PO.3.2,Toolchain deployed and maintained securely,yes,The evaluation harness decides releases; a change to it could weaken the gate,implemented,Search team,Harness pinned by commit; changes reviewed by product security,PR.PS-01
-PO.3.3,Toolchain generates evidence,yes,Each release needs a record of the model checksum and the gate result,implemented,Search team,Gate results archived with each release,PR.PS-04
-PO.4.1,Criteria for security checks,yes,The gate needs thresholds that a candidate must meet,implemented,Head of search,Gate thresholds in the ranking specification,GV.PO-01
+PO.3.3,Toolchain generates evidence,yes,Each release needs a record of the model checksum and the gate result,implemented,Search team,Gate results archived with each release,PR.PS-06
+PO.4.1,Criteria for security checks,yes,The gate needs thresholds that a candidate must meet,implemented,Head of search,Gate thresholds in the ranking specification; the abuse limit applies per class,PR.PS-06
 PO.5.1,Separated development environments,yes,Data science downloads and converts models in an experiment environment that must not reach production,implemented,Platform team,Separate experiment project; no route to inference nodes,PR.IR-01
 PO.5.3,Monitoring of execution in development environments,yes,Model files are loaded first in the experiment environment where an unsafe file would run,planned,Platform team,,DE.CM-09
 PS.1.1,Code protected with least privilege,yes,The search repository holds the pinned checksum that decides the model in production,implemented,Search team,Branch rules; two reviewers for release configuration,PR.AA-05
 PS.1.2,Training and testing data protected,yes,The judged queries and the adversarial listings decide what the gate accepts; whoever can change them can weaken it,implemented,Data science,Evaluation set in a versioned repository with restricted write access,PR.DS-01
-PS.1.3,Model weights and configuration protected,yes,A malicious version admitted and pinned would change every ranking,partial,Platform team,Checksum checked at load; no signatures (EX-01),PR.DS-01
+PS.1.3,Model weights and configuration protected,yes,A file placed in the registry without admission and then pinned would change every ranking,partial,Platform team,Checksum checked at load; no signatures (EX-01),PR.DS-01
 PS.2.1,Integrity verification information available,yes,Services must be able to check the model they load,implemented,Platform team,SHA-256 in the registry and the ML-BOM; start-up check,ID.RA-09
-PS.3.1,Releases archived,yes,A ranking complaint must be traceable to the model and pipeline version that produced it,implemented,Search team,Release records with model checksum and gate result,PR.DS-11
+PS.3.1,Releases archived,yes,A ranking complaint must be traceable to the model and pipeline version that produced it,implemented,Search team,Release records with model checksum and gate result,PR.DS-01
 PS.3.2,Provenance data protected,yes,The ML-BOM records the model's source and checksum; the publisher's training cannot be traced,partial,Data science,ML-BOM entry; model card copy,ID.AM-02
 PW.1.1,Risk modelling,yes,Sellers write part of the text the model reads,implemented,Search team,Eight abuse cases of February 2026,ID.RA-03
 PW.2.1,Design review,yes,Using an open model in a customer feature is a design decision,implemented,Security design authority,ADR 0001 review,PR.PS-06
@@ -20,11 +20,11 @@ PW.3.1,Data analysed for poisoning and tampering before use,yes,Seller text ente
 PW.3.2,Data provenance tracked,yes,The evaluation set and the index must be traceable to their sources,partial,Data science,Evaluation set history; index built from the catalogue with listing ids; no provenance for click data,ID.AM-07
 PW.3.3,Adversarial samples in testing data,yes,The gate must test abuse not only relevance,implemented,Data science,About 520 adversarial cases; 300 date from February,ID.IM-02
 PW.4.1,Well-secured third-party components acquired,yes,The model entered the registry through admission: safe format; licence review; scan,implemented,Platform team,Registry admission record of the model,ID.RA-09
-PW.4.4,Third-party components verified against requirements,yes,The model is evaluated on the retailer's own suite before approval,implemented,Data science,Gate results for the approved version,ID.RA-09
+PW.4.4,Third-party components verified against requirements,yes,The model is evaluated on the retailer's own suite before approval,implemented,Data science,Gate results for the approved version,ID.RA-01
 PW.6.1,Build tools with security features,no,The model is not compiled; the service build is covered by the trusted build path,not-implemented,,,
 PW.8.2,Executable testing performed and documented,yes,The gate and the load test test the running service,implemented,Search team,Gate job; load test report before the canary,ID.IM-02
 PW.9.1,Secure baseline configuration,yes,The service must not expose the model as a general embedding endpoint,implemented,Search team,Endpoint inventory test,PR.PS-01
-RV.1.1,Vulnerability information gathered,yes,Issues in the model or its runtime are reported on hubs and in advisories,partial,Data science,Runtime advisories in composition analysis; no feed for model issues,ID.RA-02
+RV.1.1,Vulnerability information gathered,yes,Issues in the model or its runtime are reported on hubs and in advisories,partial,Data science,Runtime advisories in composition analysis; no feed for model issues,ID.RA-08
 RV.1.2,Testing for undetected vulnerabilities,yes,The external tester has not yet tested search,planned,Product security,,ID.RA-01
 RV.2.2,Risk responses planned and implemented,yes,The hidden-term finding needed suppression; fixes and a seller response,implemented,Head of search,Requirements 1.1 and 1.1.1; suppression and seller warnings of 22 April,ID.RA-06
 RV.3.3,Similar vulnerabilities found proactively,yes,The same trick could sit in listings that had not yet ranked,implemented,Search team,Catalogue-wide hidden-text check; over a thousand listings cleaned by 30 April,ID.IM-03

@@ -39,7 +39,7 @@ It answers two questions. For the security design authority: which tasks does th
 
 <!-- standards -->
 
-The task names are short labels; the full text of each task is in SP 800-218A. Where the retailer reports against NIST CSF 2.0, the matrix names the subcategory.
+The task names are short labels; the full text of each task is in SP 800-218A. Where the retailer reports against NIST CSF 2.0, the matrix names the subcategory, the same one that the matrix of the trusted build path uses for a shared task.
 
 # Method {#sec-method}
 
@@ -78,7 +78,7 @@ Twenty-one tasks are implemented, most of them by the decision to treat the mode
 
 <!-- control-coverage -->
 
-Two of the new tasks of SP 800-218A carried the canary. PW.3.3, adversarial samples in testing data, is what made the gate useful: on 3 June a candidate model improved relevance by about 4 percent but let 64 of about 520 adversarial cases into the top ten, about 12 percent against a limit of 2 percent, and the gate blocked it [@srch-assumptions]. All 64 used terms stuffed in plain sight or misleading titles, the cases written in February. The April listings stayed out, because the indexer strips hidden text before any model reads it. Without the February cases, the upgrade would have looked like a plain improvement. PS.1.2, protection of testing data, follows from it: whoever can edit the adversarial set can weaken the gate, so the set lives in a versioned repository with restricted write access.
+Two of the new tasks of SP 800-218A carried the canary. PW.3.3, adversarial samples in testing data, is what made the gate useful: on 3 June a candidate model improved relevance by about 4 percent but let 64 adversarial cases into the top ten, and the gate blocked it [@srch-assumptions]. All 64 used terms stuffed in plain sight or misleading titles, a class of 105 cases written in February: 61 percent of the class against a limit of 2 percent, where the approved model fails in one case. The limit has applied to each abuse class since 8 May, so that cases the indexer neutralises cannot dilute the ones that depend on the model. The April listings stayed out, because the indexer strips hidden text before any model reads it. Without the February cases, the upgrade would have looked like a plain improvement. PS.1.2, protection of testing data, follows from it: whoever can edit the adversarial set can weaken the gate, so the set lives in a versioned repository with restricted write access.
 
 @fig-llm shows how the pipeline answers the risks of the OWASP Top 10 for LLM Applications 2025 [@srch-owasp-llm]. An embedding model turns text into vectors and generates nothing, so five of the ten do not apply. A **full** cell is answered by a control that holds for every release; a **partial** cell has a known gap.
 
@@ -116,7 +116,7 @@ Vector and embedding weaknesses stay partial although hidden text is answered at
 
 The six partial tasks fall into three groups:
 
-- **Model integrity without signatures.** PS.1.3 and PS.3.2: the checksum pinned in the search repository stops any file swap after admission, but nothing binds an admitted version to its publisher, and the publisher's own training cannot be traced from a model card [@srch-assumptions]. Exception EX-01 of the requirements accepts this until the end of 2026, with two maintainers approving each entry and the gate as compensating controls.
+- **Model integrity without signatures.** PS.1.3 and PS.3.2: the checksum pinned in the search repository stops any file swap after pinning. Nothing yet proves that a pinned entry passed admission (PS.1.3). Exception EX-01 of the requirements accepts this until the end of 2026, with two maintainers approving each entry and the gate as compensating controls. Nothing binds an admitted version to its publisher either, and the publisher's own training cannot be traced from a model card (PS.3.2). The retailer's signature will not change that, so it is a separate accepted residual [@srch-assumptions].
 - **Data that is not the model's.** PW.3.1 and PW.3.2: seller text is cleaned before embedding, and the evaluation set and index are traceable, but click data has no analysis or provenance. That is the reason ADR 0001 ruled out fine-tuning for now.
 - **Upstream.** PO.1.3 and RV.1.1: a public hub accepts no requirements and publishes no advisory feed for models; the registry's admission criteria and the runtime's advisories are what the retailer has.
 
@@ -124,7 +124,8 @@ The six partial tasks fall into three groups:
 
 | Tasks | Gap | Treatment | Owner | Due |
 | :--- | :--- | :--- | :--- | :--- |
-| PS.1.3, PS.3.2 | Admitted versions not bound to their publisher | Admission service signs entries after scanning; signature verified at load (SC-24) | Platform team | 31 December 2026 (EX-01) |
+| PS.1.3 | Nothing proves that a pinned entry passed admission | Admission service signs entries after scanning; signature verified at load (SC-24) | Platform team | 31 December 2026 (EX-01) |
+| PS.3.2 | Admitted versions not bound to their publisher, who signs no releases | Accepted residual: a new version is pinned no earlier than 30 days after publication, and passes the gate | Data science | Reviewed in the quarterly model review |
 | PO.5.3 | Experiment environment not monitored | Runtime monitoring of the experiment project, where new model files are first loaded | Platform team | September 2026 |
 | PW.3.1, PW.3.2 | No integrity or provenance controls on click data | Bot filtering, per-seller click anomaly checks and dataset records before any fine-tune | Data science | Before a fine-tuning proposal |
 | RV.1.2 | Search not yet in the external tester's scope | Search and the indexer in the September test, with seller abuse in scope | Product security | September 2026 |
