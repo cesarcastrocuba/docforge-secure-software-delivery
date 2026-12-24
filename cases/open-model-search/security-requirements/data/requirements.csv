@@ -17,7 +17,7 @@ SC-15,V2.4.1,Anti-automation on the search API limits query floods and catalogue
 SC-16,V16.5.2,When the model fails or exceeds its budget the service returns keyword results; never an error page,2,met,test,Fault-injection test in the pipeline,Search team
 SC-17,V1.2.4,Filters on the vector index use the index client's structured filter API; no query text is concatenated into a filter,1,met,test,Unit tests; code review checklist,Search team
 SC-18,V14.1.1,Search queries are classified as possibly containing personal data,2,met,review,Data classification record,Data protection officer
-SC-19,V14.2.4,Query logs mask email addresses; phone numbers and order numbers and replace the customer identifier with a session pseudonym,2,met,test,Logging tests with sample queries,Search team
+SC-19,V14.2.4,Query logs mask email addresses; phone numbers and order numbers and replace the customer identifier with a session pseudonym; names typed into a query are not masked,2,met,test,Logging tests with sample queries,Search team
 SC-20,V14.2.7,Query logs are deleted automatically after 90 days and are not used for training,3,met,inspection,Retention job; data use record,Search team
 SC-21,V16.3.3,Checksum mismatches; gate failures and keyword fallbacks are logged as security events,2,met,test,Log event tests; alert rules,Search team
 SC-22,V13.2.4,The query service reaches only the inference nodes; the vector index; the keyword engine and the registry,2,met,inspection,Service mesh policy,Platform team

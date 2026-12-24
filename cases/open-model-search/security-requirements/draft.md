@@ -44,7 +44,7 @@ These requirements apply to semantic product search: the query service that embe
 
 <!-- standards -->
 
-The requirement texts are the team's own words. The ASVS column gives the requirement each traces to [@srch-asvs]. ASVS has no chapter for machine learning, so the model's supply chain is traced to its requirements for third-party components: an inventory from trusted sources (V15.1.2), components from the expected repository (V15.2.4), risky components and their isolation (V15.1.4, V15.2.5) and how components are updated (V15.1.1). That is how the handbook treats a model: as a dependency [@srch-handbook-10-5]. The evaluation gate (SC-07) goes beyond ASVS: it is traced to the update requirement because it governs how the model is updated, but nothing in ASVS asks for it.
+The requirement texts are the team's own words. The ASVS column gives the requirement each traces to [@srch-asvs]. ASVS has no chapter for machine learning, so the model's supply chain is traced to its requirements for third-party components: an inventory from trusted sources (V15.1.2), components from the expected repository (V15.2.4), risky components and their isolation (V15.1.4, V15.2.5) and how components are updated (V15.1.1). A model is treated as a dependency like any other [@srch-handbook-10-5]. The evaluation gate (SC-07) goes beyond ASVS: it is traced to the update requirement because it governs how the model is updated, but nothing in ASVS asks for it.
 
 ## How the set was built {#sec-selection}
 
@@ -98,10 +98,14 @@ The requirements are grouped by area: SC-01 to SC-08 cover the model and its rel
 | AC-08 With the inference nodes stopped, search returns keyword results | SC-16 | A-05 | Test |
 | AC-09 Sample queries with an email, a phone number and an order number appear masked in the logs | SC-19 | A-07 | Test |
 | AC-10 The production endpoint list contains no endpoint that embeds caller-supplied text | SC-23 | A-08 | Test |
+| AC-11 A listing with hidden text sent through the marketplace listings API, which bypasses the seller portal, reaches the index without that text | SC-10 | A-01 | Test |
+| AC-12 A query for which one seller has more than three relevant listings returns at most three of them in the top ten | SC-12 | A-01, A-02 | Test |
 
 : Acceptance criteria {#tbl-criteria}
 
-The thresholds of the gate, the token limits and the latency budget are the case's own [@srch-assumptions].
+AC-11 and AC-12 test the two controls whose absence let the April listings through. The thresholds of the gate, the token limits and the latency budget are in the ranking specification, owned by the head of search [@srch-assumptions].
+
+AC-09 does not cover names. A query can hold a person's name, and no pattern separates a name from a brand, so masking does not remove it. Three limits reduce what a name in the log can do: the customer identifier is replaced by a session pseudonym (SC-19), the logs are deleted after 90 days (SC-20) and they are used for relevance analysis only. The data protection officer accepted that remainder with version 1.1 [@srch-assumptions].
 
 # Gaps and Plan {#sec-gaps_and_plan}
 

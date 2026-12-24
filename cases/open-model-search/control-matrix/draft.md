@@ -56,7 +56,7 @@ The matrix lists 30 of the profile's tasks. The pipeline touches 29 of them; the
 
 : Evidence behind the statuses {#tbl-sources}
 
-A task is **implemented** when the pipeline meets it for every release and the evidence comes from the pipeline's own records; **partial** when it holds for part of the task; **planned** when the work is scheduled; **not-implemented** when nothing is scheduled. The statuses, owners and evidence are the case's own [@srch-assumptions].
+A task is **implemented** when the pipeline meets it for every release and the evidence comes from the pipeline's own records; **partial** when it holds for part of the task; **planned** when the work is scheduled; **not-implemented** when nothing is scheduled. Product security checked each status against its evidence before approval [@srch-assumptions].
 
 # Statement of Applicability {#sec-statement_of_applicability}
 
@@ -86,7 +86,7 @@ Two of the new tasks of SP 800-218A carried the canary. PW.3.3, adversarial samp
 type: coverage-matrix
 id: fig-llm
 title: "OWASP risks for LLM applications and the search model pipeline"
-alt: "Coverage matrix in three groups. Supply: supply chain is partly answered, because model files have checksums but no signatures; data and model poisoning is partly answered, because seller text is cleaned but click data has no controls. Runtime: vector and embedding weaknesses are partly answered by hidden-text removal, description caps and the gate, with the seller limit new; unbounded consumption and sensitive information disclosure are fully answered. Not applicable: prompt injection, improper output handling, excessive agency, system prompt leakage and misinformation, because the model generates no text and calls no tools."
+alt: "Coverage matrix in three groups. Supply: supply chain is partly answered, because model files have checksums but no signatures; data and model poisoning is partly answered, because seller text is cleaned but click data has no controls. Runtime: vector and embedding weaknesses are partly answered by hidden-text removal, description caps and the gate, with the seller limit new; sensitive information disclosure is partly answered, because names typed into queries stay in the logs for 90 days; unbounded consumption is fully answered. Not applicable: prompt injection, improper output handling, excessive agency, system prompt leakage and misinformation, because the model generates no text and calls no tools."
 legend: none
 columns:
   - id: supply
@@ -99,7 +99,7 @@ columns:
     items:
       - {label: "LLM08 Vector and embedding weaknesses", coverage: partial}
       - {label: "LLM10 Unbounded consumption", coverage: full}
-      - {label: "LLM02 Sensitive information disclosure", coverage: full}
+      - {label: "LLM02 Sensitive information disclosure", coverage: partial}
   - id: na
     label: No generated text or tools
     items:
@@ -109,6 +109,8 @@ columns:
       - {label: "LLM07 System prompt leakage", coverage: not-applicable}
       - {label: "LLM09 Misinformation", coverage: not-applicable}
 ```
+
+Sensitive information disclosure is partial because log masking recognises email addresses, phone numbers and order numbers, not names. A name typed into a query stays in the log for 90 days, next to a session pseudonym and not a customer identifier; the data protection officer accepted that remainder [@srch-assumptions].
 
 Vector and embedding weaknesses stay partial although hidden text is answered at indexing: visible stuffing is held back only by the pinned model, the seller limit and the gate. The gate tests only abuse the team has thought of, and the per-seller limit in the top ten went live only on 15 May, three days before all traffic [@srch-assumptions]. The weekly audit of the top ten for the 500 most popular queries is the control for what the suite does not yet know.
 
@@ -131,7 +133,7 @@ The six partial tasks fall into three groups:
 
 : Gaps and treatment {#tbl-treatment}
 
-The treatments, owners and dates are the case's own [@srch-assumptions].
+The head of search reports the open rows to the security design authority every quarter [@srch-assumptions].
 
 # Approval {#sec-approval}
 

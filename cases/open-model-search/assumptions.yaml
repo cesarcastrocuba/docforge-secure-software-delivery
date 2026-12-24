@@ -33,7 +33,7 @@ assumptions:
     why: "The handbook says a model change can change behaviour without a code change; the event is the case's."
     status: proposed
   - id: query-logs
-    value: "query logs kept 90 days with the customer identifier replaced by a session pseudonym, for relevance analysis only; the queries are not used for training; about 0.3 percent of queries contain an email address, phone number or order number, which logging masks; queries can also hold names"
+    value: "query logs kept 90 days with the customer identifier replaced by a session pseudonym, for relevance analysis only; the queries are not used for training; about 0.3 percent of queries contain an email address, phone number or order number, which logging masks; queries can also hold names, which are not masked, a remainder the data protection officer accepted on 8 May 2026"
     used_in: [adr, security-requirements, control-matrix]
     why: "The handbook does not describe search logs."
     status: proposed
