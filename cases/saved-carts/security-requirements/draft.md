@@ -67,6 +67,8 @@ The feature handles personal data and prices in a tier 1 service, so it targets 
 
 # Requirements {#sec-requirements}
 
+SC-01 to SC-13 are inherited from the platform, SC-14 to SC-18 come from the catalogue and belong to the feature, SC-19 to SC-23 come from the abuse case session, and SC-24 and SC-25 were added by the design review and after the campaign leak.
+
 <!-- requirements-table -->
 
 ## Acceptance criteria {#sec-criteria}
@@ -108,9 +110,9 @@ SC-25 was not in version 1.0. A month after launch, a marketing campaign emailed
 
 # Verification {#sec-verification}
 
-"Test" means an automated test in the checkout pipeline; "inspection" a recurring check of logs, configuration or a report; "review" a reviewed change. Twenty of the 25 requirements are verified by tests, so a release that breaks one of them does not reach customers.
+"Test" means an automated test in the checkout pipeline, or the load test for SC-18; "inspection" a recurring check of logs, configuration or a report; "review" a reviewed change. Twenty of the 25 requirements are verified by tests. Nineteen of those run in the pipeline on every change, so a release that breaks one does not reach customers. The other, SC-18, is checked by a load test before each sale; between load tests the alert on invalid tokens is the only sign that a limit has stopped working.
 
-The penetration test before the sale covered the shared cart page and conversion, and found no issue in the feature [@cart-handbook-3-6]. After launch, monitoring showed about 2,000 blocked attempts a week to open expired or invalid links, most of them from a small number of automated clients [@cart-handbook-3-6]. That is SC-18 working. With 128-bit tokens those attempts cannot find a live link; they matter as a sign of automated clients that will be busier at the sale peak (T-08).
+The penetration test before the sale covered the shared cart page and conversion, and found no issue in the feature [@cart-handbook-3-6]. After launch, monitoring showed about 2,000 blocked attempts a week to open expired or invalid links, most of them from a small number of automated clients [@cart-handbook-3-6]. SC-18 blocked them. With 128-bit tokens those attempts cannot find a live link; they matter as a sign of automated clients that will be busier at the sale peak (T-08).
 
 # Exceptions {#sec-exceptions}
 

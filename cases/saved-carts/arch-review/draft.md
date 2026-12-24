@@ -68,7 +68,7 @@ The second review on 6 February 2026 used three months of production data and th
 - Ship before the sale season, eight weeks after the kick-off, in two sprints [@cart-handbook-3-6].
 - Never expose a customer's address through a link: a competitor's sharing feature had done exactly that [@cart-handbook-3-6].
 - Do not let saved carts become a way to game prices, promotions or limited stock.
-- Keep security work proportionate. The requirements took about four person-days against a 40-day feature [@cart-handbook-3-6].
+- Keep security work proportionate. The requirements took about four person-days against a 40-day feature [@cart-handbook-3-6]. That is 10%; the target was under 10% [@cart-assumptions].
 
 # Architectural Approaches {#sec-architectural_approaches}
 
@@ -104,6 +104,8 @@ The reviewers considered two alternatives. Sharing by invitation to a signed-in 
 
 # Findings {#sec-findings}
 
+AR-01 to AR-06 come from the design review of September 2025. AR-07 to AR-10 come from the first three months in production.
+
 <!-- review-findings -->
 
 <!-- review-summary -->
@@ -116,7 +118,7 @@ The reviewers considered two alternatives. Sharing by invitation to a signed-in 
 
 **AR-03, limits in the client.** The storefront limited link opens, but the checkout service accepted any rate from anything that called it directly. A rule enforced only in a client is not enforced: the handbook's sign-in example failed exactly that way [@cart-handbook-4-6].
 
-**AR-07, integrations.** The campaign's tool carried the link, token included, into the email tracking system, where hundreds of marketing staff could read it [@cart-handbook-3-6]. It got the links by calling the share endpoint for each customer through the internal service interface, which accepted internal callers [@cart-assumptions]. So the campaign created links that no customer had chosen to share, and the design review of September had not asked who else would build on the feature. The fixes were in place on 12 December 2025, before this review, which records them as AR-07. The share endpoint now accepts only the customer's own session, and the catalogue requires that an integration carrying a capability token is reviewed by the team that owns the token [@cart-handbook-3-6].
+**AR-07, integrations.** The campaign's tool carried the link, token included, into the email tracking system, where hundreds of marketing staff could read it [@cart-handbook-3-6]. It got the links by calling the share endpoint for each customer through the internal service interface, which accepted internal callers [@cart-assumptions]. So the campaign created links that no customer had chosen to share, and the design review of September had not asked who else would build on the feature. About 31,000 links stood next to customers' email addresses, and the data protection officer documented the leak as a personal data breach that did not need notification [@cart-assumptions]. The fixes were in place on 12 December 2025, before this review, which records them as AR-07. The share endpoint now accepts only the customer's own session, and the catalogue requires that an integration carrying a capability token is reviewed by the team that owns the token [@cart-handbook-3-6].
 
 **AR-08, invalid opens.** About 2,000 blocked opens a week is a trickle against checkout's capacity, and against 128-bit tokens it finds nothing [@cart-handbook-3-6]. It matters as a signal: a few automated clients probe the feature and are slowed, not stopped, by per-client limits. Blocking them at the edge before the sale removes them before the peak, when the same limits would also slow real customers.
 
@@ -128,7 +130,7 @@ The reviewers considered two alternatives. Sharing by invitation to a signed-in 
 | Prices and promotions | Non-risk | No price is stored; conversion prices as new |
 | Limited stock | Non-risk | Saved carts reserve nothing |
 | Integrations by other teams | Risk | Depends on teams recognising a capability token; AR-07 |
-| Automated clients in the next sale | Risk | They adapt to limits; AR-08 |
+| Automated clients in the next sale | Risk | The limits held through the November peak, but the clients adapt; AR-08 |
 | Links forwarded beyond the family | Risk, accepted | A sharer cannot see how widely a link travelled; AR-09 |
 | Token in the first request | Risk, accepted until June 2026 | Exception EX-01; AR-10 |
 

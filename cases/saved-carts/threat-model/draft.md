@@ -118,11 +118,11 @@ Tokens are stored only as hashes, so the saved carts store cannot leak a working
 
 # Threats {#sec-threats}
 
+The highest risks are T-02 and T-05: a link or an identifier that shows a customer's address. They are the competitor's leak and the commonest flaw in APIs that expose objects by identifier. Both are closed in the service, not in the client. The handbook's sign-in example shows why: a rule enforced only in a client library let a request through when the client changed [@cart-handbook-4-6].
+
 <!-- threat-table -->
 
 <!-- risk-matrix -->
-
-The highest risks are T-02 and T-05: a link or an identifier that shows a customer's address. They are the competitor's leak and the commonest flaw in APIs that expose objects by identifier. Both are closed in the service, not in the client. The handbook's sign-in example shows why: a rule enforced only in a client library let a request through when the client changed [@cart-handbook-4-6].
 
 ## Abuse cases {#sec-abuse-cases}
 
@@ -137,7 +137,7 @@ The session listed 11 abuse cases [@cart-handbook-3-6]; the four the handbook na
 | Change a cart identifier to read someone else's cart | Signed-in customer | T-05 |
 | Harvest links from referrers or logs | Outside attacker | T-06 |
 | Change the sharer's cart through the link | Link holder | T-07 |
-| Put a misleading message in a cart name | Link holder or sharer | T-09 |
+| Put script in a cart name to attack whoever displays it | Signed-in customer | T-09 |
 | Keep using a link after the sharer withdraws it | Link holder | T-11 |
 | Convert several carts to exceed a quantity limit | Bargain hunter | T-12 |
 | Scrape prices and stock through shared carts | Outside attacker | T-08 |
@@ -181,13 +181,15 @@ Three decisions shaped the design more than any single control:
 
 The feature went live on 3 November 2025 and the penetration test before the sale found no issue in it [@cart-handbook-3-6] [@cart-assumptions]. A month later marketing started a campaign that emailed customers their saved carts with a "buy now" link. The link was built by a marketing tool outside the checkout team's control and carried the share token in clear in the email tracking system, where hundreds of marketing staff could read it [@cart-handbook-3-6]. The tool got the tokens by calling the share endpoint for each customer, which the internal service interface allowed [@cart-assumptions].
 
-Two things were wrong, and neither was in the shared view. The model had no flow out of the checkout team, so nobody asked who else could create a link. And the share endpoint trusted internal callers: it let a service create a link that no customer had chosen to share. The requirement that share links are visible only to the sharer and the people they choose had been applied to the feature, not to integrations other teams built on it [@cart-handbook-3-6]. Version 1.1 adds the campaign flows, the colleague as an attacker and T-15, and the share endpoint now accepts only the customer's own session. The exposed tokens were revoked, and the campaign now links to the signed-in cart page [@cart-handbook-3-6].
+Two things were wrong. The model had no flow out of the checkout team, so nobody asked who else could create a link. And the share endpoint trusted internal callers: it let a service create a link that no customer had chosen to share. The requirement that share links are visible only to the sharer and the people they choose had been applied to the feature, not to integrations other teams built on it [@cart-handbook-3-6]. Version 1.1 adds the campaign flows, the colleague as an attacker and T-15, and the share endpoint now accepts only the customer's own session. The exposed tokens were revoked, and the campaign now links to the signed-in cart page [@cart-handbook-3-6].
+
+The leak was also a personal data breach. The tracking system held about 31,000 links next to the email addresses they were sent to, so a colleague who opened one could see what a named customer meant to buy. The data protection officer assessed it on 9 December, the day after it was found. The readers were staff bound by confidentiality, the shared view shows no name or delivery address, and every token had been revoked. The officer judged a risk to customers unlikely, so the breach was documented under Article 33(5) of the GDPR and not notified to the supervisory authority under Article 33(1) [@cart-gdpr] [@cart-assumptions].
 
 # Residual Risk {#sec-residual_risk}
 
 | Threat | Residual | Why it remains | Owner |
 | :--- | :--- | :--- | :--- |
-| T-08 | Medium | The limits were set from last year's sale profile and have not yet held a sale peak | Checkout product owner |
+| T-08 | Medium | The limits, set from last year's sale profile, held through the November peak; the season is still running and automated clients keep probing | Checkout product owner |
 | T-15 | Medium | Review depends on other teams knowing that a token is a capability | Checkout product owner |
 | T-02, T-05 | Low | Covered by tests that call the service directly, not through the storefront | Checkout champion |
 

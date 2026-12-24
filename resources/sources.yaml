@@ -104,6 +104,11 @@ sources:
     publisher: "OWASP Foundation"
     date: "2025-05-30"
     url: "https://github.com/OWASP/ASVS/tree/master/5.0"
+  - id: cart-gdpr
+    title: "Regulation (EU) 2016/679, General Data Protection Regulation"
+    publisher: "European Union"
+    date: "2016-04-27"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
   - id: cart-assumptions
     title: "Saved carts case: illustrative assumptions (cases/saved-carts/assumptions.yaml)"
     publisher: "DocForge secure software delivery examples"

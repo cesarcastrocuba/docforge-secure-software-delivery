@@ -38,13 +38,13 @@ assumptions:
     why: "The handbook gives random 128-bit tokens that expire; how the token is handled after the first open is the case's design."
     status: proposed
   - id: review-findings
-    value: "the reviewers and what they found; findings AR-01 to AR-10 with their severity, owners and due dates (AR-07 recorded in February for fixes in place on 12 December 2025); the sequence of opening a shared cart; the load test at three times the expected rate; the T-08 limits set from the previous year's sale profile"
+    value: "the reviewers and what they found; the limits on link opens holding through the November sale peak; findings AR-01 to AR-10 with their severity, owners and due dates (AR-07 recorded in February for fixes in place on 12 December 2025); the sequence of opening a shared cart; the load test at three times the expected rate; the T-08 limits set from the previous year's sale profile"
     used_in: [arch-review]
     why: "The handbook gives the 30-minute design review as a practice (6.2.4) and for the refund flow (6.6), not a review of saved carts."
     status: proposed
   - id: leak-timeline
-    value: "the marketing tool created a share link per customer through the share endpoint, which accepted internal callers; the endpoint now accepts only the customer's own session; the leak noticed on day 5 when a marketing analyst asked why tracking reports contained cart links; tokens revoked the same day; campaign relinked on day 6; catalogue rule on day 9; the open records could not tell a customer's click from a colleague's, so every exposed token was treated as used"
-    used_in: [threat-model, arch-review, deck]
+    value: "the marketing tool created a share link per customer through the share endpoint, which accepted internal callers; the endpoint now accepts only the customer's own session; the leak noticed on day 5 when a marketing analyst asked why tracking reports contained cart links; day 0 is 3 December 2025; about 31,000 links created; tokens revoked the same day, 8 December; campaign relinked on day 6; catalogue rule on day 9, 12 December; the open records could not tell a customer's click from a colleague's, so every exposed token was treated as used; the data protection officer's assessment of 9 December: a personal data breach among staff bound by confidentiality, no names or delivery addresses in the shared view, unlikely to result in a risk, documented and not notified"
+    used_in: [case, threat-model, arch-review, deck]
     why: "The handbook gives the leak, the revocation, the relink and the new catalogue rule, not when or how the leak was found or whether a token was used."
     status: proposed
   - id: edge-blocking

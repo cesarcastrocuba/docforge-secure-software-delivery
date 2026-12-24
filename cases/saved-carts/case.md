@@ -111,16 +111,21 @@ attending: the champion, a fraud analyst and a product security engineer.
 ## Epilogue: what happened
 
 This section is written after the fact; the brief above is what the team started from.
-Requirements work took about four person-days against a 40-day feature. The catalogue gave
+Requirements work took about four person-days against a 40-day feature: 10%, so the effort
+target of under 10% was narrowly missed. The catalogue gave
 18 requirements, 13 of them met by the template and platform; the session found 11 abuse
 cases, and the team wrote 14 acceptance criteria, 12 of them automated. The penetration
 test before the sale found nothing in the feature, and in three months there was no abuse,
-with about 2,000 blocked attempts a week to open expired or invalid links. A month after
+with about 2,000 blocked attempts a week to open expired or invalid links. No delivery address
+was reachable through a link, before or after launch. A month after
 launch, a marketing campaign put share tokens in clear into an email tracking system
 read by hundreds of marketing staff; the tokens were revoked and integrations that carry a
 capability token now need the owning team's review *(handbook 3.6)*. In the case, the
-marketing tool had created those links through the share endpoint, which now accepts only
-the customer's own session *(assumed)*.
+marketing tool had created those links, about 31,000 of them, through the share endpoint, which
+now accepts only the customer's own session. A link next to an email address shows colleagues
+what a customer meant to buy, so the data protection officer recorded a personal data breach.
+It was judged unlikely to put customers at risk, and was documented without being notified to
+the supervisory authority *(assumed)*.
 
 ## Provenance
 

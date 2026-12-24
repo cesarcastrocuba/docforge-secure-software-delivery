@@ -16,7 +16,7 @@ Kicker: Champions guild and engineering managers
 What the requirements work bought, and the leak no review asked about
 
 Note:
-Saved carts went live before the sale. This is what the security work cost, what it found, and the one thing we got wrong, so that other teams can reuse the method (handbook, Section 3.6).
+Saved carts went live before the sale. This is what the security work cost, what it found, and the one thing we got wrong, so that other teams can reuse the method.
 
 ---
 
@@ -123,7 +123,7 @@ The session required items and quantities only. In the case, the design review c
 Kicker: Results
 # Four person-days stopped abuse of the feature itself
 
-- Security work: about 4 person-days against a 40-day feature
+- Security work: about 4 person-days, 10% of a 40-day feature
 - Penetration test before the sale: no issue in the feature
 - First three months: no abuse recorded by the fraud team
 - About 2,000 attempts a week to open invalid links, blocked
@@ -131,7 +131,7 @@ Kicker: Results
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-Most blocked attempts come from a small number of automated clients. Against 128-bit tokens they find nothing. The case plans edge blocking before the next sale.
+Most blocked attempts come from a small number of automated clients. Against 128-bit tokens they find nothing. Edge blocking is planned before the next sale. Our target was under 10%, so we missed it by a hair.
 
 ---
 
@@ -168,7 +168,7 @@ events:
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The days, and how the leak was noticed, are the case's own. The open records could not tell a customer's click from a colleague's, so every exposed token was treated as used and revoked.
+The days, and how the leak was noticed, are the case's own. The open records could not tell a customer's click from a colleague's, so every exposed token was treated as used and revoked: about 31,000 of them. The data protection officer documented the leak as a personal data breach; the shared view shows no name or address, and no notification was needed.
 
 ---
 

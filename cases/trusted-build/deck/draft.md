@@ -16,7 +16,7 @@ Kicker: Engineering managers of the checkout product line
 What the build template cost, what it bought, and what a copied policy taught us
 
 Note:
-The order, payments and checkout services now build through one template and run only images it signed. Build level 3 covers the build only: source review and the dependencies themselves come from branch protection and the curated registry (handbook, Section 13.6).
+The order, payments and checkout services now build through one template and run only images it signed. Build level 3 covers the build only: source review and the dependencies themselves come from branch protection and the curated registry.
 
 ---
 
@@ -205,4 +205,4 @@ The control matrix lists the owners and due dates: refusal reports and the templ
 
 <!-- layout: closing -->
 # Check who built it, not only that it is signed
-Next: storefront, customer accounts and loyalty, still at level 2 in audit mode
+Next: storefront, customer accounts and loyalty, still in audit mode

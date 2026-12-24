@@ -16,7 +16,7 @@ Kicker: Engineering managers and the chief information security officer
 What the inventory and the update graph bought us, and the two gaps they did not close
 
 Note:
-On 20 July 2026 a critical remote code execution flaw was published in the JSON library almost every checkout service uses. This is how the response went, where it was faster than in 2021, and what we changed after it (handbook, Section 20.6).
+On 20 July 2026 a critical remote code execution flaw was published in the JSON library almost every checkout service uses. This is how the response went, where it was faster than in 2021, and what we changed after it.
 
 ---
 

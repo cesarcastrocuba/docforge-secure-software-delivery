@@ -16,7 +16,7 @@ Kicker: Engineering managers and security operations
 Five waves, 120 deployments a week, and the repository that came in through the side door
 
 Note:
-The platform that builds and deploys checkout now has the controls of a tier 0 system. This is the order we did it in, what it cost the teams, and the gap we found after we thought we were done (handbook, Section 15.6).
+The platform that builds and deploys checkout now has the controls of a tier 0 system. This is the order we did it in, what it cost the teams, and the gap we found after we thought we were done.
 
 ---
 
