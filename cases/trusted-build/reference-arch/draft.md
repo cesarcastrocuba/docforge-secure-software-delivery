@@ -110,7 +110,7 @@ Signatures are recorded in a private deployment of the signing service's transpa
 
 ## The admission policy {#sec-admission-policy}
 
-A tier 1 namespace admits a workload only when its image has:
+A tier 1 namespace admits a workload built by its service only when the image has:
 
 | Check | Value for the order namespace |
 | :--- | :--- |
@@ -122,6 +122,8 @@ A tier 1 namespace admits a workload only when its image has:
 | Image reference | By digest; a tag is resolved and verified at admission |
 
 : Admission checks for the order namespace {#tbl-admission}
+
+Images the service does not build, such as a monitoring agent, are checked under the vendor rules in @sec-variations_and_options.
 
 The repository and the branch are the checks that matter most. A policy that matched the template identity alone would admit an image of any repository that uses the template [@tb-handbook-13-5]. Version 1.1 makes them mandatory fields of the policy generator, after a copied policy without them admitted a foreign image in staging (@sec-key_decisions).
 
@@ -161,7 +163,7 @@ Each solution building block names a kind of product, not a vendor, so that a se
 
 | Attribute | Target | Evidence |
 | :--- | :--- | :--- |
-| Build integrity | SLSA build level 3 for every tier 1 image | Provenance from the template identity on every image in the namespace [@tb-handbook-13-6] |
+| Build integrity | SLSA build level 3 for every tier 1 image | Provenance from the template identity on every image the service builds [@tb-handbook-13-6] |
 | Build time | About 10 minutes or less for the order service | 9 minutes before, about 10 on the first template version, 8 after the cache redesign during the move [@tb-handbook-13-6] |
 | Deployment pace | About 25 deployments a week for the order service, unchanged | Deployment records [@tb-handbook-13-6] |
 | Admission accuracy | No legitimate deployment refused | None refused after enforcement; two locally built images refused [@tb-handbook-13-6] |
@@ -209,7 +211,7 @@ Feasibility is rated against the current design, with its controls. The image fr
 A tier 1 service conforms when:
 
 1. Its pipeline calls a released template version by commit hash and has no signing secret.
-2. Every image in its namespace carries provenance and SBOM attestations from the template identity.
+2. Every image it builds carries provenance and SBOM attestations from the template identity. Any other image in its namespace is verified under the vendor rules or runs under a documented exception (@sec-variations_and_options).
 3. Its namespace's admission policy was produced by the policy generator, names its repository and branch, and enforces in production.
 4. The policy's refusal tests pass: an image from another repository and an image built locally are refused [@tb-handbook-13-6].
 5. Its images are in the component inventory with their workloads and owner [@tb-handbook-14-6].

@@ -33,7 +33,7 @@ assumptions:
     why: "The handbook describes the outcome, not how the decision was confirmed."
     status: proposed
   - id: solution-blocks
-    value: "the building blocks ABB-01 to ABB-09 and SBB-01 to SBB-09 as kinds of product, the transparency log, the five conformance criteria and their quarterly check, only the provenance job holding the identity token, receiving the image as an archive from the build job, pushing it and signing every attestation with its predicate type; a private transparency log monitored by security operations; admission by digest; fail-closed admission with a two-person break-glass, exceptions over 30 days approved by the security design authority, level 2 and audit mode for other production services"
+    value: "the building blocks ABB-01 to ABB-10 and SBB-01 to SBB-10 as kinds of product, the transparency log, the five conformance criteria and their quarterly check, only the provenance job holding the identity token, receiving the image as an archive from the build job, pushing it and signing every attestation with its predicate type; a private transparency log monitored by security operations; admission by digest; fail-closed admission with a two-person break-glass, exceptions over 30 days approved by the security design authority, level 2 and audit mode for other production services"
     used_in: [reference-arch, deck]
     why: "The handbook gives the template's design and the admission policy, and recommends failure behaviour be decided (13.5.4), without naming products or these rules."
     status: proposed
@@ -43,7 +43,7 @@ assumptions:
     why: "The handbook describes the threats in prose (13.2, 13.5), not as a rated tree."
     status: proposed
   - id: ssdf-assessment
-    value: "the 17 SSDF tasks in scope and three excluded, their statuses, owners, evidence and CSF 2.0 subcategories; PS.1.1 partial because nothing checks a service's repository against the ruleset exclusion and bypass lists when it moves to the template; the template release of 30 January 2026 with hardening defaults; the gaps PO.4.2, PO.5.2, PS.1.1, PS.3.1, PW.6.1 and PW.6.2 with their treatments and due dates; laptops able to push to a personal registry namespace; PO.5.2, PS.1.1 and PS.3.1 also open for the loyalty platform and closed on 31 March 2026, before its SSDF attestation of 17 April"
+    value: "the 17 SSDF tasks in scope and three excluded, their statuses, owners, evidence and CSF 2.0 subcategories; PS.1.1 partial because detection DET-0107 and the weekly policy check of the platform tier 0 case accept exclusions and bypass actors approved earlier, and nothing looks for them when a service moves to the template; the template release of 30 January 2026 with hardening defaults; the gaps PO.4.2, PO.5.2, PS.1.1, PS.3.1, PW.6.1 and PW.6.2 with their treatments and due dates; laptops able to push to a personal registry namespace; PO.5.2, PS.1.1 and PS.3.1 also open for the loyalty platform and closed on 31 March 2026, before its SSDF attestation of 17 April"
     used_in: [control-matrix]
     why: "The handbook describes the build path, not an SSDF assessment of it."
     status: proposed
