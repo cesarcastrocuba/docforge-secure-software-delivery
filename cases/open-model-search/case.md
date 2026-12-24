@@ -1,6 +1,6 @@
 ---
 title: An open model in product search
-summary: The search team moves product search onto the open embedding model from the internal model registry, pinned by checksum and gated by an evaluation suite; in the canary, marketplace listings stuffed with hidden query terms climb the rankings, and the gate later stops a model upgrade that would have let them back.
+summary: The search team moves product search onto the open embedding model from the internal model registry, pinned by checksum and gated by an evaluation suite; in the canary, marketplace listings stuffed with hidden query terms climb the rankings, and the gate later stops a model upgrade that would have let visible keyword stuffing do the same.
 source:
   title: Secure Software Delivery Handbook (release v1.1.0)
   url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.1.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd
@@ -63,7 +63,7 @@ changing?*
 | Better search | Searches with no result | Below 4 percent *(assumed)* |
 | Known model | Model files in production that are not the registry's pinned version | None |
 | Gated change | Model, index or ranking changes released without passing the evaluation suite | None |
-| Fair ranking | Listings that reach the top ten for unrelated queries through hidden text | None found by the weekly audit *(assumed)* |
+| Fair ranking | Listings that reach the top ten for unrelated queries through stuffed terms | None found by the weekly audit *(assumed)* |
 | Availability | Search when the model service fails | Keyword results, never an error page |
 
 ## 6. Scope
@@ -114,10 +114,13 @@ This section is written after the fact; the brief above is what the team started
 The canary started on 13 April 2026 with 5 percent of traffic. On 22 April, nine days in, merchandising
 found 212 listings from three marketplace sellers in the top ten for popular queries they
 had nothing to do with: their descriptions carried long hidden lists of search terms. The
-team removed hidden text at indexing, added the listings as adversarial cases to the
-evaluation suite and went to all traffic on 18 May. On 3 June the gate stopped a candidate
-model upgrade that improved relevance but let most of those cases back into the top ten.
-Searches with no result fell to about 3 percent *(assumed)*.
+team moved the removal of hidden text into the indexer, which every listing passes, added the
+listings as adversarial cases to the evaluation suite and went to all traffic on 18 May. On
+3 June the gate stopped a candidate model upgrade that improved relevance by about 4 percent.
+The hidden text stayed out, because the indexer strips it whatever the model. But the candidate
+rewarded terms stuffed in plain sight: 64 of about 520 adversarial cases, 12 percent, reached the
+top ten against a limit of 2 percent. All 64 came from cases written in February, before the
+canary. Searches with no result fell to about 3 percent *(assumed)*.
 
 ## Provenance
 

@@ -81,7 +81,7 @@ Kicker: April to June
 type: incident-timeline
 id: fig-deck-canary
 title: "Canary to the blocked upgrade"
-alt: "Timeline. The canary starts on 13 April with 5 percent of traffic. On 22 April merchandising finds 212 marketplace listings with hidden search terms in the top ten, and they are suppressed the same day. By 30 April a catalogue-wide check has cleaned over a thousand more listings. On 8 May the requirements are updated. All traffic moves on 18 May. On 3 June the gate blocks a candidate model that would have let most adversarial listings back."
+alt: "Timeline. The canary starts on 13 April with 5 percent of traffic. On 22 April merchandising finds 212 marketplace listings with hidden search terms in the top ten, and they are suppressed the same day. By 30 April a catalogue-wide check has cleaned over a thousand more listings. On 8 May the requirements are updated. All traffic moves on 18 May. On 3 June the gate blocks a candidate model that let 12 percent of the adversarial cases into the top ten, against a limit of 2 percent."
 phases:
   - {id: canary, label: Canary}
   - {id: rollout, label: Rollout}
@@ -128,20 +128,20 @@ Marketplace sellers send listings through the marketplace listings API as well a
 
 <!-- layout: comparison -->
 Kicker: Against the targets of the brief
-# Search improved, and the gate earned its place
+# Search met every target, and the gate stopped one bad upgrade
 
 | Measure | Target | Result |
 | :--- | :--- | :--- |
 | Searches with no result | Below 4 percent | About 3 percent, from 11 |
 | Unpinned model files in production | None | None |
 | Changes released without the gate | None | None |
-| Hidden-text listings in weekly audits | None | None since 18 May |
+| Stuffed listings in weekly audits | None | None since 18 May |
 | Upgrades blocked by the gate | Not a target | One, on 3 June {.highlight} |
 
 Source: [@srch-assumptions]
 
 Note:
-The blocked candidate improved relevance by about 4 percent and let 61 percent of the adversarial listings back into the top ten. Without the April listings in the suite it would have shipped as an improvement. Serving costs about 6,500 euros a month.
+The blocked candidate improved relevance by about 4 percent and let 64 of about 520 adversarial cases into the top ten: 12 percent, against a limit of 2. All 64 stuff popular terms in plain sight. The April listings stayed out, because the indexer strips hidden text whatever the model. The cases that caught it were written in February; without them it would have shipped as an improvement. Serving costs about 6,500 euros a month.
 
 ---
 

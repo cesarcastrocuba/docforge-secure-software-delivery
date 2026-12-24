@@ -1,6 +1,6 @@
 id,asvs,requirement,level,status,verification,evidence,owner
 SC-01,V15.1.2,The embedding model is recorded in the ML-BOM with its registry entry; version; SHA-256 and the services that use it,2,met,inspection,ML-BOM entry linked to the query service and indexer SBOMs,Platform team
-SC-02,V15.2.4,The query service and the indexer load the model only from the internal registry by the SHA-256 named in their release configuration and refuse to start on a mismatch,3,met,test,Start-up test with a tampered file; configuration review,Search team
+SC-02,V15.2.4,The query service and the indexer load the model only from the internal registry by the SHA-256 named in their release configuration and refuse to start on a mismatch,3,met,test,Start-up test with a tampered file,Search team
 SC-03,V15.1.4,Model files are documented as risky components: only safetensors are accepted and no format that can run code when loaded,3,met,inspection,Registry admission policy; registry audit report,Platform team
 SC-04,V15.2.5,The model runs isolated on inference nodes with no network egress that read only the registry entries they serve,3,met,inspection,Network policy of the inference namespace; registry access policy,Platform team
 SC-05,V15.1.1,The model version is reviewed each quarter against newer versions and reported issues,1,met,review,Quarterly model review record; remediation policy,Data science
@@ -10,7 +10,7 @@ SC-08,V2.2.3,Product vectors carry the model checksum that produced them and the
 SC-09,V2.2.1,Indexing removes hidden text before embedding: text hidden by markup or styling and zero-width or other invisible characters,1,met,test,Indexer unit tests with the April listings,Search team
 SC-10,V2.2.2,Hidden-text removal and length limits run in the indexing pipeline; the seller portal's own checks are not relied on,1,met,test,Indexer tests on listings sent through the marketplace listings API,Search team
 SC-11,V2.1.3,Ranking limits are documented: at most the first 200 tokens of a description are embedded and no seller holds more than three of the top ten results,2,met,review,Ranking specification 1.1,Head of search
-SC-12,V2.3.2,The per-seller limit of three listings in the top ten is enforced by the ranking service,2,met,test,Ranking service test with one seller holding many matches,Search team
+SC-12,V2.3.2,The per-seller limit of three listings in the top ten is enforced by the ranking service,2,met,test,Ranking service test,Search team
 SC-13,V15.1.3,Query embedding is documented as resource-demanding: queries are cut at 256 tokens and the model call has a 150 ms budget,2,met,review,Query service design,Search team
 SC-14,V15.2.2,The query service enforces the token cap; the model budget and a per-client rate limit,2,met,test,Load test before the canary,Search team
 SC-15,V2.4.1,Anti-automation on the search API limits query floods and catalogue scraping,2,met,inspection,Edge rate-limit configuration; weekly blocked-client report,Platform team
@@ -20,6 +20,6 @@ SC-18,V14.1.1,Search queries are classified as possibly containing personal data
 SC-19,V14.2.4,Query logs mask email addresses; phone numbers and order numbers and replace the customer identifier with a session pseudonym,2,met,test,Logging tests with sample queries,Search team
 SC-20,V14.2.7,Query logs are deleted automatically after 90 days and are not used for training,3,met,inspection,Retention job; data use record,Search team
 SC-21,V16.3.3,Checksum mismatches; gate failures and keyword fallbacks are logged as security events,2,met,test,Log event tests; alert rules,Search team
-SC-22,V13.2.4,The query service reaches only the inference nodes; the vector index and the registry,2,met,inspection,Service mesh policy,Platform team
+SC-22,V13.2.4,The query service reaches only the inference nodes; the vector index; the keyword engine and the registry,2,met,inspection,Service mesh policy,Platform team
 SC-23,V15.2.3,Production exposes no embedding endpoint for arbitrary text and no notebook or experiment endpoint,2,met,test,Endpoint inventory test,Search team
 SC-24,V15.1.2,Model files are admitted only with a verified publisher signature where the publisher signs; otherwise the admission service signs them after scanning; the service verifies that signature at load,2,not-met,test,,Platform team

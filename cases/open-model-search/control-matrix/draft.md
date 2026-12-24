@@ -43,7 +43,7 @@ The task names are short labels; the full text of each task is in SP 800-218A. W
 
 # Method {#sec-method}
 
-Only tasks that the pipeline touches are listed: 30 of the profile's tasks. The tasks of the platform's trusted build path, which builds the query service and the indexer like any other service, are left to that path's own matrix; PW.6.1 is listed as excluded because a reader might expect it here.
+The matrix lists 30 of the profile's tasks. The pipeline touches 29 of them; the thirtieth, PW.6.1, is listed as excluded because a reader might expect it here. The tasks of the platform's trusted build path, which builds the query service and the indexer like any other service, are left to that path's own matrix.
 
 | Source | What it gave the matrix |
 | :--- | :--- |
@@ -59,6 +59,8 @@ Only tasks that the pipeline touches are listed: 30 of the profile's tasks. The 
 A task is **implemented** when the pipeline meets it for every release and the evidence comes from the pipeline's own records; **partial** when it holds for part of the task; **planned** when the work is scheduled; **not-implemented** when nothing is scheduled. The statuses, owners and evidence are the case's own [@srch-assumptions].
 
 # Statement of Applicability {#sec-statement_of_applicability}
+
+The summary counts all 30 listed tasks, including the excluded one. The table after it gives the status, owner and evidence of each.
 
 <!-- control-summary -->
 
@@ -76,7 +78,7 @@ Twenty-one tasks are implemented, most of them by the decision to treat the mode
 
 <!-- control-coverage -->
 
-Two of the new tasks of SP 800-218A carried the canary. PW.3.3, adversarial samples in testing data, is what made the gate useful: on 3 June a candidate model improved relevance by about 4 percent but let 61 percent of the adversarial listings back into the top ten, and the gate blocked it [@srch-assumptions]. Without those listings in the suite, the upgrade would have looked like a plain improvement. PS.1.2, protection of testing data, follows from it: whoever can edit the adversarial set can weaken the gate, so the set lives in a versioned repository with restricted write access.
+Two of the new tasks of SP 800-218A carried the canary. PW.3.3, adversarial samples in testing data, is what made the gate useful: on 3 June a candidate model improved relevance by about 4 percent but let 64 of about 520 adversarial cases into the top ten, about 12 percent against a limit of 2 percent, and the gate blocked it [@srch-assumptions]. All 64 used terms stuffed in plain sight or misleading titles, the cases written in February. The April listings stayed out, because the indexer strips hidden text before any model reads it. Without the February cases, the upgrade would have looked like a plain improvement. PS.1.2, protection of testing data, follows from it: whoever can edit the adversarial set can weaken the gate, so the set lives in a versioned repository with restricted write access.
 
 @fig-llm shows how the pipeline answers the risks of the OWASP Top 10 for LLM Applications 2025 [@srch-owasp-llm]. An embedding model turns text into vectors and generates nothing, so five of the ten do not apply. A **full** cell is answered by a control that holds for every release; a **partial** cell has a known gap.
 
@@ -108,7 +110,7 @@ columns:
       - {label: "LLM09 Misinformation", coverage: not-applicable}
 ```
 
-Vector and embedding weaknesses stay partial although the April trick is answered: the gate tests the abuse the team has seen, and the per-seller limit in the top ten went live only on 15 May, three days before all traffic [@srch-assumptions]. The weekly audit of the top ten for the 500 most popular queries is the control for what the suite does not yet know.
+Vector and embedding weaknesses stay partial although hidden text is answered at indexing: visible stuffing is held back only by the pinned model, the seller limit and the gate. The gate tests only abuse the team has thought of, and the per-seller limit in the top ten went live only on 15 May, three days before all traffic [@srch-assumptions]. The weekly audit of the top ten for the 500 most popular queries is the control for what the suite does not yet know.
 
 The six partial tasks fall into three groups:
 

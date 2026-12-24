@@ -18,7 +18,7 @@ assumptions:
     why: "The handbook describes registries and pinning in general, not the search design."
     status: proposed
   - id: eval-suite
-    value: "the evaluation suite: about 4,000 judged queries for relevance, about 300 adversarial cases (hidden text, invisible characters, repeated popular terms, misleading titles, oversized descriptions), and a gate that a candidate must not lower relevance by more than 1 percent or let more than 2 percent of adversarial listings into the top ten; adversarial cases grew to about 520 after the April finding; it runs on any change to the model, the index pipeline or the ranking blend"
+    value: "the evaluation suite: about 4,000 judged queries for relevance, about 300 adversarial cases written in February (text hidden by markup, terms stuffed in plain sight, misleading titles, oversized descriptions; 105 of them visible stuffing or misleading titles), whose test listings entered through the seller portal, and a gate that a candidate must not lower relevance by more than 1 percent or let more than 2 percent of adversarial listings into the top ten; adversarial cases grew to about 520 after the April finding (the 212 listings and a few variants with invisible characters, sent through the listings API); it runs on any change to the model, the index pipeline or the ranking blend"
     used_in: [adr, security-requirements, control-matrix, deck]
     why: "The handbook recommends evaluation before approval, not this suite."
     status: proposed
@@ -28,7 +28,7 @@ assumptions:
     why: "The handbook describes no incident in search; the case adds one to show index poisoning by seller text."
     status: proposed
   - id: upgrade-blocked
-    value: "on 3 June 2026 a candidate model version improved relevance by about 4 percent but let 61 percent of the adversarial listings back into the top ten; the gate blocked it; data science is testing it with the description cap applied"
+    value: "on 3 June 2026 a candidate model version improved relevance by about 4 percent but let 64 of about 520 adversarial cases (about 12 percent, against the 2 percent limit) into the top ten; all 64 were among the 105 cases with visible stuffing or misleading titles (61 percent of that group); no hidden-text case returned, because the indexer strips hidden text before any model reads it; the gate blocked it and the approved version stayed pinned"
     used_in: [case, control-matrix, deck]
     why: "The handbook says a model change can change behaviour without a code change; the event is the case's."
     status: proposed
@@ -38,7 +38,7 @@ assumptions:
     why: "The handbook does not describe search logs."
     status: proposed
   - id: outcomes
-    value: "searches with no result fell from about 11 percent to about 3 percent; the weekly audit of top-ten results for the 500 most popular queries found no hidden-text listing after 18 May; serving cost about 6,500 euros a month; data science wants to fine-tune on click data during 2026"
+    value: "searches with no result fell from about 11 percent to about 3 percent; the weekly audit of top-ten results for the 500 most popular queries found no listing placed there by stuffed terms, hidden or visible, after 18 May; serving cost about 6,500 euros a month; data science wants to fine-tune on click data during 2026"
     used_in: [case, adr, deck]
     why: "The handbook gives no results for product search."
     status: proposed
