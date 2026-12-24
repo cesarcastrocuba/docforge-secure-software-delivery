@@ -36,7 +36,7 @@ The board asked how the retailer's secure development compared with its peers, a
 
 This analysis puts both into one set of building blocks. Each block is something the product line has or needs: a team, a process, a kind of information, a shared application or a piece of delivery technology. Each gap gets a resolution and a work package, and the roadmap places the work packages in time. The commerce product line has about 140 engineers in 16 teams, including the five teams that build the checkout, and a product security team of four specialists [@base-handbook-2-6].
 
-The SAMM scores per stream, the choice of the nine target streams and the dates are illustrative [@base-assumptions].
+The scores per stream and the reasons for the nine target streams are in @sec-samm-result; the evidence behind each score stays with product security [@base-assumptions].
 
 <!-- standards -->
 
@@ -85,7 +85,7 @@ The assessment counted 22 stream-level gaps [@base-handbook-2-4]: 22 of the 30 s
 | Secure deployment | Secret management | 1.5 | 2 | 14 long-lived credentials to production | B-12, B-13, B-21 |
 | Defect management | Defect tracking | 0.5 | 2 | Median 34 days for critical findings; findings spread across tools | B-05, B-08 |
 
-: Baseline and target per SAMM stream (scores per stream are illustrative) {#tbl-samm}
+: Baseline and target per SAMM stream {#tbl-samm}
 
 No target was met at the baseline. The nine streams score 6.5 points together and need 19, which is 12.5 points to gain. Security testing was left at level 2. Adding test types before tests can be derived from requirements and threats would only produce more findings that nobody owns [@base-handbook-2-2].
 
@@ -139,7 +139,7 @@ The loyalty platform builds and deploys on the same pipeline platform and regist
 
 RV.3 comes last for a reason: nobody can see that a flaw recurs until the findings are in one place (B-08). From then on, WP-09 adds a root-cause review of closed high and critical findings to each quarterly steering group meeting. The first reviews are due in the second half of 2025 [@base-assumptions].
 
-The head of product security keeps the evidence for each practice from the day its block goes live. The chief technology officer will sign the attestation only when no row is open, because the partner asked for a statement without exceptions.
+The head of product security keeps the evidence for each practice from the day its block goes live. The chief technology officer will sign the attestation only when no row is open, because the partner asked for a statement without exceptions. A practice that a later review finds partial is open again: before signature, product security re-checks every row against the systems, and the date moves if one fails.
 
 # Stakeholder Concerns and Impact {#sec-impact}
 

@@ -125,13 +125,13 @@ Kicker: SAMM reassessment
 - Average of 30 streams: 1.1 at baseline, 1.8 in January 2026
 - Build process at level 3 for the payment service
 - Threat assessment reached 1.5 against a target of 2
-- Loyalty SSDF attestation signed in February, no exceptions
+- Loyalty SSDF attestation signed in April, no exceptions
 - Median time to fix critical findings across the product line: 34 days to 9
 
 Source: [@base-handbook, Section 2.6]
 
 Note:
-Threat assessment is the one target we missed. Champions run it, and it is the practice that slips first when teams are busy. It stays a target for the third year. The nine target streams gained 12 points and the other streams 9, mostly from platform defaults and training; 21 points over 30 streams is the 0.7. Root-cause reviews and build tool settings, the last two open SSDF practices, closed in January, a month late.
+Threat assessment is the one target we missed. Champions run it, and it is the practice that slips first when teams are busy. It stays a target for the third year. The nine target streams gained 12 points and the other streams 9, mostly from platform defaults and training; 21 points over 30 streams is the 0.7. The attestation came four months after the plan ended. Root-cause reviews and build tool settings closed in January. The December review of the build path had also found three practices open again on the platform loyalty shares: repository exclusions from the branch rules, laptops that could push images, and no retention rule for attestations. They closed on 31 March, and the chief technology officer signed on 17 April. The SSDF asks for provenance and a way to verify a release, not for a SLSA level, so level 2 for loyalty is no exception.
 
 ---
 
@@ -150,7 +150,7 @@ Kicker: What it cost
 Source: [@base-assumptions]
 
 Note:
-The 0.6 and the 1.4 million are the handbook's figures; the split of the difference is ours. We planned the build and forgot the running: a second year of platform and product security time, and the external testing that shows whether the controls hold. The 1.1 million plan for the whole product line contained the 0.6, not the 1.4; the rest came from the platform and testing budgets. From the third year, testing and running costs are in the plan from the start.
+The 0.6 and the 1.4 million come from the budget and the accounts; the split of the difference is product security's estimate. We planned the build and forgot the running: a second year of platform and product security time, and the external testing that shows whether the controls hold. The 1.1 million plan for the whole product line contained the 0.6, not the 1.4; the rest came from the platform and testing budgets. From the third year, testing and running costs are in the plan from the start.
 
 ---
 

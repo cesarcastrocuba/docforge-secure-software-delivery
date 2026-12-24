@@ -8,7 +8,7 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the handbook leaves the retailer unnamed."
     status: proposed
   - id: calendar
-    value: "baseline 8 January to 9 February 2024; threat model 1.0.0 on 16 February and 1.1.0 on 10 May 2024; SAMM interviews 8 April to 3 May 2024; gap analysis 24 May 2024; roadmap 1.0.0 on 14 June and 1.1.0 on 11 October 2024; phases July 2024 to December 2025; reassessment January 2026; loyalty attestation signed 13 February 2026; two-year review 9 October 2026, counting two years from the start of the roadmap in July 2024 and including the library flaw response of July 2026; competitor breach December 2023. The platform tier 0 case carries WP-01 and the ruleset part of WP-02 in its waves of April to September 2024; the trusted build case carries the provenance part of WP-07"
+    value: "baseline 8 January to 9 February 2024; threat model 1.0.0 on 16 February and 1.1.0 on 10 May 2024; SAMM interviews 8 April to 3 May 2024; gap analysis 24 May 2024; roadmap 1.0.0 on 14 June and 1.1.0 on 11 October 2024; phases July 2024 to December 2025; reassessment January 2026; loyalty attestation signed 17 April 2026, after the gaps PS.1.1, PO.5.2 and PS.3.1 of the trusted build case's control matrix closed on 31 March; two-year review 9 October 2026, counting two years from the start of the roadmap in July 2024 and including the library flaw response of July 2026; competitor breach December 2023. The platform tier 0 case carries WP-01 and the ruleset part of WP-02 in its waves of April to September 2024; the trusted build case carries the provenance part of WP-07"
     used_in: [case, threat-model, gap-analysis, roadmap, deck]
     why: "The handbook gives durations (five weeks, four weeks, 18 months, two years), not calendar dates."
     status: proposed
@@ -23,7 +23,7 @@ assumptions:
     why: "The handbook gives the averages 1.1 and 1.8, the practices at level 2 and below 1, 22 stream-level gaps, nine targets and level 3 for secure build, not per-stream scores or what a gap is."
     status: proposed
   - id: gap-blocks
-    value: "the building blocks B-01 to B-23, their resolutions and dependencies, the status of each of the 19 SSDF practices, the blocks that close them and the planned dates; the quarterly root-cause review that closes RV.3 inside WP-09; RV.3 and PW.6 closed in January 2026, a month after plan; and work packages WP-01 to WP-09 with their quarters, owners and gates"
+    value: "the building blocks B-01 to B-23, their resolutions and dependencies, the status of each of the 19 SSDF practices, the blocks that close them and the planned dates; the quarterly root-cause review that closes RV.3 inside WP-09; RV.3 and PW.6 closed in January 2026, a month after plan; PO.5, PS.1 and PS.3 found partial again by the build path review of December 2025 and closed on 31 March 2026; and work packages WP-01 to WP-09 with their quarters, owners and gates"
     used_in: [gap-analysis, roadmap]
     why: "The handbook gives 22 stream-level gaps, six initiatives and 14 of 19 SSDF practices partly or fully in place, without listing them."
     status: proposed

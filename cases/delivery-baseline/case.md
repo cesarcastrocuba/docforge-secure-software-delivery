@@ -139,8 +139,9 @@ accepted risk, from 6% to 31% in two months, until acceptance needed two approva
 an expiry date *(handbook 2.6)*.
 
 After two years, long-lived pipeline credentials were gone, all 40 repositories were
-protected and the median fix time was 9 days *(handbook 23.6)*. Eight of the nine SAMM targets
-were met; threat assessment stopped at 1.5 *(handbook 2.6)*. Checkout had cost 1.4 million
+protected and the median fix time was 9 days *(handbook 23.6)*. Eight of the nine SAMM targets were met; threat assessment stopped at 1.5 *(handbook 2.6)*. The loyalty attestation was
+signed without exceptions *(handbook 2.6)*, but only on 17 April 2026: a review of the shared build path in December had
+reopened three practices, and the chief technology officer waited until they were closed on 31 March *(assumed)*. Checkout had cost 1.4 million
 euros *(handbook 23.6)* against a first plan of 0.6 million *(handbook 1.6)*. Preparing the
 review also showed that the acquired chain's 15 repositories had never been counted
 *(handbook 23.6)*.

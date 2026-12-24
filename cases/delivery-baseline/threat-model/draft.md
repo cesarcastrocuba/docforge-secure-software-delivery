@@ -128,27 +128,40 @@ Three threats are rated high in both likelihood and impact. T-01 is the competit
 
 ## How an attacker would change what runs in checkout {#sec-attack-tree}
 
-@fig-attack-tree puts the threats together from the attacker's side: any one leaf is enough. Each leaf names the control the plan puts in its way.
+Two trees put the open high-impact threats together from the attacker's side: @fig-attack-tree-people goes through the source and the people with access to it, @fig-attack-tree through the pipeline and the build. Any one leaf is enough, and each names the control the plan puts in its way.
+
+```diagram
+type: attack-tree
+id: fig-attack-tree-people
+title: "Change what runs in checkout production: source and people"
+alt: "Attack tree. An attacker changes what runs in checkout production through the source or through privileged access. Changing the source: pushing to an unprotected repository, answered by protection on all 40; or taking over an engineer's account, answered by phishing-resistant sign-in. Using privileged access: the incident script, answered by break-glass access; or a phished platform administrator, answered by separate accounts with hardware keys."
+nodes:
+  - {id: goal, label: "Change what runs in checkout production"}
+  - {id: change, label: "Change the source", parent: goal}
+  - {id: privileged, label: "Use privileged access", parent: goal}
+  - {id: unprotected, label: "Push to an unprotected repository", parent: change, feasibility: medium, mitigations: ["Protection on all 40"]}
+  - {id: account, label: "Take over an engineer's account", parent: change, feasibility: medium, mitigations: ["Phishing-resistant sign-in"]}
+  - {id: script, label: "Use the incident script", parent: privileged, feasibility: medium, mitigations: ["Break-glass access"]}
+  - {id: admin, label: "Phish a platform administrator", parent: privileged, feasibility: medium, mitigations: ["Separate accounts, hardware keys"]}
+```
+
+Feasibility is rated as the baseline found the system. Editing a workflow file needs only one engineer's account; using a pipeline key needs the key, which a workflow edit can print, or a copy taken from a runner. The admin console and the scheduled job key are in neither tree because they were closed in the first weeks. A modified image (T-06) needs a registry key, which is a pipeline secret, so it starts from the leaves that reach one; an old copy of such a key (T-11) opens the same route. T-07 and T-12 hide what an attacker did and T-14 stops deployments, so none of the three changes what runs.
 
 ```diagram
 type: attack-tree
 id: fig-attack-tree
-title: "Change what runs in checkout production"
-alt: "Attack tree. An attacker changes what runs in checkout production by acting as the pipeline: using a pipeline key, answered by federation, or editing a workflow file, answered by workflow ownership; by changing the source: pushing to an unprotected repository, answered by protection on all repositories; by tampering with the build: poisoning a shared runner, answered by ephemeral runners, or publishing a malicious package version, answered by the curated registry; or by using the incident script, answered by break-glass access."
+title: "Change what runs in checkout production: pipeline and build"
+alt: "Attack tree. An attacker changes what runs in checkout production through the pipeline or the build. Acting as the pipeline: using a stolen pipeline key, answered by federation; editing a workflow file, answered by workflow ownership; or reading deployment secrets from a pull request build, answered by untrusted runners without secrets. Tampering with the build: poisoning a shared runner, answered by ephemeral runners; or publishing a malicious package version, answered by the curated registry."
 nodes:
   - {id: goal, label: "Change what runs in checkout production"}
   - {id: identity, label: "Act as the pipeline", parent: goal}
-  - {id: change, label: "Change the source", parent: goal}
   - {id: build, label: "Tamper with the build", parent: goal}
   - {id: key, label: "Use a stolen pipeline key", parent: identity, feasibility: high, mitigations: ["Federation"]}
   - {id: workflow, label: "Edit a workflow file", parent: identity, feasibility: high, mitigations: ["Workflow ownership"]}
-  - {id: unprotected, label: "Push to an unprotected repository", parent: change, feasibility: medium, mitigations: ["Protection on all 40"]}
+  - {id: prbuild, label: "Read secrets from a pull request build", parent: identity, feasibility: medium, mitigations: ["Untrusted runners, no secrets"]}
   - {id: runner, label: "Poison a shared runner", parent: build, feasibility: medium, mitigations: ["Ephemeral runners"]}
   - {id: package, label: "Publish a malicious package version", parent: build, feasibility: high, mitigations: ["Curated registry"]}
-  - {id: console, label: "Use the incident script", parent: goal, feasibility: medium, mitigations: ["Break-glass access"]}
 ```
-
-Feasibility is rated as the baseline found the system. Editing a workflow file needs only one engineer's account; using a pipeline key needs the key, which a workflow edit can print, or a copy taken from a runner. The admin console and the scheduled job key are not in the tree because they were closed in the first weeks. A modified image (T-06) needs a registry key, which is a pipeline secret, so it starts from the leaves that reach one.
 
 # Mitigations {#sec-mitigations}
 
@@ -201,7 +214,7 @@ Until federation finishes, T-01 stays high; the chief information security offic
 - Engineers' workstations are managed devices under the endpoint controls of the security architecture cases.
 - The shared service template, which already enforces authentication and structured logging in every service, stays the default for new services [@base-handbook-1-6].
 
-Dates and the ratings of the threat list are the case's own [@base-assumptions].
+The team rated likelihood and impact in the review session of each version, from what the baseline found and not from incident statistics, of which the retailer has none for its delivery system [@base-assumptions].
 
 # Validation {#sec-validation}
 

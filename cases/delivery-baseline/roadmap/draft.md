@@ -87,7 +87,7 @@ Federation and ephemeral runners finished in September, except for three credent
 
 - no pipeline identity without a short-lived federated credential; the three legacy-registry credentials revoked by 15 November;
 - 40 of 40 checkout repositories and every loyalty repository protected;
-- every finding in one place with an owner;
+- every high and critical finding in one place with an owner; the medium and low ones follow by March 2025, when WP-04 ends;
 - a champion with protected time in every team.
 
 ## P2 Practices in teams {#sec-plateau-p2}
@@ -102,7 +102,7 @@ January to June 2025. Practice moves into the teams. Threat assessment and requi
 
 ## P3 Evidence of what ships {#sec-plateau-p3}
 
-July to December 2025. The platform proves what it ships. The design and the build template of WP-07 start in the second quarter, as soon as both registries are in place. SBOM and provenance are then added for every checkout image, the payment path first, and after that for loyalty. The partner's SSDF practices for release integrity (PS.2, PS.3) close in this plateau, together with design review (PW.2) and root causes (RV.3) [@base-ssdf]. The product line is reassessed when the 18 months end (WP-09).
+July to December 2025. The platform proves what it ships. The design and the build template of WP-07 start in the second quarter, as soon as both registries are in place. SBOM and provenance are then added for every checkout image, the payment path first, and after that for loyalty. The partner's SSDF practices for release integrity (PS.2, PS.3) close in this plateau, together with design review (PW.2) and root causes (RV.3) [@base-ssdf]. The attestation itself is not a gate: it is signed when a check of all 19 practices finds none open. The product line is reassessed when the 18 months end (WP-09).
 
 **Gate:**
 
