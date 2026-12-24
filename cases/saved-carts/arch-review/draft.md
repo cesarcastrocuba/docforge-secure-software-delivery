@@ -46,7 +46,7 @@ The second review found that the feature's own controls held: the fraud team rec
 
 # Scope and Method {#sec-scope_and_method}
 
-The design review on 24 September 2025 was a 30-minute conversation about the design before code was written, linked to the threat model, as the handbook recommends for high-risk changes [@cart-handbook-6-2]. The refund flow review in the handbook used the same format with a product security specialist and a fraud analyst [@cart-handbook-6-6]. The reviewers read the threat model 1.0.0 and the requirements 1.0.0 beforehand and checked the draft design against them, rather than reading code.
+The design review on 24 September 2025 was a 30-minute conversation about the design before code was written, linked to the threat model, the format the product line uses for high-risk changes [@cart-handbook-6-2]. The refund flow was reviewed the same way, with a product security specialist and a fraud analyst [@cart-handbook-6-6]. The reviewers read the threat model 1.0.0 and the requirements 1.0.0 beforehand and checked the draft design against them, rather than reading code.
 
 The second review on 6 February 2026 used three months of production data and the incident record of the campaign leak [@cart-assumptions]. It also asked a question the first review had not: who else uses what this feature creates?
 
@@ -78,29 +78,29 @@ The design adds saved carts to the checkout service rather than building a new s
 - **A separate shared view.** The shared view is built from items and quantities. It is not the owner's view with fields removed.
 - **Price at the last moment.** A saved cart holds no price. Conversion prices it as a new order, re-validates promotions and applies quantity limits [@cart-handbook-3-6].
 
-The sequence below shows the link holder's path as agreed in the design review, after AR-01, AR-04 and AR-05 [@cart-assumptions]. It starts after the browser has fetched the page for the link: that GET returns a page with no cart data, so a link preview or URL scanner sees nothing and is not counted as an open.
+The sequence below shows the link holder's path as agreed in the design review, after AR-01, AR-04 and AR-05 [@cart-assumptions]. It starts after the browser has fetched the page for the link. That GET returns a page with no cart data and an *Open cart* button, and the token is posted only when the person presses it. A link preview that fetches the page, or a mail scanner that also runs its script, therefore sees no cart and is not counted as an open. A scanner that presses buttons would still open the cart; it would see items and quantities.
 
 ```diagram
 type: sequence
 id: fig-open-link
 title: "Opening a shared cart after the design review"
-alt: "The page script posts the share token to the storefront back end for front end. The back end asks the checkout service to exchange it. The checkout service checks the token hash, expiry, revocation and the owner's account, records the open and returns a cart reference. The back end sets a host-only, secure, HttpOnly, strict same-site cookie and replaces the address with one without the token. On the next request with the cookie, the back end asks the checkout service for the shared view, the service checks revocation again and returns items and quantities only, and the back end returns the shared cart to the link holder."
+alt: "When the link holder presses Open cart, the page posts the share token to the storefront back end for front end. The back end asks the checkout service to exchange it. The checkout service checks the token hash, expiry, revocation and the owner's account, records the open and returns a cart reference that ends when the link expires. The back end sets a host-only, secure, HttpOnly, strict same-site cookie and replaces the address with one without the token. On the next request with the cookie, the back end asks the checkout service for the shared view, the service checks expiry and revocation again and returns items and quantities only, and the back end returns the shared cart to the link holder."
 participants:
   - {id: holder, kind: person, label: Link holder}
   - {id: bff, kind: container, label: Storefront BFF}
   - {id: svc, kind: container, label: Checkout service}
 messages:
-  - {from: holder, to: bff, label: POST token from the page}
+  - {from: holder, to: bff, label: "Open cart pressed: POST token"}
   - {from: bff, to: svc, label: "Exchange: hash, expiry, revocation"}
   - {from: svc, to: bff, label: Cart reference; open recorded, kind: reply}
   - {from: bff, to: holder, label: "__Host- cookie; address without token", kind: reply}
   - {from: holder, to: bff, label: Shared cart with cookie}
-  - {from: bff, to: svc, label: Shared view; revocation checked again}
+  - {from: bff, to: svc, label: "Shared view; expiry, revocation again"}
   - {from: svc, to: bff, label: Items and quantities only, kind: reply}
   - {from: bff, to: holder, label: Shared cart, kind: reply}
 ```
 
-The reviewers considered two alternatives. Sharing by invitation to a signed-in recipient would remove the capability token, but it needs every family member to hold an account, and the feature would not ship before the sale [@cart-assumptions]. Putting the token in the URL fragment, which browsers do not send to servers, would keep it out of every server log. The team kept the query string to ship on time and recorded the gap as exception EX-01 in the requirements; AR-10 tracks the move.
+The reviewers considered two alternatives. Sharing by invitation to a signed-in recipient would remove the capability token, but it needs every family member to hold an account, and the feature would not ship before the sale [@cart-assumptions]. Putting the token in the URL fragment, which browsers leave out of the request, would keep it out of request URLs and access logs; the service would still receive it, in the body of the POST. The team kept the query string to ship on time and recorded the gap as exception EX-01 in the requirements; AR-10 tracks the move.
 
 # Findings {#sec-findings}
 
@@ -116,7 +116,7 @@ AR-01 to AR-06 come from the design review of September 2025. AR-07 to AR-10 com
 
 **AR-02, the stored price.** The draft saved the cart's total so that customers would see "the price you saved". Conversion would have reused it, which turns every expired promotion into a permanent one. The fix is to store no price at all. The owner's view shows the current price, and conversion prices the cart as new [@cart-handbook-3-6].
 
-**AR-03, limits in the client.** The storefront limited link opens, but the checkout service accepted any rate from anything that called it directly. A rule enforced only in a client is not enforced: the handbook's sign-in example failed exactly that way [@cart-handbook-4-6].
+**AR-03, limits in the client.** The storefront limited link opens, but the checkout service accepted any rate from anything that called it directly. A rule enforced only in a client is not enforced: the sign-in codes failed exactly that way when the mobile app used an older client library that skipped a rule [@cart-handbook-4-6].
 
 **AR-07, integrations.** The campaign's tool carried the link, token included, into the email tracking system, where hundreds of marketing staff could read it [@cart-handbook-3-6]. It got the links by calling the share endpoint for each customer through the internal service interface, which accepted internal callers [@cart-assumptions]. So the campaign created links that no customer had chosen to share, and the design review of September had not asked who else would build on the feature. About 31,000 links stood next to customers' email addresses, and the data protection officer documented the leak as a personal data breach that did not need notification [@cart-assumptions]. The fixes were in place on 12 December 2025, before this review, which records them as AR-07. The share endpoint now accepts only the customer's own session, and the catalogue requires that an integration carrying a capability token is reviewed by the team that owns the token [@cart-handbook-3-6].
 
@@ -131,8 +131,8 @@ AR-01 to AR-06 come from the design review of September 2025. AR-07 to AR-10 com
 | Limited stock | Non-risk | Saved carts reserve nothing |
 | Integrations by other teams | Risk | Depends on teams recognising a capability token; AR-07 |
 | Automated clients in the next sale | Risk | The limits held through the November peak, but the clients adapt; AR-08 |
-| Links forwarded beyond the family | Risk, accepted | A sharer cannot see how widely a link travelled; AR-09 |
-| Token in the first request | Risk, accepted until June 2026 | Exception EX-01; AR-10 |
+| Links forwarded beyond the family | Risk, accepted | The sharer sees the number of opens, but not whether one person or twenty made them; AR-09 |
+| Token in the URL of the first request | Risk, accepted until June 2026 | Exception EX-01; AR-10 |
 
 : Risks and non-risks after three months {#tbl-risks}
 
@@ -144,7 +144,7 @@ The design review looked at the feature as the checkout team would build it. The
 
 1. Keep capability tokens in the trigger questions of the change template. A change that creates or carries one is a threat model trigger, wherever it is built.
 2. Block clients at the edge after a threshold of invalid opens before the next sale (AR-08).
-3. Move the token to the URL fragment (AR-10) and close exception EX-01.
+3. Move the token to the URL fragment (AR-10) and narrow exception EX-01 to what remains: the link itself, in the message the sharer sent.
 4. Revisit AR-09 when link opens by many clients become measurable; until then the 14-day expiry limits a forwarded link.
 5. Reuse the separate-view pattern of AR-01 for every other share feature in the storefront.
 

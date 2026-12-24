@@ -92,7 +92,7 @@ Kicker: The work
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The catalogue gave generic limits; the session turned them into feature rules such as 20 carts at most and re-pricing at conversion. The other seven abuse cases, which are the case's own, are in the threat model.
+The catalogue gave generic limits; the session turned them into feature rules such as 20 carts at most and re-pricing at conversion. All eleven abuse cases are in the threat model, each with the threat it maps to.
 
 ---
 
@@ -115,7 +115,7 @@ Kicker: Three design decisions
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The session required items and quantities only. In the case, the design review caught that the draft met the rule by hiding the owner's fields, which would have shared any field added later.
+The session required items and quantities only. The design review caught that the draft met the rule by hiding the owner's fields, which would have shared any field added later.
 
 ---
 
@@ -168,7 +168,7 @@ events:
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The days, and how the leak was noticed, are the case's own. The open records could not tell a customer's click from a colleague's, so every exposed token was treated as used and revoked: about 31,000 of them. The data protection officer documented the leak as a personal data breach; the shared view shows no name or address, and no notification was needed.
+Day 0 is 3 December. Nobody was looking for this: a marketing analyst noticed the links in a report. The open records could not tell a customer's click from a colleague's, so every exposed token was treated as used and revoked: about 31,000 of them. The data protection officer documented the leak as a personal data breach; the shared view shows no name or address, and no notification was needed.
 
 ---
 
@@ -191,7 +191,7 @@ Kicker: What changed
 Source: [@cart-handbook, Section 3.6]
 
 Note:
-The shared view held. What failed was the boundary: the model had no flow out of the checkout team, and in the case, the share endpoint also trusted internal callers.
+The shared view held. What failed was the boundary: the model had no flow out of the checkout team, and the share endpoint also trusted internal callers.
 
 ---
 

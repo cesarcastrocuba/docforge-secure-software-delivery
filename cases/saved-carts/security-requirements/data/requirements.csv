@@ -18,8 +18,8 @@ SC-16,V11.5.1,Values that must not be guessed are 128 random bits from a cryptog
 SC-17,V2.3.2,Business limits documented for the feature are enforced in the service,2,met,test,AC-07; AC-09 and AC-10,Checkout team
 SC-18,V2.4.1,Functions that can be called at volume have anti-automation controls,2,met,test,AC-12 (load test); invalid-token alert,Checkout team
 SC-19,V3.4.5,The shared cart page sends Referrer-Policy no-referrer,2,met,test,AC-13,Checkout team
-SC-20,V14.2.1,A share token is not kept in the address bar or in logs: the page exchanges it by POST for a cart cookie,1,partial,inspection,AC-14 and AC-15; the token stays in the link and the first request; exception EX-01,Checkout team
-SC-21,V14.2.7,Saved carts are deleted after 90 days without use and share links expire after 14 days,3,met,test,AC-02; monthly retention job report,Checkout team
+SC-20,V14.2.1,A share token is not kept in the address bar or in logs: the page exchanges it by POST for a cart cookie when the person presses Open cart,1,partial,inspection,AC-14 and AC-15; the token stays in the link and in the URL of the first request; exception EX-01,Checkout team
+SC-21,V14.2.7,Saved carts are deleted after 90 days without use and share links and the cart cookies exchanged for them expire after 14 days,3,met,test,AC-02; monthly retention job report,Checkout team
 SC-22,V8.3.2,Revoking a link or closing an account stops access at once on every open and every request with the cart cookie,3,met,test,AC-08 and AC-17 call the service directly,Checkout team
 SC-23,V2.2.1,Cart names are validated in the service as plain text of at most 40 characters,1,met,test,AC-11,Checkout team
 SC-24,V3.3.3,The cart cookie uses the __Host- prefix and the Secure and HttpOnly attributes with SameSite Strict,2,met,test,AC-16,Checkout team
