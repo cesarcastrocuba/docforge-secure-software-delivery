@@ -18,12 +18,12 @@ assumptions:
     why: "The handbook reports the response, not the investigation of exploitation, the notifications or the reachability of internal components."
     status: proposed
   - id: internal-mitigation-gap
-    value: "no interim mitigation for internal components; at 13:00 on 23 July, 48 hours after the reclassification, 51 of 60 fixed and nine internal components open, of which seven, tier 1 updates waiting for approval, fixed by 18:00 that day and two on 25 July; the acceptance covering only those two, the other seven recorded as a missed target at the review of 31 July; the status posts not showing Act items past 48 hours; the written risk acceptance by the product security lead and the head of engineering on day two, expiring at the 7-day target; corrective actions CA-04 to CA-06 with their owners, dates and statuses"
+    value: "no interim mitigation for internal components; at 13:00 on 23 July, 48 hours after the reclassification, 51 of 60 fixed and nine internal components open, of which seven, tier 1 updates waiting for approval, fixed by 18:00 that day and two on 25 July; the acceptance covering only those two, the other seven recorded as a missed target at the review of 31 July; the status posts not showing Act items past 48 hours; the written risk acceptance by the product security lead and the head of engineering on day two, expiring at the 7-day target; corrective actions CA-01 to CA-06 with their owners, dates and statuses, CA-02 in force from 21 August; monthly reporting of open actions"
     used_in: [incident-report, ir-playbook, deck]
     why: "The handbook gives the targets and the rule for risk acceptance, not how the event met them for internal components."
     status: proposed
   - id: playbook
-    value: "playbook PB-07, the retailer's adapted SSVC tree with exposure as an added decision point and its outcomes, its seventeen steps, owners, target times, severity table, roles, the six status counts, the annual tabletop and the trigger on credible public reports of exploitation"
+    value: "playbook PB-07, the retailer's adapted SSVC tree with exposure as an added decision point, its full outcome table and the reading of its inputs, the weekly re-check of Track*, severity 1 until the classification is complete, the 15-minute paging escalation, its seventeen steps, owners, target times, severity table, roles, the six status counts, the annual tabletop and the trigger on credible public reports of exploitation"
     used_in: [ir-playbook, deck]
     why: "The handbook describes the response and the practices behind it, not a playbook."
     status: proposed

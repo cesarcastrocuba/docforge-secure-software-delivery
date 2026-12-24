@@ -82,7 +82,7 @@ Times are in UTC. The report counts days from the morning of publication, so day
 
 : Steps between the turning points {#tbl-steps}
 
-The hours of day and the dates of individual steps are the case's own [@lib-assumptions].
+Times come from the incident record: the pager log, the deployment records and the findings store [@lib-assumptions].
 
 <!-- incident-timeline -->
 
@@ -92,7 +92,7 @@ The hours of day and the dates of individual steps are the case's own [@lib-assu
 
 **Choice of response.** Playbook PB-07 version 1.0 stopped at the inventory query. Three ways forward were compared in the first hour: a war room in which teams search and patch by hand, a gateway rule alone, and a graph-driven update with an interim mitigation [@lib-handbook-20-6]. The first had cost nine days in 2021; the second leaves the library in place and is bypassable. The third depended on current SBOMs, the dependency graph and the update tooling, all of which were in place, so it was chosen.
 
-**Classification.** The retailer uses an SSVC tree adapted from CISA's, as the handbook allows: exposure is an added decision point, and the service tier stands for mission impact [@lib-handbook-20-2] [@lib-ssvc]. At 09:30 the inputs were: exploitation *proof of concept*, with reports of attacks elsewhere not yet confirmed; automatable *yes*; technical impact *total*; exposure *open* for 14 services and *controlled* for 46 components reachable only from inside the cluster. The adapted tree gives Act for proof of concept, automatable, total impact and open exposure, and Attend for the same inputs with controlled exposure. When the vulnerability was added to the KEV catalogue on day two, exploitation became *active*, which gives Act whatever the exposure, and the 46 were raised to Act [@lib-handbook-20-6] [@lib-kev].
+**Classification.** The retailer uses an SSVC tree adapted from CISA's: exposure is an added decision point, and the service tier stands for mission impact [@lib-handbook-20-2] [@lib-ssvc]. At 09:30 the inputs were: exploitation *proof of concept*, with reports of attacks elsewhere not yet confirmed; automatable *yes*; technical impact *total*; exposure *open* for 14 services and *controlled* for 46 components reachable only from inside the cluster. The adapted tree gives Act for proof of concept, automatable, total impact and open exposure, and Attend for the same inputs with controlled exposure. When the vulnerability was added to the KEV catalogue on day two, exploitation became *active*, which with total impact gives Act whatever the exposure, and the 46 were raised to Act [@lib-handbook-20-6] [@lib-kev].
 
 **Containment.** A gateway rule blocking the known exploit payload was deployed at 11:00, within three hours [@lib-handbook-20-6]. It counted as the mitigation for the 14 internet-facing services only. The internal components had no comparable control: there is no gateway between internal callers, and disabling the affected endpoints would have stopped checkout. This gap is recorded under corrective actions.
 
@@ -140,7 +140,7 @@ The Cyber Resilience Act did not apply: the affected components are services the
 
 : Corrective actions {#tbl-corrective-actions}
 
-CA-01 and CA-02 come from the handbook's account of the event [@lib-handbook-20-6]; CA-03 applies its advice on internal libraries that bundle third-party code [@lib-handbook-20-4]. CA-04 to CA-06 and every date and status are the case's own [@lib-assumptions].
+CA-01 to CA-03 answer the seven services that looked fixed: the closure rule, the override itself and the component data of the library that carried it [@lib-handbook-20-6] [@lib-handbook-20-4]. CA-04 and CA-05 answer the nine internal components that passed 48 hours, and CA-06 puts both lessons into the playbook. Statuses are those of 7 August; product security reports them monthly to the chief information security officer until the last one closes [@lib-assumptions].
 
 # Lessons Learned {#sec-lessons_learned}
 
