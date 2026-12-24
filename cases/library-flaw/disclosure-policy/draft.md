@@ -99,9 +99,9 @@ We agree the publication date with you. When a fix is ready, we publish an advis
 
 # Statements on Third-Party Components {#sec-third_party_statements}
 
-When a widely exploited vulnerability is published in a component that many products use, partners and customers ask whether we are affected before they ask anything else. For each such event, our PSIRT publishes a statement for every product in the scope above within one working day: affected, not affected with the reason, or under investigation, as a VEX document in CSAF and as a short note on the advisories page [@lib-handbook-21-3] [@lib-assumptions]. In July 2026 none of our products included the JSON library in question; the statements said so on the second day.
+When a widely exploited vulnerability is published in a component that many products use, partners and customers ask whether we are affected before they ask anything else. For each such event, our PSIRT publishes a statement within one working day for every product we distribute, which means the loyalty app, the loyalty SDK, the kitchen scales firmware and the scales' companion app: affected, not affected with the reason, or under investigation, as a VEX document in CSAF and as a short note on the advisories page [@lib-handbook-21-3] [@lib-assumptions]. In July 2026 none of these four products included the JSON library in question; the statements said so on the second day.
 
-These statements cover our products. They do not report on the services we run internally, which our vulnerability management handles under its own targets [@lib-handbook-20-3].
+These statements say nothing about the services we run ourselves, including the online store, checkout and the partner APIs. A flaw in a component of those services is fixed centrally, under the targets of our vulnerability management [@lib-handbook-20-3], and we publish an advisory when customers or partners need to know or act. A partner who needs to know whether a flaw affects an API it uses can ask the PSIRT.
 
 # Out of Scope {#sec-out_of_scope}
 
