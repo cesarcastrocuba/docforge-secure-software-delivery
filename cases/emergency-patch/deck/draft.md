@@ -142,7 +142,7 @@ Kicker: The rule for public sites
 Source: [@patch-assumptions]
 
 Note:
-The engineer on call may take a site offline without asking you first. You hear about it within an hour. We know that this will hit a site one day that somebody needs. The head of marketing and the head of engineering have accepted that. If a supplier is late, two people may allow up to 72 hours: the product security lead and the head of engineering.
+The engineer on call may take a site offline without asking you first. You hear about it within an hour. We know that this will hit a site one day that somebody needs. The head of marketing and the head of engineering have accepted that. If a supplier is late, two people may allow up to 72 hours: the product security lead and the head of engineering. They may do so only if the flaw does not apply to the site, or if only our own network reaches it. Otherwise it goes offline after 24 hours.
 
 ---
 

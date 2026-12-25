@@ -17,8 +17,9 @@ retailer, its servers and the attack on it are invented.
 
 Quillmere Retail Group builds its checkout on the JVM. PHP is what is left at the edges:
 the content platform, the careers site, the help centre, and the sites that marketing
-orders for a season *(assumed)*. In July the retailer handled a flaw in a shared library
-and wrote playbook PB-07, which trusts the bill of materials of the deployed image.
+orders for a season *(assumed)*. In July the retailer handled a flaw in a shared library,
+and in August it rewrote playbook PB-07, which now trusts only the bill of materials of the
+deployed image.
 That works for software the platform team builds. A runtime that comes from a distributor,
 or from an agency, is not in any image.
 

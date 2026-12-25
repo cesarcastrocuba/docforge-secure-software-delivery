@@ -51,16 +51,18 @@ It ends when each process runs the corrected version or is not reachable, and wh
 
 | Class | Condition | Every process runs the correction, or is offline | Who is told |
 | :--- | :--- | :--- | :--- |
-| 1 | Code runs without an account, and the internet reaches the process | 24 hours | Chief information security officer and head of engineering, at once |
+| 1 | The internet reaches the process, and without an account an attacker can run code or read secrets or data | 24 hours; up to 72 with the consent of decision 2 | Chief information security officer and head of engineering, at once |
 | 2 | A local user becomes administrator, the server answers the internet, and code for the attack is public. Or: code runs without an account, and only our own network reaches the process | 72 hours | Head of platform engineering |
 | 3 | A local user becomes administrator, in all other cases. Or: code runs, but only with an account | 14 days | Platform team |
 | 4 | Everything else | 30 days; only steps S-08 to S-10 | Owners, with the monthly report |
 
-: Classes and times, counted from the publication of the correction, or from the moment at which the class rises {#tbl-classes}
+: Classes and times, and the time limit of each {#tbl-classes}
+
+**The clock starts** with the publication of the correction or with the first credible report of attacks, whichever comes first. If the class of a flaw rises later, it starts again at this moment. Without a correction, steps S-03 to S-06 apply at once, and S-08 follows when one appears. **A flaw that is attacked on systems like ours rises by at least one class.**
 
 **Class 1 is stricter than PB-07.** There, an exploited flaw is mitigated in 48 hours and fixed in 7 days. For the PHP flaws of October, attacks were seen on the day of the release, and the project named no complete protection but the update [@patch-php-attacks] [@patch-php-news].
 
-**Class 2 did not exist.** In July, the kernel flaw GhostLock was rated "Track", because an attacker must already be on the server [@patch-kernel-news]. On a server with a public site, a flaw like the one in PHP puts them there. In INC-2026-058 it took nine minutes from the one to the other [@patch-assumptions]. Hosts of containers are in class 2 as well, since they share one kernel among many services [@patch-security-13-1].
+**Class 2 did not exist.** In July, the kernel flaw GhostLock was rated "Track" [@patch-assumptions], because an attacker must already be on the server [@patch-kernel-news]. On a server with a public site, a flaw like the one in PHP puts them there. In INC-2026-058 it took nine minutes from the one to the other [@patch-assumptions]. Hosts of containers are in class 2 as well, since they share one kernel among many services [@patch-security-13-1].
 
 If two flaws of different classes are open on the same server, the server gets the time of the stricter one for both.
 
@@ -78,19 +80,19 @@ If two flaws of different classes are open on the same server, the server gets t
 
 : Roles {#tbl-roles}
 
-**Class 1 needs a crew.** Two people work on the inventory, one at the edge and two on the servers. The platform engineer calls them in with S-01 and does none of these tasks themself. After eight hours, a second crew takes over with a spoken handover. In October, two people needed more than four hours for the public names alone. If fewer than five people come, the edge and the servers go first, and every name still unchecked after 4 hours is switched to the notice page.
+**Class 1 needs a crew.** Two people work on the inventory, one at the edge and two on the servers. The platform engineer calls them in with S-01 and does none of these tasks themself. After eight hours, a second crew takes over with a spoken handover; the lead, the platform engineer and the reporter are relieved at the same time. In October, two people needed more than four hours for the public names alone. If fewer than five people come, the edge and the servers go first. Whatever the size of the crew, every name still unchecked after 4 hours is switched to the notice page. The shop and other names whose register entry shows a runtime without the flaw count as checked.
 
 If a site has no entry in the register, it has no owner to be asked. The platform engineer takes it offline [@patch-assumptions].
 
 # Response Steps {#sec-response_steps}
 
-Times run from the publication of the correction. A minus sign means before, in the time after an announcement. Without an announcement, these steps run in parallel with the first hours.
+Times run from the start of the clock. A minus sign means before it, in the time after an announcement. Without an announcement, the hold of S-02 comes first, because an automatic update could delete the memory within minutes. The other early steps then run in parallel with the first hours.
 
 <!-- playbook-steps -->
 
 <!-- playbook-owners -->
 
-@fig-one-server shows the order on one server. **Save first, then update.** Many packages restart their service by themselves, so that the installation already deletes the memory of the old process. If an attacker was there, it deletes most of what we could have learned about them. S-02 therefore holds the automatic update of this one component on exposed servers. The hold ends for each server as soon as its memory is saved. If this has not happened 12 hours after the package became available, the server is taken off the network. The hold never simply runs out.
+@fig-one-server shows the order on one server. **Save first, then update.** Many packages restart their service by themselves, so that the installation already deletes the memory of the old process. If an attacker was there, it deletes most of what we could have learned about them. S-02 therefore holds the automatic update of this one component on exposed servers. It applies in class 1, and in every class once attacks are known. The hold ends for each server when its memory is saved, or for all when the lead records that no attack is known. If neither has happened 8 hours after the package became available, the server is taken off the network. The hold never simply runs out.
 
 ```diagram
 type: steps
@@ -108,10 +110,10 @@ Saving must not delay a restart by more than 30 minutes for each server. If it d
 # Decision Points {#sec-decision_points}
 
 1. **Does the version number prove anything (S-09)?** No. Distributors correct a flaw and keep the number: PHP 8.1.2 with package `8.1.2-1ubuntu2.28` was corrected in October, and the same 8.1.2 with an older package was not [@patch-php-distributor]. The check compares the package release with the distributor's notice or, if this comes later, with the changelog of the package. Then it compares the start of each process with the time of the installation. For a kernel, it compares the running version with the installed one and counts a live patch only if the kernel reports it as active for this flaw.
-2. **May a site wait for its supplier (S-06)?** Up to 72 hours, with the consent of the product security lead and the head of engineering, and only in two cases. Either the flaw does not apply to it, with the reason in writing, or only the company network can reach it. Otherwise it goes offline after 24 hours. An alarm reports the supplier's package at any hour, and the site runs it within 8 hours. On 19 November, nine sites waited for the distributor. The project had called the conditions of the critical flaws non-default or uncommon [@patch-php-news]. That is no proof for a given site: one of these flaws concerns the way in which PHP stores sessions by default [@patch-php-november]. The platform team therefore went through settings, session handling and code of each site for every critical flaw, and wrote down why it did not apply [@patch-assumptions].
+2. **May a site wait for its supplier (S-06)?** Up to 72 hours, with the consent of the product security lead and the head of engineering, and only in two cases. Either the flaw does not apply to it, with the reason in writing, or only the company network can reach it. Otherwise it goes offline after 24 hours. An alarm reports the supplier's package at any hour, and the site runs it within 8 hours. These 8 hours never extend the 24 or the 72. On 19 November, nine sites waited for the distributor. The project had called the conditions of the critical flaws non-default or uncommon [@patch-php-news]. That is no proof for a given site: one of these flaws concerns the way in which PHP stores sessions by default [@patch-php-november]. The platform team therefore went through settings, session handling and code of each site for every critical flaw, and wrote down why it did not apply [@patch-assumptions].
 3. **Is a rule at the edge enough?** Never as an end. It buys hours for sites whose traffic passes the edge, and only for the form of the attack that is known. The report counts a site behind a rule as open and names the rule.
 4. **Was somebody faster (S-11)?** Every system that was reachable after the first known attack anywhere is examined, even if nothing looks wrong [@patch-response-15-2]. If the examination is not possible, for example because the logs are missing, the system is rebuilt and its secrets are replaced.
-5. **When does this become a security incident?** With the first sign that somebody came in. The secrets of this server are then replaced at once, by a second person and without waiting for the copies. The analyst then cuts the server off **and leaves it running**, and the incident process takes the lead. If the attacker may have had full control, whatever the server itself reports is no longer evidence. Records from outside count: firewall, edge, storage [@patch-response-7-4].
+5. **When does this become a security incident?** With the first sign that somebody came in. The analyst cuts the server off at once **and leaves it running**, and the incident process takes the lead. In parallel, the platform engineer names a second person who replaces its secrets, without waiting for the copies. If the attacker may have had full control, whatever the server itself reports is no longer evidence. Records from outside count: firewall, edge, storage [@patch-response-7-4].
 
 # Communication {#sec-communication}
 
@@ -149,4 +151,6 @@ The lead closes the response when all of these are true:
 
 A review takes place within ten working days. It compares the times with @tbl-classes and asks two questions. Which process did we find that we had not known? Which number in a report was wrong, and for how long?
 
-**Exercise.** The steps are rehearsed twice a year with a harmless update on all sites. The team is not told in advance which class applies. The time until the last process runs the new version is measured. The next exercise is due in May 2027, or earlier with a real release: the one of 19 November counted. The last site ran the correction after 25 hours and 40 minutes, more than the 24 hours of version 1.0. Twelve of these hours passed until the distributor published its package [@patch-package-dates]. Seven more passed because nobody was watching at night, and the update itself took the rest. At 13:30, the lead allowed the site to stay online until the evening, without being entitled to it. Version 1.1 names who is [@patch-assumptions].
+**Exercise.** The steps are rehearsed twice a year with a harmless update on all sites. The team is not told in advance which class applies. The time until the last process runs the new version is measured. A real release counts as an exercise, as on 19 November. The next one is due by May 2027.
+
+In November, the last site ran the correction after 25 hours and 40 minutes, more than the 24 hours of version 1.0. Twelve of these hours passed until the distributor published its package [@patch-package-dates]. Seven more passed because nobody was watching at night, and the update itself took the rest. At 13:30, the lead allowed the nine sites to stay online until the evening, without being entitled to it. Version 1.1 names who is [@patch-assumptions].
