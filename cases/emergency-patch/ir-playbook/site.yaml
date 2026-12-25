@@ -1,0 +1,6 @@
+summary: "The playbook for flaws below the application: ask the process and not the package, save before the update, and report first what is not yet known."
+section: "20.4"
+shows:
+  - "Fourteen steps that begin before the release, generated from a CSV file"
+  - "A report with six numbers that cannot say 'done' too early"
+  - "A class for kernel flaws on servers that answer the internet"

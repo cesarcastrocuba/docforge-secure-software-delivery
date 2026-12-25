@@ -1,0 +1,6 @@
+summary: "Five hours after the release, 19 of 19 sites were reported as fixed. 10 of 24 were. The report ended the search that would have found the other five."
+section: "20.4"
+shows:
+  - "The same root cause in a language runtime and in a kernel: installed and not running"
+  - "A table of what the second flaw added and what it did not"
+  - "Why the server was isolated and not restarted"

@@ -1,0 +1,5 @@
+summary: "Every public site has a supplier who corrects its runtime, or it is static, or it is offline. The engineer on call may decide it at night."
+section: "20.4"
+shows:
+  - "Why an old version number can be in order and a newer one not"
+  - "The project's own emergency correction as an option, and why it was rejected"

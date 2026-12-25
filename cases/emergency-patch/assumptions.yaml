@@ -1,0 +1,54 @@
+# Figures the handbooks and public sources do not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: emergency-patch
+assumptions:
+  - id: estate
+    value: "Quillmere Retail Group runs 24 sites on PHP: 10 in containers (six on 8.4, four on 8.2), 9 on three servers with the distributor's PHP 8.1.2, 5 on web-07 with PHP 7.4 built by an agency in 2021 into a folder of its own; 143 Linux servers outside the clusters, 12 of them not on the standard image; 61 public names; checkout has no PHP; hosts of containers replaced every two weeks"
+    used_in: [case, postmortem, adr, deck]
+    why: "The handbooks describe the reference retailer's checkout, not its content and campaign sites."
+    status: proposed
+  - id: calendar
+    value: "all times of the postmortem's timeline between 14 August and 30 October 2026, except the announcement and the release of PHP, which are public; review on 4 November; postmortem 1.0.0 and playbook 1.0.0 on 6 November; decision on 13 November; versions 1.1 on 27 November; presentation on 4 December"
+    used_in: [case, postmortem, adr, ir-playbook, deck]
+    why: "The incident is invented; its public frame is not."
+    status: proposed
+  - id: attack
+    value: "a request to the competition site at 02:14 UTC on 22 October, full control nine minutes later through CVE-2026-43499, emptied logs, 4 MB sent out, a shared key used for two lists of files; the five sites share one user of the operating system; the attacker's steps reconstructed from copies of memory and disk, the firewall and the image store; no attempt to reach other internal systems; three local accounts with passwords of their own; outbound traffic not restricted; none of the three other servers among those with an old kernel; certificates of the five names replaced; no trace on the nineteen other sites, whose 54 secrets were replaced; the old containers deleted before they could be examined, so that only central logs remained"
+    used_in: [case, postmortem, ir-playbook, deck]
+    why: "Invented. Public reports describe the same pattern with another kernel flaw, CVE-2026-46300; no public source says that this combination was used against a retailer."
+    status: proposed
+  - id: kernel-summer
+    value: "corrected kernel installed on all 143 servers by the end of August, on web-07 on 14 August; 38 servers not restarted by 22 October; the flaw rated Track with the tree of playbook PB-07"
+    used_in: [postmortem, ir-playbook, deck]
+    why: "The handbook says that an installed kernel protects only after a restart, not how many servers were waiting."
+    status: proposed
+  - id: harm
+    value: "name, e-mail address and postcode of 11,800 entrants of a competition that ended in January 2023; notification 40 hours after the copy was confirmed; risk judged not high; everybody informed on 27 October; severity 2 on the retailer's own scale; incident judged not significant under the national law that implements NIS2; about 34 person-days"
+    used_in: [case, postmortem, deck]
+    why: "Invented. The deadline of 72 hours and the conditions for informing people are those of the GDPR."
+    status: proposed
+  - id: causes
+    value: "the setting of 2023 that forbids packages to restart services; the check of names stopped with 17 of 61 open after three hours for 44, taken up again at 12:10 the next day and finished in 70 minutes; a rule at the edge that blocked customers' photos for 90 minutes; names of web-07 that did not pass the edge"
+    used_in: [postmortem, deck]
+    why: "The handbook names the pitfalls, not how the retailer met them."
+    status: proposed
+  - id: actions
+    value: "actions EP-01 to EP-16 with owners, dates and state on 27 November: 9 of 12 servers brought into the standard image, two of four sites moved to PHP 8.4, 11 of 14 makers of appliances answered, playbook PB-07 limited to libraries in version 2.1.0, seven further tables of competitions deleted; the shared key accepted only from the retailer's addresses since 22 October"
+    used_in: [postmortem, adr, deck]
+    why: "Illustrative follow-up of the postmortem."
+    status: proposed
+  - id: site-rule
+    value: "the three states of a public site, their dates and exceptions, and the amendment of 27 November that allows up to 72 hours of waiting for a supplier; the test name of 20 November reported after seven hours; the estimates of two days for each self-built correction and 5 to 10 days for the upgrade of an old site; six campaign sites planned for 2027, two of which need a runtime; the calendar of store events copied in a day"
+    used_in: [adr, ir-playbook, deck]
+    why: "The handbook asks for supported versions and for a way to take a service offline, not for this rule."
+    status: proposed
+  - id: playbook
+    value: "playbook PB-15 with four classes and their times (24 hours, 72 hours, 14 days), fourteen steps, a crew of five for class 1, a hold on automatic updates of exposed servers until their memory is saved, 8 hours for a late package, 30 minutes for saving a server's memory, six numbers in the report, copies kept for 90 days, two exercises a year"
+    used_in: [ir-playbook, deck]
+    why: "The handbook describes the seven steps of an emergency update, not a playbook."
+    status: proposed
+  - id: november
+    value: "on 19 November 2026 the ten sites in containers ran the corrected version after four hours; the nine sites on the distributor's PHP 8.1.2 at 15:40 UTC on 20 November, 25 hours and 40 minutes after the release; the reasons why the critical flaws did not apply to them; the distributor's package noticed at 09:00 although it was public since 02:07; the wait accepted by the lead at 13:30 without the right to do so; a worker for review invitations on a fourth server, struck off the list in October, had been running since 3 October"
+    used_in: [case, postmortem, ir-playbook, deck]
+    why: "The release and the distributor's corrected packages are public; what the retailer did is invented."
+    status: proposed
