@@ -134,3 +134,9 @@ the supervisory authority *(assumed)*.
 
 The figures come from Sections 1.6, 3.1, 3.6, 4.1, 4.6, 6.2 and 6.6 of the *Secure Software
 Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Software architecture cases*: [Saved carts across devices](https://cesarcastrocuba.github.io/docforge-software-architecture/site/saved-carts/index.html)
