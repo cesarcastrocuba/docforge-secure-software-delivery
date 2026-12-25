@@ -90,7 +90,8 @@ server that nobody dared or remembered to switch off.
 
 ## Epilogue: what happened
 
-This section is written after the fact; the brief above is what the team started from.
+This section is written after the fact, as of 4 December 2026; the brief above is what the
+team started from.
 The next critical PHP release came four weeks later, on 19 November. The retailer had 19
 sites with PHP, one list, and a count that asked the processes. After four hours the report
 said "10 of 19 running, 9 waiting for the distributor", which was less pleasant than in

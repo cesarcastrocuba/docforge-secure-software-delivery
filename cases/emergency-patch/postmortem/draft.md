@@ -13,7 +13,7 @@ authors:
 date: "2026-11-06"
 started: "2026-10-22T02:14:00+00:00"
 detected: "2026-10-22T13:55:00+00:00"
-mitigated: "2026-10-22T14:05:00+00:00"
+mitigated: "2026-10-22T15:15:00+00:00"
 resolved: "2026-10-23T17:00:00+00:00"
 language: "en"
 diagram_style: classic
@@ -54,7 +54,7 @@ All times in this report are in UTC.
 
 <!-- postmortem-metrics -->
 
-The time to detect counts from the first request of the attacker. We rated the incident SEV-2: personal data was lost, and the shop itself was not affected. SEV-1 is kept for incidents that stop sales or concern customer accounts. Resolved means that every name has a page again, now without PHP. The server itself was deleted a week later.
+The time to detect counts from the first request of the attacker. The server was cut off after 10 minutes, at 14:05. We count the incident as mitigated only at 15:15, when the stolen key to the image store stopped working. We rated the incident SEV-2: personal data was lost, and the shop itself was not affected. SEV-1 is kept for incidents that stop sales or concern customer accounts. Resolved means that every name has a page again, now without PHP. The server itself was deleted a week later.
 
 <!-- standards -->
 
@@ -110,7 +110,7 @@ items:
 
 ## What the kernel flaw added {#sec-kernel}
 
-GhostLock, CVE-2026-43499, had been in the kernel since 2011. It needs a user on the server and gives this user full control [@patch-kernel-distributor]. In July, working code for it was public [@patch-kernel-news]. We rated it "Track", the lowest class: an attacker must already be on the server. That holds only while the kernel flaw is looked at alone. **On a server that answers the internet, the condition "already on the server" is one flaw away.**
+GhostLock, CVE-2026-43499, had been in the kernel since 2011. It needs a user on the server and gives this user full control [@patch-kernel-distributor]. In July, working code for it was public [@patch-kernel-news]. We rated it "Track", the lowest class, because an attacker must already be on the server: we read every server as "controlled", also those that answer the internet. That holds only while the kernel flaw is looked at alone. **On a server that answers the internet, the condition "already on the server" is one flaw away.**
 
 | With the PHP flaw alone | With both |
 | :--- | :--- |
@@ -194,4 +194,4 @@ At 19:00, two people had needed about three hours for 44 names. The remaining 17
 - The list of 61 names with the time of each check.
 - Assessment of the data protection officer. The incident was also assessed under the national law that implements the NIS2 directive, which asks for an early warning within 24 hours if an incident is significant [@patch-nis2]. It was judged not significant; the reasons are on file [@patch-assumptions].
 
-*Added on 27 November 2026.* The next critical PHP release came on 19 November [@patch-php-news]. The count now comes from the processes. After four hours it read "10 of 19 running, 9 waiting for the distributor", and that was true. The distributor published its package at 02:07 in the night [@patch-package-dates]. Nobody was watching. At 08:30 our report still said "waiting for the distributor", and it was wrong again. An engineer noticed at 09:00, and the last site ran the package at 15:40, 25 hours and 40 minutes after the release. **Our own rule allowed 24 hours, and 13 and a half of the hours were ours and not the distributor's.** An alarm now watches the supplier (EP-16). For the first time, the check asked all processes and not only those of the 19 sites. It found a worker that sends invitations to write reviews. It had been running since 3 October on the old version, on a fourth server that we had struck off the list in October because it has no site. No request from outside reaches it. It was restarted, and its three secrets were replaced [@patch-assumptions].
+*Added on 27 November 2026.* The next critical PHP release came on 19 November [@patch-php-news]. The count now comes from the processes. After four hours it read "10 of 19 running, 9 waiting for the distributor", and that was true. The distributor published its package at 02:07 in the night [@patch-package-dates]. PB-15 holds automatic updates of PHP on exposed servers until their memory is saved, so nothing was installed by itself, and nobody was watching. At 08:30 our report still said "waiting for the distributor", and it was wrong again. An engineer noticed at 09:00, and the last site ran the package at 15:40, 25 hours and 40 minutes after the release. **Our own rule allowed 24 hours, and 13 and a half of the hours were ours and not the distributor's.** An alarm now watches the supplier (EP-16). For the first time, the check asked all processes and not only those of the 19 sites. It found a worker that sends invitations to write reviews. It had been running since 3 October on the old version, on a fourth server that we had struck off the list in October because it has no site. No request from outside reaches it. It was restarted, and its three secrets were replaced [@patch-assumptions].

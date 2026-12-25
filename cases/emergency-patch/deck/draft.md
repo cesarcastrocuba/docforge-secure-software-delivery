@@ -158,7 +158,7 @@ Kicker: 19 November
 Source: [@patch-assumptions]
 
 Note:
-Our rule allows 24 hours, and we missed it. We could have kept it if somebody had been watching the distributor that night. An alarm does that now. We had checked before that the critical flaws did not apply to these nine sites, so they were not in danger. The check asked every process this time. It also found a background worker that had been running since 3 October, through the whole response, with the old version. Nothing from outside reaches it, but it was on no list either.
+Our rule allows 24 hours, and we missed it. We could have kept it if somebody had been watching the distributor that night. An alarm does that now. We had checked each of the nine sites and found no way to use the critical flaws against them. That is a judgement and not a proof. The package did not install itself, because we hold automatic updates until the memory of a server is saved. The check asked every process this time. It also found a background worker that had been running since 3 October, through the whole response, with the old version. Nothing from outside reaches it, but it was on no list either.
 
 ---
 

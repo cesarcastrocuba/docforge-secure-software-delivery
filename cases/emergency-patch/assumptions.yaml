@@ -18,7 +18,7 @@ assumptions:
     why: "Invented. Public reports describe the same pattern with another kernel flaw, CVE-2026-46300; no public source says that this combination was used against a retailer."
     status: proposed
   - id: kernel-summer
-    value: "corrected kernel installed on all 143 servers by the end of August, on web-07 on 14 August; 38 servers not restarted by 22 October; the flaw rated Track with the tree of playbook PB-07"
+    value: "corrected kernel installed on all 143 servers by the end of August, on web-07 on 14 August; 38 servers not restarted by 22 October; the flaw rated Track with the tree of playbook PB-07, with every server read as controlled"
     used_in: [postmortem, ir-playbook, deck]
     why: "The handbook says that an installed kernel protects only after a restart, not how many servers were waiting."
     status: proposed
@@ -48,7 +48,7 @@ assumptions:
     why: "The handbook describes the seven steps of an emergency update, not a playbook."
     status: proposed
   - id: november
-    value: "on 19 November 2026 the ten sites in containers ran the corrected version after four hours; the nine sites on the distributor's PHP 8.1.2 at 15:40 UTC on 20 November, 25 hours and 40 minutes after the release; the reasons why the critical flaws did not apply to them; the distributor's package noticed at 09:00 although it was public since 02:07; the wait accepted by the lead at 13:30 without the right to do so; a worker for review invitations on a fourth server, struck off the list in October, had been running since 3 October"
+    value: "on 19 November 2026 the ten sites in containers ran the corrected version after four hours; the nine sites on the distributor's PHP 8.1.2 at 15:40 UTC on 20 November, 25 hours and 40 minutes after the release; the reasons why the critical flaws did not apply to them, for example that they keep no sessions and the session functions are switched off; the distributor's package noticed at 09:00 although it was public since 02:07; the wait accepted by the lead at 13:30 without the right to do so; a worker for review invitations on a fourth server, struck off the list in October, had been running since 3 October"
     used_in: [case, postmortem, ir-playbook, deck]
     why: "The release and the distributor's corrected packages are public; what the retailer did is invented."
     status: proposed
