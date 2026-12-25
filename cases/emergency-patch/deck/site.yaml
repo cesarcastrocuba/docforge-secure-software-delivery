@@ -1,0 +1,5 @@
+summary: "Thirteen slides for engineering, marketing and stores: why 19 of 19 was wrong, what the old kernel flaw added, and the six numbers that replace a percentage."
+section: "20.4"
+shows:
+  - "An incident timeline from the release to the isolated server"
+  - "A result that looks worse than the last one and is better"

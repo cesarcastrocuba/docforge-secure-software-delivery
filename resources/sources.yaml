@@ -419,3 +419,93 @@ sources:
     publisher: "DocForge secure software delivery examples"
     date: "2026-12-20"
     url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/open-model-search/assumptions.yaml"
+  - id: patch-handbook-20-3
+    title: "Secure Software Delivery Handbook, Section 20.3: Remediation Targets and Risk Acceptance"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.11.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd"
+  - id: patch-handbook-20-4
+    title: "Secure Software Delivery Handbook, Section 20.4: Patching Dependencies and Base Images at Scale"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.11.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd"
+  - id: patch-security-13-1
+    title: "Security Architecture Handbook, Section 13.1: Hardening and Immutable Infrastructure"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.11.0/manuscript/chapters/ch13-platform-and-workload-security.qmd"
+  - id: patch-security-17-1
+    title: "Security Architecture Handbook, Section 17.1: Application Security Reference Architecture"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.11.0/manuscript/chapters/ch17-application-and-api-security.qmd"
+  - id: patch-response-7-4
+    title: "Detection and Incident Response Handbook, Section 7.4: Linux and Container Runtime"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.11.0/manuscript/chapters/ch07-endpoint-workload-detection.qmd"
+  - id: patch-response-15-2
+    title: "Detection and Incident Response Handbook, Section 15.2: Eradication and Rebuild"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.11.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd"
+  - id: patch-php-news
+    title: "PHP news archive 2026: security announcements of 20 and 21 October and 18 November"
+    publisher: "The PHP Group"
+    date: "2026-11-20"
+    url: "https://www.php.net/archive/2026.php"
+  - id: patch-php-versions
+    title: "PHP supported versions"
+    publisher: "The PHP Group"
+    date: "2026-12-25"
+    url: "https://www.php.net/supported-versions.php"
+  - id: patch-php-attacks
+    title: "PHP remote code execution: exploitation seen on 21 October 2026"
+    publisher: "watchTowr"
+    date: "2026-10-21"
+    url: "https://watchtowr.com/intelligence/php-remote-code-execution-php2s"
+  - id: patch-php-kev
+    title: "PHP CVE-2026-109618 FAQ: known exploited since 26 October 2026"
+    publisher: "watchTowr"
+    date: "2026-10-26"
+    url: "https://watchtowr.com/intelligence/php-cve-2026-109618-faq/"
+  - id: patch-php-distributor
+    title: "php2shell: fixes available"
+    publisher: "Canonical"
+    date: "2026-10-21"
+    url: "https://ubuntu.com/blog/php2shell-vulnerability-fixes-available"
+  - id: patch-php-november
+    title: "CVE-2026-126714: status of the PHP packages by release"
+    publisher: "Canonical"
+    date: "2026-11-25"
+    url: "https://ubuntu.com/security/CVE-2026-126714"
+  - id: patch-distributor-support
+    title: "Release cycle and end of standard security maintenance"
+    publisher: "Canonical"
+    date: "2026-12-25"
+    url: "https://ubuntu.com/about/release-cycle"
+  - id: patch-kernel-news
+    title: "15-year-old GhostLock flaw enables root"
+    publisher: "The Hacker News"
+    date: "2026-07-08"
+    url: "https://thehackernews.com/2026/07/15-year-old-ghostlock-flaw-enables-root.html"
+  - id: patch-kernel-distributor
+    title: "GhostLock (CVE-2026-43499): patched kernels and the restart they need"
+    publisher: "AlmaLinux OS Foundation"
+    date: "2026-07-09"
+    url: "https://almalinux.org/blog/2026-07-09-ghostlock/"
+  - id: patch-chain-report
+    title: "Chained PHP2Shell exploit roots 25 servers"
+    publisher: "Dream Research"
+    date: "2026-10-29"
+    url: "https://dreamgroup.com/blog/chained-php2shell-exploit-roots-25-servers"
+  - id: patch-gdpr
+    title: "Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 33 and 34"
+    publisher: "European Union"
+    date: "2016-04-27"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  - id: patch-assumptions
+    title: "Emergency patch case: assumptions"
+    publisher: "DocForge secure software delivery examples"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/docforge-secure-software-delivery/blob/main/cases/emergency-patch/assumptions.yaml"

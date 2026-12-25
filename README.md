@@ -19,8 +19,8 @@ The [library](https://cesarcastrocuba.github.io/handbooks-hub/) lists the handbo
 
 ## Cases
 
-All seven cases are published. They share one company, one platform and one timeline, from the
-delivery baseline of February 2024 to the second-year review of October 2026.
+All eight cases are published. They share one company, one platform and one timeline, from the
+delivery baseline of February 2024 to the emergency updates of October and November 2026.
 
 | Case | The question | Documents |
 | --- | --- | --- |
@@ -28,6 +28,7 @@ delivery baseline of February 2024 to the second-year review of October 2026.
 | [A coding agent that opens pull requests](cases/coding-agent/case.md) | Where should a background coding agent run, and with which permissions, so that an injected instruction gets nothing more than a reviewed pull request? | Threat model, architecture decision record, exercise plan, presentation |
 | [An open model in product search](cases/open-model-search/case.md) | How can an open model rank what customers see, when sellers write part of the text it reads and a new version can change every ranking without a code change? | ADR, security requirements, control matrix, presentation |
 | [A critical library flaw across 60 components](cases/library-flaw/case.md) | How does the retailer find, protect and fix every affected component within its targets, and prove each fix? | Incident report, incident response playbook, vulnerability disclosure policy, presentation |
+| [19 of 19: an emergency patch that was not running](cases/emergency-patch/case.md) | How does the retailer close a flaw in a runtime within hours, and know that the correction is running on every site? | Incident postmortem, architecture decision record, incident response playbook, presentation |
 | [The delivery platform as tier 0](cases/platform-tier-zero/case.md) | How can the shared build and deployment platform get tier 0 controls without stopping 120 deployments a week? | Migration plan, detection specification, presentation |
 | [Secure design of saved carts](cases/saved-carts/case.md) | Which requirements and abuse cases does a shared-cart feature need, and can the work fit two sprints before the sale? | Threat model, security requirements, architecture review, presentation |
 | [Trusted builds for tier 1 services](cases/trusted-build/case.md) | How can a tier 1 service reach SLSA build level 3 without slower builds, in a way the next services can reuse? | Architecture decision record, reference architecture, control matrix, presentation |
