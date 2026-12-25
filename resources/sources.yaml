@@ -479,6 +479,11 @@ sources:
     publisher: "Canonical"
     date: "2026-11-25"
     url: "https://ubuntu.com/security/CVE-2026-126714"
+  - id: patch-package-dates
+    title: "Package php8.1 for 22.04 LTS (jammy security): publication dates"
+    publisher: "UbuntuUpdates.org"
+    date: "2026-11-20"
+    url: "https://www.ubuntuupdates.org/package/core/jammy/main/security/php8.1"
   - id: patch-distributor-support
     title: "Release cycle and end of standard security maintenance"
     publisher: "Canonical"

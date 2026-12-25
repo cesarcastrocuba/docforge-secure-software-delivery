@@ -93,8 +93,9 @@ This section is written after the fact; the brief above is what the team started
 The next critical PHP release came four weeks later, on 19 November. The retailer had 19
 sites with PHP, one list, and a count that asked the processes. After four hours the report
 said "10 of 19 running, 9 waiting for the distributor", which was less pleasant than in
-October and true. The last nine followed the next afternoon,
-later than the rule in force allowed, and the rule was corrected afterwards. The check also found a
+October and true. It did not stay true: the distributor's package arrived at 02:07, and nobody
+was watching. The nine sites ran it at 15:40, later than the rule in force allowed. Somebody
+now watches the supplier as well. The check also found a
 background worker, on a server without a site, that had been running the old version since
 early October *(assumed)*.
 

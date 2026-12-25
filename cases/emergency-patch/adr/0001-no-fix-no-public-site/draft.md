@@ -40,7 +40,7 @@ What happens to a public site when nobody corrects its runtime any more, and who
 
 In order of weight:
 
-- On the day of a critical flaw, each site has a correction on the way or is not reachable. There is no third state.
+- On the day of a critical flaw, each site has a correction on the way or is not reachable. There is nothing in between.
 - The rule works at night, without a meeting and without knowing whose site it is.
 - The version number alone decides nothing. It would have condemned the nine sites that were corrected.
 - The effort fits the value. Four of the five old sites had had no purpose since their campaigns ended.
@@ -61,7 +61,7 @@ Chosen option: "Supported, static or offline", because it is the only one that g
 
 | State | Condition | On the day of a critical flaw |
 | :--- | :--- | :--- |
-| Supported | A named supplier corrects the runtime, and the end of this support is in the register | Update within 24 hours, otherwise offline |
+| Supported | A named supplier corrects the runtime, and the end of this support is in the register | Update within 24 hours, otherwise offline (see the amendment on slower suppliers) |
 | Static | Plain files, without a runtime of its own | Nothing to do |
 | Offline | Everything else, and every name without an entry in the register | Already closed |
 
@@ -124,4 +124,9 @@ Distributors and specialized companies correct old versions for a fee.
 
 The postmortem of INC-2026-058 describes the five sites and how they were found. Playbook PB-15 uses the three states in its first steps. The *Security Architecture Handbook* recommends supported versions only, and a prepared way to take a service off the internet [@patch-security-17-1]. The decision covers PHP and every other language runtime behind a public name. It does not cover appliances: there the runtime belongs to the maker, and supplier management asks them (EP-12).
 
-*Amended on 27 November 2026 by both decision makers.* On 19 November, nine supported sites waited 25 hours and 40 minutes for their distributor. Our rule allowed 24 and had no answer for a supplier who is a little slower than the project. The lead of the response accepted the wait that evening without being entitled to it. From now on, a supported site may wait up to 72 hours for its supplier if one of two things is on file: the reason why the flaw does not apply to this site, or a restriction to the company network. Without either, 24 hours remain the limit.
+*Amended on 27 November 2026 by both decision makers.* On 19 November, nine supported sites waited for their distributor, whose package arrived 12 hours after the release of the project [@patch-package-dates]. We had no answer for a supplier who is slower than the project, and another one may need two days. From now on:
+
+- A supported site may wait for its supplier up to 72 hours after the release, if the product security lead and the head of engineering, or their deputies on call, agree in writing. They need one of two reasons: the flaw does not apply to this site, or only the company network can reach it. Without their consent, 24 hours remain the limit.
+- Once the package is there, the site runs it within 8 hours. In November this took 13 and a half, because nobody was watching at night. That was our delay and no reason for a longer limit.
+
+The test name of 20 November was reported after seven hours and showed the notice page the same evening.

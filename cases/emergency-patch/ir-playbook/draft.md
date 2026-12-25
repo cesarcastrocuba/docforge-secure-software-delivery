@@ -30,7 +30,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-11-27"
       author: "Product security"
-      changes: "After the PHP release of 19 November: background processes are part of the count; a site may wait up to 72 hours for its supplier under two conditions, as in the amended decision on public sites; a person watches each rule at the edge"
+      changes: "After the PHP release of 19 November: background processes are part of the count; a site may wait up to 72 hours for its supplier with the consent of two named people; an alarm reports the supplier's package, which then runs within 8 hours; the hold of automatic updates ends for each server when its memory is saved; a crew for class 1; a person watches each rule at the edge"
 ---
 
 # Scope and Trigger {#sec-scope_and_trigger}
@@ -52,9 +52,9 @@ It ends when each process runs the corrected version or is not reachable, and wh
 | Class | Condition | Every process runs the correction, or is offline | Who is told |
 | :--- | :--- | :--- | :--- |
 | 1 | Code runs without an account, and the internet reaches the process | 24 hours | Chief information security officer and head of engineering, at once |
-| 2 | A local user becomes administrator, the server answers the internet, and code for the attack is public | 72 hours | Head of platform engineering |
-| 3 | As class 2, on any other server | 14 days | Platform team |
-| 4 | Everything else | PB-07 and its targets apply | As in PB-07 |
+| 2 | A local user becomes administrator, the server answers the internet, and code for the attack is public. Or: code runs without an account, and only our own network reaches the process | 72 hours | Head of platform engineering |
+| 3 | A local user becomes administrator, in all other cases. Or: code runs, but only with an account | 14 days | Platform team |
+| 4 | Everything else | 30 days; only steps S-08 to S-10 | Owners, with the monthly report |
 
 : Classes and times, counted from the publication of the correction, or from the moment at which the class rises {#tbl-classes}
 
@@ -69,13 +69,16 @@ If two flaws of different classes are open on the same server, the server gets t
 | Role | Who | Decides |
 | :--- | :--- | :--- |
 | Lead | Product security engineer on call; after 15 minutes the second on the rota | Class, and the end of the response |
-| Platform engineer on call | Platform rota | **Takes a site offline without asking its owner**, if it has no correction in time |
+| Platform engineer | On call, platform rota; leads the crew below | **Takes a site offline without asking its owner**, if it has no correction in time |
 | Reporter | A second product security engineer, not the lead | What the report says. They have one task: to doubt the number |
 | Analyst | Security operations, on shift | Isolation of a server; handover to the incident process |
+| Product security lead and head of engineering | Both, or their deputies on call | Whether a site may wait for its supplier for more than 24 hours |
 | Owner of the site | Register of public names | Whether a site is still needed, and what replaces it |
 | Supplier management | Supplier register | Questions to makers of appliances |
 
 : Roles {#tbl-roles}
+
+**Class 1 needs a crew.** Two people work on the inventory, one at the edge and two on the servers. The platform engineer calls them in with S-01 and does none of these tasks themself. After eight hours, a second crew takes over with a spoken handover. In October, two people needed more than four hours for the public names alone. If fewer than five people come, the edge and the servers go first, and every name still unchecked after 4 hours is switched to the notice page.
 
 If a site has no entry in the register, it has no owner to be asked. The platform engineer takes it offline [@patch-assumptions].
 
@@ -87,7 +90,7 @@ Times run from the publication of the correction. A minus sign means before, in 
 
 <!-- playbook-owners -->
 
-@fig-one-server shows the order on one server. **Save first, then update.** Packages restart their services by themselves, so the installation already deletes the memory of the old process. If an attacker was there, it deletes most of what we could have learned about them. S-02 therefore holds the automatic update of this one component on exposed servers. The hold ends by itself after 12 hours.
+@fig-one-server shows the order on one server. **Save first, then update.** Many packages restart their service by themselves, so that the installation already deletes the memory of the old process. If an attacker was there, it deletes most of what we could have learned about them. S-02 therefore holds the automatic update of this one component on exposed servers. The hold ends for each server as soon as its memory is saved. If this has not happened 12 hours after the package became available, the server is taken off the network. The hold never simply runs out.
 
 ```diagram
 type: steps
@@ -100,15 +103,15 @@ items:
   - {label: "Check", text: "Ask the process, search the copy"}
 ```
 
-Saving must not delay a restart by more than 30 minutes for each server. If it does, the server is taken off the network instead, and there is time again. For a container, the platform starts the new one, takes the old one out of the traffic and pauses it. It exports its file system and, where the platform can do it, its memory to the case store, and then deletes it. This happens before the host is restarted or replaced. If only the file system can be saved, the case record says so.
+Saving must not delay a restart by more than 30 minutes for each server. If it does, the server is taken off the network instead, and there is time again. For a container, the order is different, because the new one does not disturb the old one. The platform starts the new one, takes the old one out of the traffic and pauses it. It exports its file system and, where the platform can do it, its memory to the case store, and then deletes it. This happens before the host is restarted or replaced. If only the file system can be saved, the case record says so.
 
 # Decision Points {#sec-decision_points}
 
 1. **Does the version number prove anything (S-09)?** No. Distributors correct a flaw and keep the number: PHP 8.1.2 with package `8.1.2-1ubuntu2.28` was corrected in October, and the same 8.1.2 with an older package was not [@patch-php-distributor]. The check compares the package release with the distributor's notice or, if this comes later, with the changelog of the package. Then it compares the start of each process with the time of the installation. For a kernel, it compares the running version with the installed one and counts a live patch only if the kernel reports it as active for this flaw.
-2. **May a site wait for its supplier (S-06)?** Up to 72 hours, and only in two cases. Either the flaw does not apply to it, with the reason in writing, or only the company network can reach it. Otherwise it goes offline after 24 hours. On 19 November, nine sites waited for the distributor. The project had called the conditions of the critical flaws non-default or uncommon [@patch-php-news]. That is no proof for a given site: one of these flaws concerns the way in which PHP stores sessions by default [@patch-php-november]. The platform team therefore went through settings, session handling and code of each site for every critical flaw, and wrote down why it did not apply [@patch-assumptions].
+2. **May a site wait for its supplier (S-06)?** Up to 72 hours, with the consent of the product security lead and the head of engineering, and only in two cases. Either the flaw does not apply to it, with the reason in writing, or only the company network can reach it. Otherwise it goes offline after 24 hours. An alarm reports the supplier's package at any hour, and the site runs it within 8 hours. On 19 November, nine sites waited for the distributor. The project had called the conditions of the critical flaws non-default or uncommon [@patch-php-news]. That is no proof for a given site: one of these flaws concerns the way in which PHP stores sessions by default [@patch-php-november]. The platform team therefore went through settings, session handling and code of each site for every critical flaw, and wrote down why it did not apply [@patch-assumptions].
 3. **Is a rule at the edge enough?** Never as an end. It buys hours for sites whose traffic passes the edge, and only for the form of the attack that is known. The report counts a site behind a rule as open and names the rule.
 4. **Was somebody faster (S-11)?** Every system that was reachable after the first known attack anywhere is examined, even if nothing looks wrong [@patch-response-15-2]. If the examination is not possible, for example because the logs are missing, the system is rebuilt and its secrets are replaced.
-5. **When does this become a security incident?** With the first sign that somebody came in. The analyst then cuts the server off **and leaves it running**, and the incident process takes the lead. If the attacker may have had full control, whatever the server itself reports is no longer evidence. Records from outside count: firewall, edge, storage [@patch-response-7-4].
+5. **When does this become a security incident?** With the first sign that somebody came in. The secrets of this server are then replaced at once, by a second person and without waiting for the copies. The analyst then cuts the server off **and leaves it running**, and the incident process takes the lead. If the attacker may have had full control, whatever the server itself reports is no longer evidence. Records from outside count: firewall, edge, storage [@patch-response-7-4].
 
 # Communication {#sec-communication}
 
@@ -125,7 +128,7 @@ Saving must not delay a restart by more than 30 minutes for each server. If it d
 
 : The report, with the numbers of INC-2026-058 [@patch-assumptions] {#tbl-report}
 
-Nobody writes "done" or a percentage while the first number is not zero. A site whose server does not answer counts as open. The report goes out every four hours in class 1, and at the end of each shift it names the person who carries on.
+Nobody writes "done" or a percentage while the first number is not zero. A site whose server does not answer counts as open. The report goes out every four hours in class 1, day and night, and once a day in classes 2 and 3. At the end of each shift it names the person who carries on. A line "waiting for a supplier" gives the time of the last look at the supplier's packages.
 
 **Owners** hear within an hour if their site has gone offline, with the reason and the way back. **Customers** see a notice page. They are informed about an attack only if their data is affected; then the data protection officer decides, and a notification to the authority is due within 72 hours of our knowing [@patch-gdpr]. **Makers of appliances** are asked on the first day. In October, attackers used the flaws in PHP against firewalls that contain it [@patch-chain-report].
 
@@ -146,4 +149,4 @@ The lead closes the response when all of these are true:
 
 A review takes place within ten working days. It compares the times with @tbl-classes and asks two questions. Which process did we find that we had not known? Which number in a report was wrong, and for how long?
 
-**Exercise.** The steps are rehearsed twice a year with a harmless update on all sites. The team is not told in advance which class applies. The time until the last process runs the new version is measured. The next exercise is due in May 2027, or earlier with a real release: the one of 19 November counted. It took 25 hours and 40 minutes to the last site, because the last package came on the second day. That was longer than version 1.0 of this playbook allowed. The lead accepted the wait in writing on the evening of 19 November, without being entitled to it. The two people who may decide this confirmed it afterwards and set the 72 hours of decision 2 [@patch-assumptions].
+**Exercise.** The steps are rehearsed twice a year with a harmless update on all sites. The team is not told in advance which class applies. The time until the last process runs the new version is measured. The next exercise is due in May 2027, or earlier with a real release: the one of 19 November counted. The last site ran the correction after 25 hours and 40 minutes, more than the 24 hours of version 1.0. Twelve of these hours passed until the distributor published its package [@patch-package-dates]. Seven more passed because nobody was watching at night, and the update itself took the rest. At 13:30, the lead allowed the site to stay online until the evening, without being entitled to it. Version 1.1 names who is [@patch-assumptions].

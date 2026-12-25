@@ -13,7 +13,7 @@ assumptions:
     why: "The incident is invented; its public frame is not."
     status: proposed
   - id: attack
-    value: "a request to the competition site at 02:14 UTC on 22 October, full control nine minutes later through CVE-2026-43499, emptied logs, 4 MB sent out, a shared key used for two lists of files; the five sites share one user of the operating system; the attacker's steps reconstructed from copies of memory and disk, the firewall and the image store; no attempt to reach other internal systems; certificates of the five names replaced; no trace on the nineteen other sites, whose 54 secrets were replaced; the old containers deleted before they could be examined, so that only central logs remained"
+    value: "a request to the competition site at 02:14 UTC on 22 October, full control nine minutes later through CVE-2026-43499, emptied logs, 4 MB sent out, a shared key used for two lists of files; the five sites share one user of the operating system; the attacker's steps reconstructed from copies of memory and disk, the firewall and the image store; no attempt to reach other internal systems; three local accounts with passwords of their own; outbound traffic not restricted; none of the three other servers among those with an old kernel; certificates of the five names replaced; no trace on the nineteen other sites, whose 54 secrets were replaced; the old containers deleted before they could be examined, so that only central logs remained"
     used_in: [case, postmortem, ir-playbook, deck]
     why: "Invented. Public reports describe the same pattern with another kernel flaw, CVE-2026-46300; no public source says that this combination was used against a retailer."
     status: proposed
@@ -23,7 +23,7 @@ assumptions:
     why: "The handbook says that an installed kernel protects only after a restart, not how many servers were waiting."
     status: proposed
   - id: harm
-    value: "name, e-mail address and postcode of 11,800 entrants of a competition that ended in January 2023; notification 40 hours after the copy was confirmed; risk judged not high; everybody informed on 27 October; incident judged not significant under the national law that implements NIS2; about 34 person-days"
+    value: "name, e-mail address and postcode of 11,800 entrants of a competition that ended in January 2023; notification 40 hours after the copy was confirmed; risk judged not high; everybody informed on 27 October; severity 2 on the retailer's own scale; incident judged not significant under the national law that implements NIS2; about 34 person-days"
     used_in: [case, postmortem, deck]
     why: "Invented. The deadline of 72 hours and the conditions for informing people are those of the GDPR."
     status: proposed
@@ -33,22 +33,22 @@ assumptions:
     why: "The handbook names the pitfalls, not how the retailer met them."
     status: proposed
   - id: actions
-    value: "actions EP-01 to EP-14 with owners, dates and state on 27 November: 9 of 12 servers brought into the standard image, two of four sites moved to PHP 8.4, 11 of 14 makers of appliances answered, playbook PB-07 limited to libraries in version 2.1.0, seven further tables of competitions deleted; the shared key accepted only from the retailer's addresses since 22 October"
+    value: "actions EP-01 to EP-16 with owners, dates and state on 27 November: 9 of 12 servers brought into the standard image, two of four sites moved to PHP 8.4, 11 of 14 makers of appliances answered, playbook PB-07 limited to libraries in version 2.1.0, seven further tables of competitions deleted; the shared key accepted only from the retailer's addresses since 22 October"
     used_in: [postmortem, adr, deck]
     why: "Illustrative follow-up of the postmortem."
     status: proposed
   - id: site-rule
-    value: "the three states of a public site, their dates and exceptions, and the amendment of 27 November that allows up to 72 hours of waiting for a supplier; the estimates of two days for each self-built correction and 5 to 10 days for the upgrade of an old site; six campaign sites planned for 2027, two of which need a runtime; the calendar of store events copied in a day"
+    value: "the three states of a public site, their dates and exceptions, and the amendment of 27 November that allows up to 72 hours of waiting for a supplier; the test name of 20 November reported after seven hours; the estimates of two days for each self-built correction and 5 to 10 days for the upgrade of an old site; six campaign sites planned for 2027, two of which need a runtime; the calendar of store events copied in a day"
     used_in: [adr, ir-playbook, deck]
     why: "The handbook asks for supported versions and for a way to take a service offline, not for this rule."
     status: proposed
   - id: playbook
-    value: "playbook PB-15 with four classes and their times (24 hours, 72 hours, 14 days), fourteen steps, a hold of 12 hours on automatic updates of exposed servers, 30 minutes for saving a server's memory, six numbers in the report, copies kept for 90 days, two exercises a year"
+    value: "playbook PB-15 with four classes and their times (24 hours, 72 hours, 14 days), fourteen steps, a crew of five for class 1, a hold on automatic updates of exposed servers until their memory is saved, 8 hours for a late package, 30 minutes for saving a server's memory, six numbers in the report, copies kept for 90 days, two exercises a year"
     used_in: [ir-playbook, deck]
     why: "The handbook describes the seven steps of an emergency update, not a playbook."
     status: proposed
   - id: november
-    value: "on 19 November 2026 the ten sites in containers ran the corrected version after four hours; the nine sites on the distributor's PHP 8.1.2 at 15:40 UTC on 20 November, 25 hours and 40 minutes after the release; the reasons why the critical flaws did not apply to them; the wait accepted by the lead without the right to do so; a worker for review invitations on a fourth server, struck off the list in October, had been running since 3 October"
+    value: "on 19 November 2026 the ten sites in containers ran the corrected version after four hours; the nine sites on the distributor's PHP 8.1.2 at 15:40 UTC on 20 November, 25 hours and 40 minutes after the release; the reasons why the critical flaws did not apply to them; the distributor's package noticed at 09:00 although it was public since 02:07; the wait accepted by the lead at 13:30 without the right to do so; a worker for review invitations on a fourth server, struck off the list in October, had been running since 3 October"
     used_in: [case, postmortem, ir-playbook, deck]
     why: "The release and the distributor's corrected packages are public; what the retailer did is invented."
     status: proposed

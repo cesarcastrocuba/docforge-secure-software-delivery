@@ -54,7 +54,7 @@ All times in this report are in UTC.
 
 <!-- postmortem-metrics -->
 
-The time to detect counts from the first request of the attacker. Resolved means that every name has a page again, now without PHP. The server itself was deleted a week later.
+The time to detect counts from the first request of the attacker. We rated the incident SEV-2: personal data was lost, and the shop itself was not affected. SEV-1 is kept for incidents that stop sales or concern customer accounts. Resolved means that every name has a page again, now without PHP. The server itself was deleted a week later.
 
 <!-- standards -->
 
@@ -83,6 +83,7 @@ No payment data, passwords or orders were on the server. The data protection off
 | Rule at the edge | Blocks the known form of the attack | The names of `web-07` led straight to the server and not through the edge |
 | Packages of the distributor | Installed on three servers by 16:05 | A setting forbids packages to restart services during the day. It was made in 2023, after a restart in the pre-Christmas sale |
 | Kernel update in summer | Installed on 143 of 143 servers by the end of August | 38 servers were still running the old kernel in October |
+| Outbound traffic | Free for every server in the zone of the campaign sites | The data left without an obstacle |
 | Sensor and central logs | Part of the standard image | `web-07` was older than the standard image |
 | End of the competition | January 2023 | Nobody was asked to delete the data or the site |
 
@@ -137,11 +138,11 @@ The publication of two critical flaws in PHP, CVE-2026-109618 and CVE-2026-10961
 
 : Options on 22 October at 14:00 [@patch-assumptions] {#tbl-options}
 
-The server was cut off from the network ten minutes after the discovery and kept running until its memory and disk had been copied. The key was replaced 25 minutes after that, and the new one is accepted only from our own addresses. The certificates were revoked and issued again by 16:10. The databases of the five sites ran on the server itself and went with it. No administrator had signed in since February, so no password of theirs could have been read. The image store keeps every version of every file, and a comparison showed no change. **Did the attacker go further into our network?** We searched the firewall records of the 11 hours and 42 minutes between full control and isolation. `web-07` stands in a zone from which it may reach only the name service and the update server, and there was no attempt to reach anything else inside.
+The server was cut off from the network ten minutes after the discovery and kept running until its memory and disk had been copied. The key was replaced 25 minutes after that, and the new one is accepted only from our own addresses. The certificates were revoked and issued again by 16:10. The databases of the five sites ran on the server itself and went with it. The server had three local accounts, whose passwords were used nowhere else, and no private login keys of administrators. The image store keeps every version of every file, and a comparison showed no change. **Did the attacker go further into our network?** We searched the firewall records of the 11 hours and 42 minutes between full control and isolation. Inside our network, `web-07` could reach only the name service and the update server, and there was no attempt to reach anything else. Connections to the internet were not restricted, and that is how the data left.
 
 Four campaign sites now show one page: the campaign has ended. The fifth, the calendar of store events, is still needed. It came back on 23 October as a static copy without PHP.
 
-**The nineteen other sites were treated as open.** The three servers were restarted on the morning of 22 October, after memory and logs had been saved. We searched for new files, jobs, accounts and connections, as the handbook describes [@patch-response-15-2], and found none. For the ten sites in containers, we could examine only the central logs and the records at the edge: the old containers had been deleted with the update, and their memory with them. This search ended on 26 October without a finding. We replaced the passwords and keys of all nineteen sites, 54 in total, because an open process can be read without a trace.
+**The nineteen other sites were treated as open.** The three servers were restarted on the morning of 22 October, after memory and logs had been saved. None of the three was among the 38 with an old kernel. We searched the copies and the records of the firewall for new files, jobs, accounts and connections, as the handbook describes [@patch-response-15-2], and found none. For the ten sites in containers, we could examine only the central logs and the records at the edge: the old containers had been deleted with the update, and their memory with them. This search ended on 26 October without a finding. We replaced the passwords and keys of all nineteen sites, 54 in total, because an open process can be read without a trace.
 
 # Detection {#sec-detection}
 
@@ -173,6 +174,7 @@ At 19:00, two people had needed about three hours for 44 names. The remaining 17
 
 - We reported a percentage of a list and did not say that the list itself was being checked.
 - The rule at the edge was too tight and stopped photos of customers. It was released without a test, which was right, and without anybody watching it, which was not.
+- The key was replaced only after the copy of the memory, 70 minutes after the isolation. It could have been done at once and by somebody else.
 - A competition that ended in January 2023 still had its data in October 2026.
 
 ## Where we got lucky {#sec-got_lucky}
@@ -190,4 +192,4 @@ At 19:00, two people had needed about three hours for 44 names. The remaining 17
 - The list of 61 names with the time of each check.
 - Assessment of the data protection officer. The incident was also assessed under the security law for essential and important entities and judged not significant; the reasons are on file [@patch-assumptions].
 
-*Added on 27 November 2026.* The next critical PHP release came on 19 November [@patch-php-news]. The count now comes from the processes. After four hours it read "10 of 19 running, 9 waiting for the distributor". The distributor's package was available the next day, and the last site ran it at 15:40 on 20 November. This wait of 25 hours and 40 minutes broke the 24 hours of our own rule; playbook PB-15 says how it came about and what applies now. For the first time, the check asked all processes and not only those of the 19 sites. It found a worker that sends invitations to write reviews. It had been running since 3 October on the old version, on a fourth server that we had struck off the list in October because it has no site. No request from outside reaches it. It was restarted, and its three secrets were replaced [@patch-assumptions].
+*Added on 27 November 2026.* The next critical PHP release came on 19 November [@patch-php-news]. The count now comes from the processes. After four hours it read "10 of 19 running, 9 waiting for the distributor", and that was true. The distributor published its package at 02:07 in the night [@patch-package-dates]. Nobody was watching. At 08:30 our report still said "waiting for the distributor", and it was wrong again. An engineer noticed at 09:00, and the last site ran the package at 15:40, 25 hours and 40 minutes after the release. **Our own rule allowed 24 hours, and 13 and a half of the hours were ours and not the distributor's.** An alarm now watches the supplier (EP-16). For the first time, the check asked all processes and not only those of the 19 sites. It found a worker that sends invitations to write reviews. It had been running since 3 October on the old version, on a fourth server that we had struck off the list in October because it has no site. No request from outside reaches it. It was restarted, and its three secrets were replaced [@patch-assumptions].

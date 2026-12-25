@@ -54,7 +54,7 @@ id: fig-deck-night
 title: "From the release to the isolated server"
 alt: "Timeline. 21 October 14:00: the PHP project publishes the correction. 19:00: report of 19 of 19 and end of the search. 22 October 02:14: first request of the attacker. 02:23: full control through the kernel flaw. 03:05: 11,800 addresses copied. 13:55: discovery. 14:05: server isolated."
 phases: [{id: update, label: Update}, {id: attack, label: Attack}, {id: respond, label: Response}]
-events: [{id: rel, time: "21 Oct 14:00", label: Correction published, phase: update}, {id: rep, time: "21 Oct 19:00", label: Report and end of search, phase: update}, {id: inn, time: "22 Oct 02:14", label: First request, phase: attack}, {id: root, time: "22 Oct 02:23", label: Full control, phase: attack}, {id: copy, time: "22 Oct 03:05", label: 11800 addresses copied, phase: attack}, {id: found, time: "22 Oct 13:55", label: Discovered, kind: milestone, phase: respond}, {id: cut, time: "22 Oct 14:05", label: Isolated, kind: action, phase: respond}]
+events: [{id: rel, time: "21 Oct 14:00", label: Correction published, phase: update}, {id: rep, time: "21 Oct 19:00", label: Report and end of search, phase: update}, {id: inn, time: "22 Oct 02:14", label: First request, phase: attack}, {id: root, time: "22 Oct 02:23", label: Full control, phase: attack}, {id: copy, time: "22 Oct 03:05", label: "11,800 addresses copied", phase: attack}, {id: found, time: "22 Oct 13:55", label: Discovered, kind: milestone, phase: respond}, {id: cut, time: "22 Oct 14:05", label: Isolated, kind: action, phase: respond}]
 ```
 
 Source: [@patch-assumptions]
@@ -75,7 +75,7 @@ Kicker: Two flaws
 | Correction works after | Restart of the service | Restart of the server |
 | On our server | Only as source code, no package | Installed 69 days earlier {.highlight} |
 
-Source: [@patch-kernel-distributor]
+Source: [@patch-php-news] [@patch-kernel-distributor] [@patch-assumptions]
 
 Note:
 In July we rated the kernel flaw low, because an attacker must already be on the server. On a server with a public site, that is one flaw away. 38 of our 143 servers were still running the old kernel in October. The kernel flaw did not cause the loss of the addresses; the way in through PHP was enough for that. It cost us the logs, and a key.
@@ -116,7 +116,8 @@ Kicker: The report
 # Six numbers replace the percentage, and the unknown comes first
 
 - Names not yet checked
-- Open: not installed, or waiting for a supplier
+- Open: correction not installed
+- Open: waiting for a supplier
 - Installed but not running
 - Running
 - Offline or static
@@ -134,30 +135,30 @@ Kicker: The rule for public sites
 
 | State | What it means | On the day of a flaw |
 | :--- | :--- | :--- |
-| Supported | A supplier corrects the runtime, and the end date is known | Updated within 24 hours, or a written reason to wait |
+| Supported | A supplier corrects the runtime, and the end date is known | Updated within 24 hours |
 | Static | Plain files without a program | Nothing to do {.highlight} |
 | Offline | Everything else | Already closed |
 
 Source: [@patch-assumptions]
 
 Note:
-The engineer on call may take a site offline without asking you first. You hear about it within an hour. We know that this will hit a site one day that somebody needs. The head of marketing and the head of engineering have accepted that.
+The engineer on call may take a site offline without asking you first. You hear about it within an hour. We know that this will hit a site one day that somebody needs. The head of marketing and the head of engineering have accepted that. If a supplier is late, two people may allow up to 72 hours: the product security lead and the head of engineering.
 
 ---
 
 <!-- layout: content -->
 Kicker: 19 November
-# The next critical release took a day longer to look good, and the number was true
+# In November the number was true in the evening and old by the morning
 
 - After four hours: 10 of 19 running
 - The other nine waited for the distributor
-- Reason on file: the flaws did not apply to them
+- Its package came at 02:07, and nobody was watching
 - All 19 running after 25 hours and 40 minutes
 
 Source: [@patch-assumptions]
 
 Note:
-Our rule at that time allowed only 24 hours, and the lead had no right to extend it. We have said so in the postmortem, and the rule now allows up to 72 hours with a reason on file. The check asked every process this time. It also found a background worker that had been running since 3 October, through the whole response, with the old version. Nothing from outside reaches it, but it was on no list either.
+Our rule allows 24 hours, and we missed it. We could have kept it if somebody had been watching the distributor that night. An alarm does that now. We had checked before that the critical flaws did not apply to these nine sites, so they were not in danger. The check asked every process this time. It also found a background worker that had been running since 3 October, through the whole response, with the old version. Nothing from outside reaches it, but it was on no list either.
 
 ---
 
