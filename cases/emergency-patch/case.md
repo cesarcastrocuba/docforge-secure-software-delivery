@@ -114,5 +114,5 @@ is listed in `assumptions.yaml`.
 These cases of other handbooks take up a related subject.
 
 - *Security architecture cases*: [AI agents on employee laptops](https://cesarcastrocuba.github.io/docforge-security-architecture/site/agents-on-laptops/index.html)
-- *Detection and response cases*: [Seventy-two hours of a ransomware crisis](https://cesarcastrocuba.github.io/docforge-detection-response/site/ransomware-72-hours/index.html)
+- *Detection and incident response cases*: [Seventy-two hours of a ransomware crisis](https://cesarcastrocuba.github.io/docforge-detection-response/site/ransomware-72-hours/index.html)
 - *AI software engineering cases*: [Very likely dead](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/old-pricing-module/index.html)
