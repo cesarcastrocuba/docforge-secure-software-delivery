@@ -75,7 +75,7 @@ Kicker: Two flaws
 | Correction works after | Restart of the service | Restart of the server |
 | On our server | Only as source code, no package | Installed 69 days earlier {.highlight} |
 
-Source: [@patch-kernel-distributor]
+Source: PHP news, case assumptions [@patch-kernel-distributor]
 
 Note:
 In July we rated the kernel flaw low, because an attacker must already be on the server. On a server with a public site, that is one flaw away. 38 of our 143 servers were still running the old kernel in October. The kernel flaw did not cause the loss of the addresses; the way in through PHP was enough for that. It cost us the logs, and a key.
@@ -142,7 +142,7 @@ Kicker: The rule for public sites
 Source: [@patch-assumptions]
 
 Note:
-The engineer on call may take a site offline without asking you first. You hear about it within an hour. We know that this will hit a site one day that somebody needs. The head of marketing and the head of engineering have accepted that. If a supplier is late, two people may allow up to 72 hours: the product security lead and the head of engineering. They may do so only if the flaw does not apply to the site, or if only our own network reaches it. Otherwise it goes offline after 24 hours.
+The engineer on call may take a site offline without asking you first. You hear about it within an hour. We know that this will hit a site one day that somebody needs. The head of marketing and the head of engineering have accepted that. If a supplier is late, two people may allow up to 72 hours: the product security lead and the head of engineering. They may do so only if the flaw does not apply to the site, or if only our own network reaches it. Otherwise it goes offline after 24 hours, and after 4 hours if no rule at the edge protects it.
 
 ---
 
@@ -158,7 +158,7 @@ Kicker: 19 November
 Source: [@patch-assumptions]
 
 Note:
-Our rule allows 24 hours, and we missed it. We could have kept it if somebody had been watching the distributor that night. An alarm does that now. We had checked before that the critical flaws did not apply to these nine sites, so they were not in danger. The check asked every process this time. It also found a background worker that had been running since 3 October, through the whole response, with the old version. Nothing from outside reaches it, but it was on no list either.
+Our rule allows 24 hours, and we missed it. We could have kept it if somebody had been watching the distributor that night. An alarm does that now. We had checked each of the nine sites and found no way to use the critical flaws against them. That is a judgement and not a proof. The package did not install itself, because we hold automatic updates until the memory of a server is saved. The check asked every process this time. It also found a background worker that had been running since 3 October, through the whole response, with the old version. Nothing from outside reaches it, but it was on no list either.
 
 ---
 
@@ -178,10 +178,10 @@ Kicker: Our tasks
 - One shared key to the picture store
 - Three makers of appliances have not answered
 
-Source: [@patch-php-versions]
+Source: Canonical release cycle, case assumptions [@patch-php-versions]
 
 Note:
-PHP 8.2 gets no corrections from the project after 31 December. Two of the four sites have moved, the last two follow by 18 December. For the nine sites on 8.1, the distributor's support ends in May. The other three items are due on 11 December. Until then, the shared key is accepted only from our own addresses.
+PHP 8.2 gets no corrections from the project after 31 December. Two of the four sites have moved, the last two follow by 18 December. For the nine sites on 8.1, the distributor's support ends in May; the plan for their move was accepted on 27 November. The other three items are due on 11 December. Until then, the shared key is accepted only from our own addresses.
 
 ---
 

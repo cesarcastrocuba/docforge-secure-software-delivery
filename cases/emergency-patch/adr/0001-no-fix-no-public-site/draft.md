@@ -127,6 +127,7 @@ The postmortem of INC-2026-058 describes the five sites and how they were found.
 *Amended on 27 November 2026 by both decision makers.* On 19 November, nine supported sites waited for their distributor, whose package arrived 12 hours after the release of the project [@patch-package-dates]. Our rule had one answer, offline after 24 hours, and we did not apply it, because the flaws did not apply to these sites. That was sensible and nobody had been given the right to decide it. From now on:
 
 - A supported site may wait for its supplier up to 72 hours after the release of the project, if the product security lead and the head of engineering, or their deputies on call, agree in writing. They need one of two reasons: the flaw does not apply to this site, or only the company network can reach it. Without their consent, 24 hours remain the limit.
+- The 24 hours assume a working rule at the edge. A public site that runs no correction and has no such rule goes offline after 4 hours. In October, `web-07` was attacked 12 hours and 14 minutes after the release [@patch-assumptions].
 - Once the package is there, the site runs it within 8 hours, and never later than the 24 or 72 hours. In November this took 13 and a half, because nobody was watching at night. That was our delay and no reason for a longer limit.
 
 The test name of 20 November was reported after seven hours and showed the notice page the same evening.

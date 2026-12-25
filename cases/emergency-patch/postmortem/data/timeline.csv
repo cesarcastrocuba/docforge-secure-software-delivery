@@ -1,7 +1,7 @@
 time,event,source
 2026-08-14T06:00:00+00:00,"The corrected kernel is installed on web-07 by the automatic update. The server is not restarted",Package log
-2026-10-20T19:30:00+00:00,The PHP project announces a critical release for the next day at 14:00,PHP project
-2026-10-20T20:10:00+00:00,"Product security calls in the platform team and security operations",Incident channel
+2026-10-20T20:22:00+00:00,The PHP project announces a critical release for the next day at 14:00,"PHP project, first dated copy on oss-security"
+2026-10-20T21:00:00+00:00,"Product security calls in the platform team and security operations",Incident channel
 2026-10-21T10:00:00+00:00,The list has 19 sites: 10 in containers and 9 on three servers,Incident channel
 2026-10-21T14:00:00+00:00,The corrected versions of PHP are published,PHP project
 2026-10-21T15:20:00+00:00,A rule at the edge blocks the known form of the attack,Edge log
