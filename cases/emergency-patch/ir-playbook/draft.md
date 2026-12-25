@@ -56,7 +56,7 @@ It ends when each process runs the corrected version or is not reachable, and wh
 | 3 | A local user becomes administrator, in all other cases. Or: code runs, but only with an account | 14 days | Platform team |
 | 4 | Everything else | 30 days; only steps S-08 to S-10 | Owners, with the monthly report |
 
-: Classes and times, and the time limit of each {#tbl-classes}
+: The four classes and their time limits {#tbl-classes}
 
 **The clock starts** with the publication of the correction or with the first credible report of attacks, whichever comes first. If the class of a flaw rises later, it starts again at this moment. Without a correction, steps S-03 to S-06 apply at once, and S-08 follows when one appears. **A flaw that is attacked on systems like ours rises by at least one class.**
 
