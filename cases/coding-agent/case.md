@@ -122,3 +122,4 @@ These cases of other handbooks take up a related subject.
 - *AI software engineering cases*: [Nobody heard what was missing](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/delegated-feature/index.html)
 - *AI software engineering cases*: [A day would be more convenient](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/agent-platform-and-adoption/index.html)
 - *AI software engineering cases*: [Correct and incomplete](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/stance-and-evidence/index.html)
+- *Security architecture cases*: [AI agents on employee laptops](https://cesarcastrocuba.github.io/docforge-security-architecture/site/agents-on-laptops/index.html)
