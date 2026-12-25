@@ -126,3 +126,10 @@ written in February, before the canary. Searches with no result fell to about 3 
 
 The facts come from Sections 3.2, 10.5 and 14.1 of the *Secure Software Delivery Handbook*
 v1.1.0, NIST SP 800-218A and OWASP ASVS 5.0.0; the rest is listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Enterprise AI governance cases*: [One access to models, and a second provider behind it](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/one-access-second-provider/index.html)
+- *AI systems architecture cases*: [Better on average](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/release-and-model-change/index.html)

@@ -107,3 +107,9 @@ check found it four days later *(handbook 15.6)*.
 
 The figures come from Sections 1.6 and 15.1 to 15.6 of the *Secure Software
 Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *AI software engineering cases*: [A day would be more convenient](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/agent-platform-and-adoption/index.html)

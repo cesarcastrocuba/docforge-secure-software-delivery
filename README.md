@@ -11,6 +11,12 @@ fictitious company as the
 [software architecture](https://github.com/cesarcastrocuba/docforge-software-architecture)
 examples, so the documents of one case are the context of the next.
 
+The library has a case site for each of its nine handbooks.
+Architecture: [enterprise architecture](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/), [solutions architecture](https://cesarcastrocuba.github.io/docforge-solutions-architecture/) and [software architecture](https://cesarcastrocuba.github.io/docforge-software-architecture/).
+Security: [security architecture](https://cesarcastrocuba.github.io/docforge-security-architecture/), secure software delivery (this site) and [detection and response](https://cesarcastrocuba.github.io/docforge-detection-response/).
+AI: [AI governance](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/), [AI systems architecture](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/) and [AI software engineering](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/).
+The [library](https://cesarcastrocuba.github.io/handbooks-hub/) lists the handbooks and their cases.
+
 ## Cases
 
 All seven cases are published. They share one company, one platform and one timeline, from the

@@ -114,3 +114,11 @@ a product security review *(assumed)*.
 
 The figures come from Sections 10.1 to 10.4, 10.6, 15.2 and 15.6 of the *Secure Software
 Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *AI software engineering cases*: [Nobody heard what was missing](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/delegated-feature/index.html)
+- *AI software engineering cases*: [A day would be more convenient](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/agent-platform-and-adoption/index.html)
+- *AI software engineering cases*: [Correct and incomplete](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/stance-and-evidence/index.html)
