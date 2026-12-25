@@ -75,7 +75,7 @@ Kicker: Two flaws
 | Correction works after | Restart of the service | Restart of the server |
 | On our server | Only as source code, no package | Installed 69 days earlier {.highlight} |
 
-Source: [@patch-php-news] [@patch-kernel-distributor] [@patch-assumptions]
+Source: [@patch-kernel-distributor]
 
 Note:
 In July we rated the kernel flaw low, because an attacker must already be on the server. On a server with a public site, that is one flaw away. 38 of our 143 servers were still running the old kernel in October. The kernel flaw did not cause the loss of the addresses; the way in through PHP was enough for that. It cost us the logs, and a key.
