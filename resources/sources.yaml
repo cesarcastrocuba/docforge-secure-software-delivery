@@ -509,6 +509,11 @@ sources:
     publisher: "European Union"
     date: "2016-04-27"
     url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  - id: patch-nis2
+    title: "Directive (EU) 2022/2555 (NIS2), Article 23: Reporting obligations"
+    publisher: "European Union"
+    date: "2022-12-14"
+    url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
   - id: patch-assumptions
     title: "Emergency patch case: assumptions"
     publisher: "DocForge secure software delivery examples"

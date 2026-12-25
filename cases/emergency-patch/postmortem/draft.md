@@ -95,7 +95,7 @@ No payment data, passwords or orders were on the server. The data protection off
 
 After the library flaw in July we had learned a similar lesson and written it into playbook PB-07: only the bill of materials of the deployed image counts. **We had made the rule for images, where installed and running are the same, and did not ask what it means for a server, where they are not.**
 
-@fig-count shows the three numbers behind "19 of 19".
+The figure shows the three numbers behind "19 of 19".
 
 ```diagram
 type: stats
@@ -110,7 +110,7 @@ items:
 
 ## What the kernel flaw added {#sec-kernel}
 
-GhostLock, CVE-2026-43499, had been in the kernel since 2011. It needs a user on the server and gives this user full control [@patch-kernel-distributor]. In July, working code for it was public [@patch-kernel-news]. We rated it "Track", the lowest class: an attacker must already be on the server. That is correct for each flaw alone. **On a server that answers the internet, the condition "already on the server" is one flaw away.**
+GhostLock, CVE-2026-43499, had been in the kernel since 2011. It needs a user on the server and gives this user full control [@patch-kernel-distributor]. In July, working code for it was public [@patch-kernel-news]. We rated it "Track", the lowest class: an attacker must already be on the server. That holds only while the kernel flaw is looked at alone. **On a server that answers the internet, the condition "already on the server" is one flaw away.**
 
 | With the PHP flaw alone | With both |
 | :--- | :--- |
@@ -122,7 +122,7 @@ GhostLock, CVE-2026-43499, had been in the kernel since 2011. It needs a user on
 
 : What the attacker reached, and through which flaw [@patch-assumptions] {#tbl-chain}
 
-So the kernel update would not have saved the 11,800 addresses. It would have kept the keys and the logs out of reach. We are not alone with this pattern. Researchers documented an attacker who, from 23 October, took over 25 firewalls and management servers. This attacker used the same PHP flaws first and then a different flaw in the kernel, CVE-2026-46300 [@patch-chain-report].
+So the kernel update would not have saved the 11,800 addresses. It would have kept the keys and the logs out of reach. We are not alone with this pattern. Researchers documented an attacker who, from 23 October, took over 24 firewalls and one management server. This attacker used the same PHP flaws first and then a different flaw in the kernel, CVE-2026-46300 [@patch-chain-report].
 
 # Trigger {#sec-trigger}
 
@@ -130,7 +130,7 @@ The publication of two critical flaws in PHP, CVE-2026-109618 and CVE-2026-10961
 
 # Resolution {#sec-resolution}
 
-| Option for `web-07` | For | Against | Decision |
+| Option for the server | For | Against | Decision |
 | :--- | :--- | :--- | :--- |
 | Restart it at once | Ends the attacker's processes and starts the new kernel | Deletes the memory, the best record left after the logs were emptied | Rejected |
 | Update PHP and clean up | The sites stay online | For this version there is only a correction in source code, which we would have to build ourselves [@patch-php-news]; no proof that nothing is left behind | Rejected |
@@ -141,6 +141,8 @@ The publication of two critical flaws in PHP, CVE-2026-109618 and CVE-2026-10961
 The server was cut off from the network ten minutes after the discovery and kept running until its memory and disk had been copied. The key was replaced 25 minutes after that, and the new one is accepted only from our own addresses. The certificates were revoked and issued again by 16:10. The databases of the five sites ran on the server itself and went with it. The server had three local accounts, whose passwords were used nowhere else, and no private login keys of administrators. The image store keeps every version of every file, and a comparison showed no change. **Did the attacker go further into our network?** We searched the firewall records of the 11 hours and 42 minutes between full control and isolation. Inside our network, `web-07` could reach only the name service and the update server, and there was no attempt to reach anything else. Connections to the internet were not restricted, and that is how the data left.
 
 Four campaign sites now show one page: the campaign has ended. The fifth, the calendar of store events, is still needed. It came back on 23 October as a static copy without PHP.
+
+**Interim settings were not used.** The project had also published settings that close single paths of the attack, and said that they do not make an installation safe [@patch-php-news]. For the nineteen sites, the corrected versions were there within about two hours, and we went for them. The settings would not have shown us our mistake: the important one works only after every worker has been restarted, and these were the processes that nobody restarted. For `web-07` they would have helped only if we had known the server. PB-15 now uses them for sites that must wait.
 
 **The nineteen other sites were treated as open.** The three servers were restarted on the morning of 22 October, after memory and logs had been saved. None of the three was among the 38 with an old kernel. We searched the copies and the records of the firewall for new files, jobs, accounts and connections, as the handbook describes [@patch-response-15-2], and found none. For the ten sites in containers, we could examine only the central logs and the records at the edge: the old containers had been deleted with the update, and their memory with them. This search ended on 26 October without a finding. We replaced the passwords and keys of all nineteen sites, 54 in total, because an open process can be read without a trace.
 
@@ -190,6 +192,6 @@ At 19:00, two people had needed about three hours for 44 names. The remaining 17
 
 - Copies of the memory and disk of `web-07` with their checksums, kept until the end of 2027.
 - The list of 61 names with the time of each check.
-- Assessment of the data protection officer. The incident was also assessed under the security law for essential and important entities and judged not significant; the reasons are on file [@patch-assumptions].
+- Assessment of the data protection officer. The incident was also assessed under the national law that implements the NIS2 directive, which asks for an early warning within 24 hours if an incident is significant [@patch-nis2]. It was judged not significant; the reasons are on file [@patch-assumptions].
 
 *Added on 27 November 2026.* The next critical PHP release came on 19 November [@patch-php-news]. The count now comes from the processes. After four hours it read "10 of 19 running, 9 waiting for the distributor", and that was true. The distributor published its package at 02:07 in the night [@patch-package-dates]. Nobody was watching. At 08:30 our report still said "waiting for the distributor", and it was wrong again. An engineer noticed at 09:00, and the last site ran the package at 15:40, 25 hours and 40 minutes after the release. **Our own rule allowed 24 hours, and 13 and a half of the hours were ours and not the distributor's.** An alarm now watches the supplier (EP-16). For the first time, the check asked all processes and not only those of the 19 sites. It found a worker that sends invitations to write reviews. It had been running since 3 October on the old version, on a fourth server that we had struck off the list in October because it has no site. No request from outside reaches it. It was restarted, and its three secrets were replaced [@patch-assumptions].

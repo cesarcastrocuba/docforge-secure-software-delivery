@@ -8,7 +8,7 @@ assumptions:
     why: "The handbooks describe the reference retailer's checkout, not its content and campaign sites."
     status: proposed
   - id: calendar
-    value: "all times of the postmortem's timeline between 14 August and 30 October 2026, except the announcement and the release of PHP, which are public; review on 4 November; postmortem 1.0.0 and playbook 1.0.0 on 6 November; decision on 13 November; versions 1.1 on 27 November; presentation on 4 December"
+    value: "all times of the postmortem's timeline between 14 August and 30 October 2026, except the announcement and the release of PHP, which are public (the announcement takes the time of its first dated copy that we found, on the oss-security list); review on 4 November; postmortem 1.0.0 and playbook 1.0.0 on 6 November; decision on 13 November; versions 1.1 on 27 November; presentation on 4 December"
     used_in: [case, postmortem, adr, ir-playbook, deck]
     why: "The incident is invented; its public frame is not."
     status: proposed
@@ -33,17 +33,17 @@ assumptions:
     why: "The handbook names the pitfalls, not how the retailer met them."
     status: proposed
   - id: actions
-    value: "actions EP-01 to EP-16 with owners, dates and state on 27 November: 9 of 12 servers brought into the standard image, two of four sites moved to PHP 8.4, 11 of 14 makers of appliances answered, playbook PB-07 limited to libraries in version 2.1.0, seven further tables of competitions deleted; the shared key accepted only from the retailer's addresses since 22 October"
+    value: "actions EP-01 to EP-16 with owners, dates and state on 27 November: 9 of 12 servers brought into the standard image, two of four sites moved to PHP 8.4, 11 of 14 makers of appliances answered, playbook PB-07 limited to libraries in version 2.1.0, seven further tables of competitions deleted; plan for the nine sites on PHP 8.1 accepted on 27 November; the shared key accepted only from the retailer's addresses since 22 October"
     used_in: [postmortem, adr, deck]
     why: "Illustrative follow-up of the postmortem."
     status: proposed
   - id: site-rule
-    value: "the three states of a public site, their dates and exceptions, and the amendment of 27 November that allows up to 72 hours of waiting for a supplier; the test name of 20 November reported after seven hours; the estimates of two days for each self-built correction and 5 to 10 days for the upgrade of an old site; six campaign sites planned for 2027, two of which need a runtime; the calendar of store events copied in a day"
+    value: "the three states of a public site, their dates and exceptions, and the amendment of 27 November that allows up to 72 hours of waiting for a supplier; the limit of 4 hours for a site that no rule at the edge protects; the test name of 20 November reported after seven hours; the estimates of two days for each self-built correction and 5 to 10 days for the upgrade of an old site; six campaign sites planned for 2027, two of which need a runtime; the calendar of store events copied in a day"
     used_in: [adr, ir-playbook, deck]
     why: "The handbook asks for supported versions and for a way to take a service offline, not for this rule."
     status: proposed
   - id: playbook
-    value: "playbook PB-15 with four classes and their times (24 hours, 72 hours, 14 days), fourteen steps, a crew of five for class 1, a hold on automatic updates of exposed servers until their memory is saved, 8 hours for a late package, 30 minutes for saving a server's memory, six numbers in the report, copies kept for 90 days, two exercises a year"
+    value: "playbook PB-15 with four classes and their times (24 hours, 72 hours, 14 days), fourteen steps, a crew of five for class 1, a hold on automatic updates of exposed servers until their memory is saved, 8 hours for a late package, 30 minutes for saving a server's memory, 15 minutes for the first look, 4 hours for a public site without a correction and without a rule at the edge, 24 hours for secrets that can write or open other systems, six numbers in the report, copies kept for 90 days, two exercises a year"
     used_in: [ir-playbook, deck]
     why: "The handbook describes the seven steps of an emergency update, not a playbook."
     status: proposed
