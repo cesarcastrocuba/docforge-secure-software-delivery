@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440.0 292.0" width="440.0pt" height="292.0pt" role="img">
+<title>Diagram</title>
+<desc>Coverage matrix in three groups. Supply: supply chain is partly answered, because model files have checksums but no signatures; data and model poisoning is partly answered, because seller text is cleaned but click data has no controls. Runtime: vector and embedding weaknesses are partly answered by hidden-text removal, description caps and the gate, with the seller limit new; sensitive information disclosure is partly answered, because names typed into queries stay in the logs for 90 days; unbounded consumption is fully answered. Not applicable: prompt injection, improper output handling, excessive agency, system prompt leakage and misinformation, because the model generates no text and calls no tools.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="128.0" height="40.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="84.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Supply</text>
+<rect x="20.0" y="66.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="84.0" y="83.5" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM03 Supply chain</text>
+<text x="84.0" y="93.1" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="20.0" y="108.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="84.0" y="120.2" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM04 Data and model</text>
+<text x="84.0" y="130.8" font-size="8.5" text-anchor="middle" fill="#1A202C">poisoning</text>
+<text x="84.0" y="140.4" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="156.0" y="20.0" width="128.0" height="40.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="220.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Runtime</text>
+<rect x="156.0" y="66.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="220.0" y="78.2" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM08 Vector and</text>
+<text x="220.0" y="88.8" font-size="8.5" text-anchor="middle" fill="#1A202C">embedding weaknesses</text>
+<text x="220.0" y="98.4" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="156.0" y="108.0" width="128.0" height="38.0" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="220.0" y="120.2" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM10 Unbounded</text>
+<text x="220.0" y="130.8" font-size="8.5" text-anchor="middle" fill="#1A202C">consumption</text>
+<text x="220.0" y="140.4" font-size="7.5" text-anchor="middle" fill="#475467">Full</text>
+<rect x="156.0" y="150.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="220.0" y="162.2" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM02 Sensitive</text>
+<text x="220.0" y="172.8" font-size="8.5" text-anchor="middle" fill="#1A202C">information disclosure</text>
+<text x="220.0" y="182.4" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="292.0" y="20.0" width="128.0" height="40.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="356.0" y="37.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">No generated text or</text>
+<text x="356.0" y="49.5" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">tools</text>
+<rect x="292.0" y="66.0" width="128.0" height="38.0" fill="#F2F4F7" stroke="#667085" stroke-width="1"/>
+<text x="356.0" y="83.5" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM01 Prompt injection</text>
+<text x="356.0" y="93.1" font-size="7.5" text-anchor="middle" fill="#475467">Not applicable</text>
+<rect x="292.0" y="108.0" width="128.0" height="38.0" fill="#F2F4F7" stroke="#667085" stroke-width="1"/>
+<text x="356.0" y="120.2" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM05 Improper output</text>
+<text x="356.0" y="130.8" font-size="8.5" text-anchor="middle" fill="#1A202C">handling</text>
+<text x="356.0" y="140.4" font-size="7.5" text-anchor="middle" fill="#475467">Not applicable</text>
+<rect x="292.0" y="150.0" width="128.0" height="38.0" fill="#F2F4F7" stroke="#667085" stroke-width="1"/>
+<text x="356.0" y="167.5" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM06 Excessive agency</text>
+<text x="356.0" y="177.1" font-size="7.5" text-anchor="middle" fill="#475467">Not applicable</text>
+<rect x="292.0" y="192.0" width="128.0" height="38.0" fill="#F2F4F7" stroke="#667085" stroke-width="1"/>
+<text x="356.0" y="204.2" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM07 System prompt</text>
+<text x="356.0" y="214.8" font-size="8.5" text-anchor="middle" fill="#1A202C">leakage</text>
+<text x="356.0" y="224.4" font-size="7.5" text-anchor="middle" fill="#475467">Not applicable</text>
+<rect x="292.0" y="234.0" width="128.0" height="38.0" fill="#F2F4F7" stroke="#667085" stroke-width="1"/>
+<text x="356.0" y="251.5" font-size="8.5" text-anchor="middle" fill="#1A202C">LLM09 Misinformation</text>
+<text x="356.0" y="261.1" font-size="7.5" text-anchor="middle" fill="#475467">Not applicable</text>
+</g>
+</svg>

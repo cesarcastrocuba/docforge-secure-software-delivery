@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890.0 406.0" width="890.0pt" height="406.0pt" role="img">
+<title>Diagram</title>
+<desc>A pull request build runs on an untrusted ephemeral runner with no secrets and reports its checks. After an independent approval the change is merged to the protected default branch. The deployment job is queued on the deployment runner group and waits until the production environment's protection rules pass. It then asks the platform for a workload identity token whose claims name the repository, branch, workflow and environment, with the platform as issuer and the cloud as audience, and exchanges it with the cloud for a short-lived role whose trust policy checks those claims. The cloud returns the role and the job deploys.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="100.0" y1="80.0" x2="100.0" y2="386.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="330.0" y1="80.0" x2="330.0" y2="386.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="560.0" y1="80.0" x2="560.0" y2="386.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="790.0" y1="80.0" x2="790.0" y2="386.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="100.0" y1="114.0" x2="330.0" y2="114.0" stroke="#424242" stroke-width="1"/>
+<polygon points="330.0,114.0 322.0,118.0 322.0,110.0" fill="#424242"/>
+<line x1="330.0" y1="148.0" x2="100.0" y2="148.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="108.0,144.0 100.0,148.0 108.0,152.0" fill="none" stroke="#424242" stroke-width="1"/>
+<line x1="100.0" y1="182.0" x2="560.0" y2="182.0" stroke="#424242" stroke-width="1"/>
+<polygon points="560.0,182.0 552.0,186.0 552.0,178.0" fill="#424242"/>
+<line x1="560.0" y1="216.0" x2="100.0" y2="216.0" stroke="#424242" stroke-width="1"/>
+<polygon points="100.0,216.0 108.0,212.0 108.0,220.0" fill="#424242"/>
+<line x1="100.0" y1="250.0" x2="560.0" y2="250.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="552.0,254.0 560.0,250.0 552.0,246.0" fill="none" stroke="#424242" stroke-width="1"/>
+<line x1="560.0" y1="284.0" x2="790.0" y2="284.0" stroke="#424242" stroke-width="1"/>
+<polygon points="790.0,284.0 782.0,288.0 782.0,280.0" fill="#424242"/>
+<line x1="790.0" y1="318.0" x2="560.0" y2="318.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="568.0,314.0 560.0,318.0 568.0,322.0" fill="none" stroke="#424242" stroke-width="1"/>
+<line x1="560.0" y1="352.0" x2="790.0" y2="352.0" stroke="#424242" stroke-width="1"/>
+<polygon points="790.0,352.0 782.0,356.0 782.0,348.0" fill="#424242"/>
+<rect x="20.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="100.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Source control</text>
+<text x="100.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container]</text>
+<rect x="250.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="330.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Untrusted runner</text>
+<text x="330.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container]</text>
+<rect x="480.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="560.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Deployment runner</text>
+<text x="560.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container]</text>
+<rect x="710.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="790.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Cloud account</text>
+<text x="790.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Software System]</text>
+<rect x="147.0" y="95.0" width="136.0" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="104.0" font-size="8.0" text-anchor="middle" fill="#444444">Pull request build, no secrets</text>
+<rect x="199.8" y="129.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="138.0" font-size="8.0" text-anchor="middle" fill="#444444">Checks</text>
+<rect x="109.6" y="153.0" width="210.8" height="22.0" fill="#FFFFFF"/>
+<text x="215.0" y="162.0" font-size="8.0" text-anchor="middle" fill="#444444">Deploy job after approved merge and environment</text>
+<text x="215.0" y="172.0" font-size="8.0" text-anchor="middle" fill="#444444">rules</text>
+<rect x="394.6" y="197.0" width="100.8" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">Request identity token</text>
+<rect x="105.2" y="221.0" width="219.6" height="22.0" fill="#FFFFFF"/>
+<text x="215.0" y="230.0" font-size="8.0" text-anchor="middle" fill="#444444">Token: repository, branch, workflow, environment,</text>
+<text x="215.0" y="240.0" font-size="8.0" text-anchor="middle" fill="#444444">issuer, audience</text>
+<rect x="642.2" y="265.0" width="65.6" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="274.0" font-size="8.0" text-anchor="middle" fill="#444444">Exchange token</text>
+<rect x="637.8" y="299.0" width="74.4" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="308.0" font-size="8.0" text-anchor="middle" fill="#444444">Short-lived role</text>
+<rect x="659.8" y="333.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="342.0" font-size="8.0" text-anchor="middle" fill="#444444">Deploy</text>
+</g>
+</svg>

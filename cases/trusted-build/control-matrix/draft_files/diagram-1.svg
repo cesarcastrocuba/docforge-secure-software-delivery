@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232.4 292.0" width="232.4pt" height="292.0pt" role="img">
+<title>Diagram</title>
+<desc>How many of 20 controls are implemented, partly implemented, planned or excluded, by theme.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="128.0" height="40.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="84.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Other</text>
+<rect x="20.0" y="66.0" width="128.0" height="38.0" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="84.0" y="83.5" font-size="8.5" text-anchor="middle" fill="#1A202C">Implemented: 11</text>
+<text x="84.0" y="93.1" font-size="7.5" text-anchor="middle" fill="#475467">Full</text>
+<rect x="20.0" y="108.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="84.0" y="125.5" font-size="8.5" text-anchor="middle" fill="#1A202C">Partially implemented: 5</text>
+<text x="84.0" y="135.1" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="20.0" y="150.0" width="128.0" height="38.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="84.0" y="167.5" font-size="8.5" text-anchor="middle" fill="#1A202C">Planned: 1</text>
+<text x="84.0" y="177.1" font-size="7.5" text-anchor="middle" fill="#475467">None</text>
+<rect x="20.0" y="192.0" width="128.0" height="38.0" fill="#F2F4F7" stroke="#667085" stroke-width="1"/>
+<text x="84.0" y="209.5" font-size="8.5" text-anchor="middle" fill="#1A202C">Excluded: 3</text>
+<text x="84.0" y="219.1" font-size="7.5" text-anchor="middle" fill="#475467">Not applicable</text>
+<g class="diagram-legend">
+<rect x="20.0" y="238.0" width="26.0" height="14.0" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="51.0" y="248.0" font-size="8.0" text-anchor="start" fill="#444444">Full (1)</text>
+<rect x="102.2" y="238.0" width="26.0" height="14.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="133.2" y="248.0" font-size="8.0" text-anchor="start" fill="#444444">Partial (1)</text>
+<rect x="20.0" y="258.0" width="26.0" height="14.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="51.0" y="268.0" font-size="8.0" text-anchor="start" fill="#444444">None (1)</text>
+<rect x="102.2" y="258.0" width="26.0" height="14.0" fill="#F2F4F7" stroke="#667085" stroke-width="1"/>
+<text x="133.2" y="268.0" font-size="8.0" text-anchor="start" fill="#444444">Not applicable (1)</text>
+</g>
+</g>
+</svg>

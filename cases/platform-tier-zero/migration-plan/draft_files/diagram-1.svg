@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 649.6 303.0" width="649.6pt" height="303.0pt" role="img">
+<title>Diagram</title>
+<desc>Developers push to the source control platform, where 13 of the 40 repositories have no branch protection and any engineer with write access can change workflow files. Pull request builds and main branch deployments run on hosted runners and on three shared self-hosted runners, which keep state between jobs; every job can read the pipeline secrets, including 14 long-lived cloud credentials used to deploy to the production cloud accounts. Platform administrators use their everyday accounts. The platform audit log is not sent to security operations.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="180.0" y1="84.0" x2="249.2" y2="84.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="249.2,84.0 241.2,88.0 241.2,80.0" fill="#424242"/>
+<line x1="469.6" y1="84.0" x2="409.2" y2="84.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="409.2,84.0 417.2,80.0 417.2,88.0" fill="#424242"/>
+<line x1="329.2" y1="120.0" x2="329.2" y2="140.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="329.2,140.0 325.2,132.0 333.2,132.0" fill="#424242"/>
+<line x1="180.0" y1="190.0" x2="249.2" y2="190.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="249.2,190.0 241.2,194.0 241.2,186.0" fill="#424242"/>
+<line x1="409.2" y1="190.0" x2="469.6" y2="190.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="469.6,190.0 461.6,194.0 461.6,186.0" fill="#424242"/>
+<rect x="20.0" y="48.0" width="160.0" height="72.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<text x="100.0" y="71.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#2E7D32">Engineers</text>
+<text x="100.0" y="83.0" font-size="9.0" text-anchor="middle" fill="#2E7D32">[Person]</text>
+<text x="100.0" y="94.2" font-size="9.0" text-anchor="middle" fill="#2E7D32">Write access to 40</text>
+<text x="100.0" y="105.5" font-size="9.0" text-anchor="middle" fill="#2E7D32">repositories</text>
+<rect x="249.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="329.2" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Source control</text>
+<text x="329.2" y="69.0" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: 27 of 40</text>
+<text x="329.2" y="80.2" font-size="9.0" text-anchor="middle" fill="#1565C0">protected]</text>
+<text x="329.2" y="91.5" font-size="9.0" text-anchor="middle" fill="#1565C0">Workflow files editable by all</text>
+<rect x="469.6" y="48.0" width="160.0" height="72.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<text x="549.6" y="76.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#2E7D32">Platform administrators</text>
+<text x="549.6" y="88.6" font-size="9.0" text-anchor="middle" fill="#2E7D32">[Person]</text>
+<text x="549.6" y="99.9" font-size="9.0" text-anchor="middle" fill="#2E7D32">Everyday accounts</text>
+<rect x="249.2" y="140.0" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="329.2" y="171.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Runners</text>
+<text x="329.2" y="183.4" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: Hosted + 3 shared</text>
+<text x="329.2" y="194.6" font-size="9.0" text-anchor="middle" fill="#1565C0">self-hosted]</text>
+<text x="329.2" y="205.9" font-size="9.0" text-anchor="middle" fill="#1565C0">Pull requests and deployments</text>
+<text x="329.2" y="217.1" font-size="9.0" text-anchor="middle" fill="#1565C0">alike</text>
+<path d="M 20.0,152.0 L 20.0,228.0 A 80.0,12.0 0 0 0 180.0,228.0 L 180.0,152.0 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="100.0" cy="152.0" rx="80.0" ry="12.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="100.0" y="183.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Pipeline secrets</text>
+<text x="100.0" y="195.4" font-size="9.0" text-anchor="middle" fill="#1565C0">[Database: Platform secret</text>
+<text x="100.0" y="206.6" font-size="9.0" text-anchor="middle" fill="#1565C0">store]</text>
+<text x="100.0" y="217.9" font-size="9.0" text-anchor="middle" fill="#1565C0">14 long-lived cloud</text>
+<text x="100.0" y="229.1" font-size="9.0" text-anchor="middle" fill="#1565C0">credentials</text>
+<rect x="469.6" y="140.0" width="160.0" height="100.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="549.6" y="176.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Production cloud</text>
+<text x="549.6" y="189.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">accounts</text>
+<text x="549.6" y="201.5" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Software System]</text>
+<text x="549.6" y="212.8" font-size="9.0" text-anchor="middle" fill="#B71C1C">Checkout services</text>
+<circle cx="100.0" cy="34.0" r="14.0" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<circle cx="549.6" cy="34.0" r="14.0" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<rect x="190.6" y="68.0" width="48.0" height="32.0" fill="#FFFFFF"/>
+<text x="214.6" y="77.0" font-size="8.0" text-anchor="middle" fill="#444444">Push, open</text>
+<text x="214.6" y="87.0" font-size="8.0" text-anchor="middle" fill="#444444">pull</text>
+<text x="214.6" y="97.0" font-size="8.0" text-anchor="middle" fill="#444444">requests</text>
+<rect x="419.8" y="73.0" width="39.2" height="22.0" fill="#FFFFFF"/>
+<text x="439.4" y="82.0" font-size="8.0" text-anchor="middle" fill="#444444">Change</text>
+<text x="439.4" y="92.0" font-size="8.0" text-anchor="middle" fill="#444444">settings</text>
+<circle cx="329.2" cy="130.0" r="8.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<text x="329.2" y="133.0" font-size="7.0" font-weight="bold" text-anchor="middle" fill="#222222">1</text>
+<rect x="188.4" y="179.0" width="52.4" height="22.0" fill="#FFFFFF"/>
+<text x="214.6" y="188.0" font-size="8.0" text-anchor="middle" fill="#444444">All secrets</text>
+<text x="214.6" y="198.0" font-size="8.0" text-anchor="middle" fill="#444444">to all jobs</text>
+<rect x="409.2" y="179.0" width="52.4" height="22.0" fill="#FFFFFF"/>
+<text x="435.4" y="188.0" font-size="8.0" text-anchor="middle" fill="#444444">Deploy with</text>
+<text x="435.4" y="198.0" font-size="8.0" text-anchor="middle" fill="#444444">stored keys</text>
+<g class="diagram-key">
+<text x="20.0" y="256.0" font-size="8.0" text-anchor="start" fill="#444444">1  Every build [Jobs]</text>
+</g>
+<g class="diagram-legend">
+<rect x="20.0" y="275.0" width="26.0" height="8.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<circle cx="33.0" cy="271.5" r="2.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<text x="51.0" y="279.0" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="93.4" y="269.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="124.4" y="279.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 180.0,272.5 L 180.0,279.5 A 13.0,3.5 0 0 0 206.0,279.5 L 206.0,272.5 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="193.0" cy="272.5" rx="13.0" ry="3.5" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="211.0" y="279.0" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="262.2" y="269.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="293.2" y="279.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<line x1="414.8" y1="276.0" x2="440.8" y2="276.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="440.8,276.0 432.8,280.0 432.8,272.0" fill="#424242"/>
+<text x="445.8" y="279.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912.0 342.0" width="912.0pt" height="342.0pt" role="img">
+<title>Diagram</title>
+<desc>Attack tree. An attacker runs a tampered image in a tier 1 namespace either by tampering with a build or by getting a foreign image admitted. Tampering with a build: compromising the template repository, answered by two reviewers and released commits only; a malicious dependency during the build, answered by the curated registry, the offline build phase and provenance out of the build's reach; signing from a job other than the provenance job, answered by giving only that job the token. Getting a foreign image admitted: an image from another repository that uses the template, answered by repository and branch checks from the policy generator; weakening or exempting a namespace's policy, answered by generated policies, reviewed changes and an alert on exemptions; swapping the image behind a tag, answered by admission by digest.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<polyline points="456.0,72.0 456.0,92.0 234.0,92.0 234.0,112.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="456.0,72.0 456.0,92.0 678.0,92.0 678.0,112.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 86.0,184.0 86.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 234.0,184.0 234.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 382.0,184.0 382.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 530.0,184.0 530.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 678.0,184.0 678.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 826.0,184.0 826.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<line x1="86.0" y1="256.0" x2="86.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="234.0" y1="256.0" x2="234.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="382.0" y1="256.0" x2="382.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="530.0" y1="256.0" x2="530.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="678.0" y1="256.0" x2="678.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="826.0" y1="256.0" x2="826.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="390.0" y="20.0" width="132.0" height="52.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="456.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Run a tampered image in</text>
+<text x="456.0" y="55.5" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">a tier 1 namespace</text>
+<rect x="168.0" y="112.0" width="132.0" height="52.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="234.0" y="141.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Tamper with a build</text>
+<rect x="612.0" y="112.0" width="132.0" height="52.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="678.0" y="135.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Get a foreign image</text>
+<text x="678.0" y="147.5" font-size="9.5" text-anchor="middle" fill="#1A202C">admitted</text>
+<rect x="20.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="86.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Change the template</text>
+<text x="86.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">repository</text>
+<text x="86.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: low</text>
+<rect x="28.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="86.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Two reviewers; released</text>
+<text x="86.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">commits</text>
+<rect x="168.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="234.0" y="228.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Malicious dependency</text>
+<text x="234.0" y="238.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: medium</text>
+<rect x="176.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="234.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Curated registry;</text>
+<text x="234.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">offline build</text>
+<rect x="316.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="382.0" y="228.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Sign from another job</text>
+<text x="382.0" y="238.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: low</text>
+<rect x="324.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="382.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Token for provenance job</text>
+<text x="382.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">only</text>
+<rect x="464.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="530.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Image from another</text>
+<text x="530.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">repository</text>
+<text x="530.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: medium</text>
+<rect x="472.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="530.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Repository and branch</text>
+<text x="530.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">from generator</text>
+<rect x="612.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="678.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Weaken or exempt a</text>
+<text x="678.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">policy</text>
+<text x="678.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: low</text>
+<rect x="620.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="678.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Generated policies;</text>
+<text x="678.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">alert on exemptions</text>
+<rect x="760.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="826.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Swap the image behind a</text>
+<text x="826.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">tag</text>
+<text x="826.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: low</text>
+<rect x="768.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="826.0" y="288.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Admission by digest</text>
+<rect x="441.0" y="75.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="456.0" y="85.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">OR</text>
+<rect x="219.0" y="167.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="234.0" y="177.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">OR</text>
+<rect x="663.0" y="167.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="678.0" y="177.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">OR</text>
+<g class="diagram-legend">
+<rect x="20.0" y="308.0" width="26.0" height="14.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="51.0" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Feasibility medium</text>
+<rect x="146.2" y="308.0" width="26.0" height="14.0" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="177.2" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Feasibility low</text>
+<rect x="259.2" y="308.0" width="26.0" height="14.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="290.2" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Mitigation</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678.0 707.0" width="678.0pt" height="707.0pt" role="img">
+<title>Diagram</title>
+<desc>Elements: Signed-in customer (external), 1. Storefront BFF (process), Link holder (external), D1 Saved carts (store), 2. Checkout service (process), 3. Pricing (process), D2 Customer profile (store), 4. Order flow (process), Inventory service (external), 5. Campaign email (process), Existing payment flow (external), Email tracking system (external). Boundaries: Checkout team, Marketing. Relations: save, share, convert; link; token by POST; items, quantities; cart requests, token; carts, token hashes; owner name; items to price; prices, valid promotions; converted cart; stock; order; create links; links with tokens; tracked links.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="152.0" width="426.0" height="136.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="20.0" y="452.0" width="196.0" height="136.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="198.0" y1="70.0" x2="288.0" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="288.0,70.0 280.0,74.0 280.0,66.0" fill="#707070"/>
+<line x1="498.0" y1="60.0" x2="406.8" y2="60.0" stroke="#707070" stroke-width="1"/>
+<polygon points="406.8,60.0 414.8,56.0 414.8,64.0" fill="#707070"/>
+<line x1="406.8" y1="80.0" x2="498.0" y2="80.0" stroke="#707070" stroke-width="1"/>
+<polygon points="498.0,80.0 490.0,84.0 490.0,76.0" fill="#707070"/>
+<line x1="348.0" y1="120.0" x2="348.0" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="348.0,170.0 344.0,162.0 352.0,162.0" fill="#707070"/>
+<line x1="288.0" y1="220.0" x2="198.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="198.0,220.0 206.0,216.0 206.0,224.0" fill="#707070"/>
+<line x1="144.1" y1="353.0" x2="300.7" y2="250.8" stroke="#707070" stroke-width="1"/>
+<polygon points="300.7,250.8 296.2,258.5 291.9,251.8" fill="#707070"/>
+<line x1="408.0" y1="220.0" x2="518.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="518.0,220.0 510.0,224.0 510.0,216.0" fill="#707070"/>
+<line x1="530.7" y1="250.8" x2="395.3" y2="339.2" stroke="#707070" stroke-width="1"/>
+<polygon points="395.3,339.2 399.8,331.5 404.1,338.2" fill="#707070"/>
+<line x1="348.0" y1="270.0" x2="348.0" y2="320.0" stroke="#707070" stroke-width="1"/>
+<polygon points="348.0,320.0 344.0,312.0 352.0,312.0" fill="#707070"/>
+<line x1="498.0" y1="370.0" x2="408.0" y2="370.0" stroke="#707070" stroke-width="1"/>
+<polygon points="408.0,370.0 416.0,366.0 416.0,374.0" fill="#707070"/>
+<line x1="348.0" y1="420.0" x2="348.0" y2="503.0" stroke="#707070" stroke-width="1"/>
+<polygon points="348.0,503.0 344.0,495.0 352.0,495.0" fill="#707070"/>
+<line x1="140.8" y1="473.8" x2="307.3" y2="256.7" stroke="#707070" stroke-width="1"/>
+<polygon points="307.3,256.7 305.6,265.5 299.2,260.6" fill="#707070"/>
+<line x1="325.2" y1="266.2" x2="158.7" y2="483.3" stroke="#707070" stroke-width="1"/>
+<polygon points="158.7,483.3 160.4,474.5 166.8,479.4" fill="#707070"/>
+<line x1="118.0" y1="570.0" x2="118.0" y2="653.0" stroke="#707070" stroke-width="1"/>
+<polygon points="118.0,653.0 114.0,645.0 122.0,645.0" fill="#707070"/>
+<rect x="38.0" y="53.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="118.0" y="74.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Signed-in customer</text>
+<ellipse cx="348.0" cy="70.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="67.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1. Storefront</text>
+<text x="348.0" y="81.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">BFF</text>
+<rect x="498.0" y="53.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="578.0" y="74.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Link holder</text>
+<path d="M 198.0,203.0 L 38.0,203.0 L 38.0,237.0 L 198.0,237.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="118.0" y="224.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D1 Saved carts</text>
+<ellipse cx="348.0" cy="220.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="217.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2. Checkout</text>
+<text x="348.0" y="231.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">service</text>
+<ellipse cx="578.0" cy="220.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="578.0" y="224.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3. Pricing</text>
+<path d="M 198.0,353.0 L 38.0,353.0 L 38.0,387.0 L 198.0,387.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="118.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D2 Customer profile</text>
+<ellipse cx="348.0" cy="370.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4. Order flow</text>
+<rect x="498.0" y="353.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="578.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Inventory service</text>
+<ellipse cx="118.0" cy="520.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="118.0" y="517.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">5. Campaign</text>
+<text x="118.0" y="531.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">email</text>
+<rect x="268.0" y="503.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="348.0" y="524.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Existing payment flow</text>
+<rect x="38.0" y="653.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="118.0" y="674.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Email tracking system</text>
+<rect x="214.6" y="59.0" width="56.8" height="22.0" fill="#FFFFFF"/>
+<text x="243.0" y="68.0" font-size="8.0" text-anchor="middle" fill="#444444">save, share,</text>
+<text x="243.0" y="78.0" font-size="8.0" text-anchor="middle" fill="#444444">convert</text>
+<rect x="426.2" y="37.0" width="52.4" height="22.0" fill="#FFFFFF"/>
+<text x="452.4" y="46.0" font-size="8.0" text-anchor="middle" fill="#444444">link; token</text>
+<text x="452.4" y="56.0" font-size="8.0" text-anchor="middle" fill="#444444">by POST</text>
+<rect x="428.4" y="81.0" width="48.0" height="22.0" fill="#FFFFFF"/>
+<text x="452.4" y="90.0" font-size="8.0" text-anchor="middle" fill="#444444">items,</text>
+<text x="452.4" y="100.0" font-size="8.0" text-anchor="middle" fill="#444444">quantities</text>
+<rect x="302.0" y="130.0" width="92.0" height="12.0" fill="#FFFFFF"/>
+<text x="348.0" y="139.0" font-size="8.0" text-anchor="middle" fill="#444444">cart requests, token</text>
+<rect x="214.6" y="209.0" width="56.8" height="22.0" fill="#FFFFFF"/>
+<text x="243.0" y="218.0" font-size="8.0" text-anchor="middle" fill="#444444">carts, token</text>
+<text x="243.0" y="228.0" font-size="8.0" text-anchor="middle" fill="#444444">hashes</text>
+<rect x="169.9" y="314.5" width="48.0" height="12.0" fill="#FFFFFF"/>
+<text x="193.9" y="323.5" font-size="8.0" text-anchor="middle" fill="#444444">owner name</text>
+<rect x="462.4" y="209.0" width="39.2" height="22.0" fill="#FFFFFF"/>
+<text x="482.0" y="218.0" font-size="8.0" text-anchor="middle" fill="#444444">items to</text>
+<text x="482.0" y="228.0" font-size="8.0" text-anchor="middle" fill="#444444">price</text>
+<rect x="425.7" y="288.4" width="61.2" height="22.0" fill="#FFFFFF"/>
+<text x="456.3" y="297.4" font-size="8.0" text-anchor="middle" fill="#444444">prices, valid</text>
+<text x="456.3" y="307.4" font-size="8.0" text-anchor="middle" fill="#444444">promotions</text>
+<rect x="315.2" y="298.0" width="65.6" height="12.0" fill="#FFFFFF"/>
+<text x="348.0" y="307.0" font-size="8.0" text-anchor="middle" fill="#444444">converted cart</text>
+<rect x="440.0" y="364.0" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="453.0" y="373.0" font-size="8.0" text-anchor="middle" fill="#444444">stock</text>
+<rect x="335.0" y="455.5" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="348.0" y="464.5" font-size="8.0" text-anchor="middle" fill="#444444">order</text>
+<rect x="201.0" y="340.7" width="56.8" height="12.0" fill="#FFFFFF"/>
+<text x="229.4" y="349.7" font-size="8.0" text-anchor="middle" fill="#444444">create links</text>
+<rect x="227.2" y="363.3" width="48.0" height="22.0" fill="#FFFFFF"/>
+<text x="251.2" y="372.3" font-size="8.0" text-anchor="middle" fill="#444444">links with</text>
+<text x="251.2" y="382.3" font-size="8.0" text-anchor="middle" fill="#444444">tokens</text>
+<rect x="87.4" y="614.5" width="61.2" height="12.0" fill="#FFFFFF"/>
+<text x="118.0" y="623.5" font-size="8.0" text-anchor="middle" fill="#444444">tracked links</text>
+<rect x="24.0" y="269.8" width="68.4" height="13.2" fill="#FFFFFF"/>
+<text x="26.0" y="282.0" font-size="9.0" text-anchor="start" fill="#C0392B">Checkout team</text>
+<rect x="24.0" y="569.8" width="48.6" height="13.2" fill="#FFFFFF"/>
+<text x="26.0" y="582.0" font-size="9.0" text-anchor="start" fill="#C0392B">Marketing</text>
+<g class="diagram-key">
+<text x="20.0" y="736.0" font-size="8.0" text-anchor="start" fill="#444444">1  items to price</text>
+</g>
+</g>
+</svg>
