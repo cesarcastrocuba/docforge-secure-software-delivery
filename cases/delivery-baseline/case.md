@@ -151,3 +151,9 @@ review also showed that the acquired chain's 15 repositories had never been coun
 The figures come from Sections 1.2, 1.6, 2.1, 2.2, 2.4, 2.5, 2.6, 15.1, 15.3 and 23.6 of the *Secure Software
 Delivery Handbook* v1.0.0. The acquired chain and its closing date of 1 November 2024 are those of
 the enterprise architecture and security architecture cases.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Data engineering cases*: [Every value check passed](https://cesarcastrocuba.github.io/docforge-data-engineering/site/price-pipeline/index.html)
