@@ -2,8 +2,8 @@
 title: An open model in product search
 summary: The search team moves product search onto the open embedding model from the internal model registry, pinned by checksum and gated by an evaluation suite; in the canary, marketplace listings stuffed with hidden query terms climb the rankings, and the gate later stops a model upgrade that would have let visible keyword stuffing do the same.
 source:
-  title: Secure Software Delivery Handbook (release v1.1.0)
-  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.1.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd
+  title: Secure Software Delivery Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.14.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd
   section: "10.5"
 ---
 # An open model in product search
@@ -125,7 +125,7 @@ written in February, before the canary. Searches with no result fell to about 3 
 ## Provenance
 
 The facts come from Sections 3.2, 10.5 and 14.1 of the *Secure Software Delivery Handbook*
-v1.1.0, NIST SP 800-218A and OWASP ASVS 5.0.0; the rest is listed in `assumptions.yaml`.
+v1.14.0, NIST SP 800-218A and OWASP ASVS 5.0.0; the rest is listed in `assumptions.yaml`.
 
 ## Related cases in the library
 

@@ -2,8 +2,8 @@
 title: A critical library flaw across 60 components
 summary: A remote code execution flaw in the JSON library almost every checkout service uses is found in 60 components in 20 minutes and fixed in six days; seven services look fixed for a day when they are not, and the response leads to a new playbook and a disclosure policy that answers partners' questions.
 source:
-  title: Secure Software Delivery Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd
+  title: Secure Software Delivery Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.14.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd
   section: "20.6"
 ---
 # A critical library flaw across 60 components
@@ -108,4 +108,4 @@ now accepts only the SBOM of the deployed image *(handbook 20.6)*.
 ## Provenance
 
 The figures come from Sections 1.6, 14.6, 20.2 to 20.6 and 21.1 to 21.6 of the *Secure
-Software Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+Software Delivery Handbook* v1.14.0; the rest is listed in `assumptions.yaml`.

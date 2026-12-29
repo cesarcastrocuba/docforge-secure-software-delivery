@@ -8,7 +8,7 @@ DocForge secure software delivery examples
 
 ## Provenance
 
-The cases are derived from the *Secure Software Delivery Handbook* by Franz César Castro Cuba, release v1.0.0,
+The cases are derived from the *Secure Software Delivery Handbook* by Franz César Castro Cuba, release v1.14.0,
 under CC BY-SA 4.0. The reference retailer of the handbook is fictitious; the names these
 examples give it (Quillmere Retail Group) and the company it acquires (Vantmoor Stores),
 their people and their products are invented, and any resemblance to real ones is a

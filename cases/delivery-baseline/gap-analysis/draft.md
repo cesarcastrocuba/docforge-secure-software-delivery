@@ -71,7 +71,7 @@ The target is the product line at the end of the 18-month plan, on 31 December 2
 
 Targets were set for nine streams: level 2 for most of them, and level 3 for the build process, because the payment service's build needs provenance that cannot be forged [@base-handbook-2-6]. Level 3 was not set anywhere else.
 
-The assessment counted 22 stream-level gaps [@base-handbook-2-4]: 22 of the 30 streams scored below level 2, the level at which SAMM expects a practice to be planned and repeated rather than left to individuals. Nine of the 22 carry the retailer's largest risks and obligations, and only those nine have a target in @tbl-samm. The other 13 have no target. The platform defaults and the training in the plan should lift some of them as well, so the reassessment scores all 30 streams and not only the nine [@base-assumptions].
+The assessment counted 22 stream-level gaps [@base-handbook-2-4]: 22 of the 30 streams scored below level 2 [@base-handbook-2-6], the level at which SAMM expects a practice to be planned and repeated rather than left to individuals. Nine of the 22 carry the retailer's largest risks and obligations, and only those nine have a target in @tbl-samm. The other 13 have no target [@base-handbook-2-6]. The platform defaults and the training in the plan should lift some of them as well, so the reassessment scores all 30 streams and not only the nine [@base-assumptions].
 
 | Practice | Stream | Baseline | Target | Reason for the target | Blocks |
 | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -120,14 +120,14 @@ The loyalty platform builds and deploys on the same pipeline platform and regist
 | PO.3 Supporting toolchains | Partly met | B-08, B-15 | June 2025 |
 | PO.4 Criteria for software security checks | Partly met: checks run, no agreed threshold | B-05, B-20 | March 2025 |
 | PO.5 Secure development environments | Partly met: hosted runners are isolated, shared ones are not | B-13, B-14, B-17 | September 2024 |
-| PS.1 Protect all forms of code | Partly met: 27 of 40 checkout repositories | B-16 | December 2024 |
+| PS.1 Protect all forms of code | Partly met: 27 of 40 checkout repositories; loyalty repositories not counted at the baseline | B-16 | December 2024 |
 | PS.2 Release integrity verification | Not met | B-10 | December 2025 |
 | PS.3 Archive and protect each release, with provenance data (PS.3.2) | Not met | B-09, B-10 | December 2025 |
 | PW.1 Design to meet requirements and mitigate risks | Not met | B-03 | December 2025 |
 | PW.2 Review the design against requirements and risks | Not met | B-03, B-04 | December 2025 |
 | PW.4 Reuse well-secured software | Partly met: shared template reused, packages taken from public registries | B-07, B-15 | June 2025 |
 | PW.5 Follow secure coding practices | Partly met: a standard exists, training is uneven | B-23 | December 2024 |
-| PW.6 Configure compilers and build tools for security | Partly met: settings differ by repository | B-10 | December 2025 |
+| PW.6 Configure compilers and build tools for security | Partly met: settings differ by repository | B-10 (build template settings) | December 2025 |
 | PW.7 Review code | Partly met: review is required where branches are protected | B-16 | December 2024 |
 | PW.8 Test executable code | Met | B-18 | — |
 | PW.9 Ship secure settings by default | Met: the shared service template | B-11 | — |
@@ -153,7 +153,7 @@ The loyalty platform owner needs dates for the partner. PS.2 and PS.3 close last
 
 # Transition and Next Steps {#sec-next_steps}
 
-The 18-month plan costs about 1.1 million euros of the 1.2 million budget, people time included. The money pays for the fifth specialist, the champions' protected time, platform engineering for the security defaults and a training platform [@base-handbook-2-6]. The checkout's delivery controls, about 0.6 million euros in the threat model, are funded inside this plan, not on top of it [@base-assumptions].
+The 18-month plan costs about 1.1 million euros of the 1.2 million budget, people time included. The money pays for the fifth specialist, the champions' protected time, platform engineering for the security defaults and a training platform [@base-handbook-2-6]. The checkout's delivery controls, about 0.6 million euros in the threat model, are funded inside this plan, not on top of it [@base-handbook-2-6].
 
 The roadmap groups the nine work packages into six initiatives over three phases of six months [@base-handbook-2-4]:
 
@@ -164,7 +164,7 @@ The roadmap groups the nine work packages into six initiatives over three phases
 5. champions and training (WP-03);
 6. measurement (WP-09).
 
-Federation and protection start first because the threat model ranks them first. Threat assessment starts in the second phase, once the champions named in the first phase can run it.
+Federation and ephemeral runners rank first in the threat model; protection is delivered first because a federated role trusts a protected branch. Threat assessment starts in the second phase, once the champions named in the first phase can run it.
 
 The existing engineering steering group, chaired by the chief technology officer, will review four measures each quarter [@base-handbook-2-4]:
 

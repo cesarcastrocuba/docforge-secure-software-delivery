@@ -2,8 +2,8 @@
 title: Baseline and plan of the secure delivery programme
 summary: The retailer maps every path by which a change reaches checkout production, measures its development practices against SAMM, plans 18 months of work in six initiatives and reports two years of results, including the gaps its own measures had hidden.
 source:
-  title: Secure Software Delivery Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch01-secure-software-delivery-foundations.qmd
+  title: Secure Software Delivery Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.14.0/manuscript/chapters/ch01-secure-software-delivery-foundations.qmd
   section: "1.6"
 ---
 # Baseline and plan of the secure delivery programme
@@ -142,14 +142,14 @@ After two years, long-lived pipeline credentials were gone, all 40 repositories 
 protected and the median fix time was 9 days *(handbook 23.6)*. Eight of the nine SAMM targets were met; threat assessment stopped at 1.5 *(handbook 2.6)*. The loyalty attestation was
 signed without exceptions *(handbook 2.6)*, but only on 17 April 2026: a review of the shared build path in December had
 reopened three practices, and the chief technology officer waited until they were closed on 31 March *(assumed)*. Checkout had cost 1.4 million
-euros *(handbook 23.6)* against a first plan of 0.6 million *(handbook 1.6)*. Preparing the
-review also showed that the acquired chain's 15 repositories had never been counted
-*(handbook 23.6)*.
+euros over the two years from the baseline *(handbook 23.6)* against a first plan of 0.6 million *(handbook 1.6)*. Preparing the
+review also showed that the acquired chain's 15 remaining repositories (supplier portal, two
+SaaS integrations and store integration services) had never been counted *(handbook 23.6)*.
 
 ## Provenance
 
 The figures come from Sections 1.2, 1.6, 2.1, 2.2, 2.4, 2.5, 2.6, 15.1, 15.3 and 23.6 of the *Secure Software
-Delivery Handbook* v1.0.0. The acquired chain and its closing date of 1 November 2024 are those of
+Delivery Handbook* v1.14.0. The acquired chain and its closing date of 1 November 2024 are those of
 the enterprise architecture and security architecture cases.
 
 ## Related cases in the library

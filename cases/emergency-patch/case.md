@@ -2,8 +2,8 @@
 title: "19 of 19: an emergency patch that was not running"
 summary: A flaw in PHP that needs no sign-in is attacked on the day of its fix. After five hours the retailer reports all 19 sites as fixed. In truth 10 of 24 are, and an old campaign server with a kernel update installed in August and never started is taken over that night.
 source:
-  title: Secure Software Delivery Handbook (release v1.11.0)
-  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.11.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd
+  title: Secure Software Delivery Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.14.0/manuscript/chapters/ch20-vulnerability-management-for-software.qmd
   section: "20.2, 20.3, 20.4"
 ---
 # 19 of 19: an emergency patch that was not running
@@ -104,7 +104,7 @@ early October *(assumed)*.
 ## Provenance
 
 The seven steps of an emergency update come from Section 20.4 of the *Secure Software
-Delivery Handbook* v1.11.0, the order of patching from Section 13.1 of the *Security
+Delivery Handbook* v1.14.0, the order of patching from Section 13.1 of the *Security
 Architecture Handbook*, and the check of exposed systems from Section 15.2 of the
 *Detection and Incident Response Handbook*. The facts about the two flaws come from the
 PHP project, Linux distributors and security researchers, cited in the documents. The rest

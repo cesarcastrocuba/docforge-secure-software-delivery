@@ -2,8 +2,8 @@
 title: Secure design of saved carts
 summary: The checkout team gives a new sharing feature its security requirements and threat model in four person-days, reviews the design before the build, ships it before the sale, and then finds that the weakest point was an integration built by another team.
 source:
-  title: Secure Software Delivery Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd
+  title: Secure Software Delivery Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.14.0/manuscript/chapters/ch03-security-requirements-and-abuse-cases.qmd
   section: "3.6"
 ---
 # Secure design of saved carts
@@ -133,7 +133,7 @@ the supervisory authority *(assumed)*.
 ## Provenance
 
 The figures come from Sections 1.6, 3.1, 3.6, 4.1, 4.6, 6.2 and 6.6 of the *Secure Software
-Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+Delivery Handbook* v1.14.0; the rest is listed in `assumptions.yaml`.
 
 ## Related cases in the library
 
