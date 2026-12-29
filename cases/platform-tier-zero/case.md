@@ -113,3 +113,4 @@ Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
 These cases of other handbooks take up a related subject.
 
 - *AI software engineering cases*: [A day would be more convenient](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/site/agent-platform-and-adoption/index.html)
+- *Cloud and network architecture cases*: [Six clusters for 180 services, five compute platforms, and a report that evicted checkout](https://cesarcastrocuba.github.io/docforge-cloud-network-architecture/site/shared-clusters/index.html)
