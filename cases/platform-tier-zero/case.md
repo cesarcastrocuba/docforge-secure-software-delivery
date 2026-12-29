@@ -2,8 +2,8 @@
 title: The delivery platform as tier 0
 summary: The platform team hardens the shared source control and CI/CD platform of checkout in five waves ordered by risk, keeps 120 deployments a week moving, and finds that a repository imported from an acquired company sat outside the protection for four days.
 source:
-  title: Secure Software Delivery Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd
+  title: Secure Software Delivery Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.14.0/manuscript/chapters/ch15-securing-the-ci-cd-system.qmd
   section: "15.6"
 ---
 # The delivery platform as tier 0
@@ -106,7 +106,7 @@ check found it four days later *(handbook 15.6)*.
 ## Provenance
 
 The figures come from Sections 1.6 and 15.1 to 15.6 of the *Secure Software
-Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+Delivery Handbook* v1.14.0; the rest is listed in `assumptions.yaml`.
 
 ## Related cases in the library
 

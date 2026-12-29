@@ -54,9 +54,9 @@ The SAMM assessment of April 2024 averaged 1.1 across streams. It found level 2 
 - a dependency policy that existed only on a wiki;
 - a median of 31 days to fix a critical dependency vulnerability [@base-handbook-1-6].
 
-The threat model of the delivery system ranks the threats and orders the controls. Federation and ephemeral runners come first, protection of branches and workflow files second, and the curated registry and provenance third. That 12-month plan of about 0.6 million euros [@base-handbook-1-6] is funded inside this roadmap, not added to it [@base-assumptions]. Fitting it into the product line's capacity moved the curated registry to the second phase and provenance to the third. The chief information security officer therefore renewed three acceptances of the threat model:
+The threat model of the delivery system ranks the threats and orders the controls. Federation and ephemeral runners come first, protection of branches and workflow files second, and the curated registry and provenance third. That 12-month plan of about 0.6 million euros [@base-handbook-1-6] is funded inside this roadmap, not added to it [@base-handbook-2-6]. Fitting it into the product line's capacity moved the curated registry to the second phase and provenance to the third. The chief information security officer therefore renewed three acceptances of the threat model:
 
-- T-01, whose acceptance ended on 30 September 2024, until 15 November 2024 and only for the three legacy-registry credentials;
+- T-01 until 15 November 2024, only for the three legacy-registry credentials; the chief information security officer extended it on 27 September 2024, and this version confirms it;
 - T-05 until the P2 gate;
 - T-06 until the P3 gate, because until then nothing checks at admission where an image was built.
 

@@ -2,8 +2,8 @@
 title: A coding agent that opens pull requests
 summary: The platform team lets a background coding agent take routine issues in the 40 checkout repositories, inside a disposable sandbox with its own narrow identity; in its first quarter the agent opens 520 pull requests, the path check blocks nine pipeline edits, and the sandbox stops one injected instruction from a dependency's changelog.
 source:
-  title: Secure Software Delivery Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd
+  title: Secure Software Delivery Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.14.0/manuscript/chapters/ch10-securing-ai-assisted-development.qmd
   section: "10.6"
 ---
 # A coding agent that opens pull requests
@@ -113,7 +113,7 @@ a product security review *(assumed)*.
 ## Provenance
 
 The figures come from Sections 10.1 to 10.4, 10.6, 15.2 and 15.6 of the *Secure Software
-Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+Delivery Handbook* v1.14.0; the rest is listed in `assumptions.yaml`.
 
 ## Related cases in the library
 

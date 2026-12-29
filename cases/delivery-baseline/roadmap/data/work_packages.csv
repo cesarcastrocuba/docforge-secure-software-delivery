@@ -1,7 +1,7 @@
 id,name,plateau,start,end,depends_on,owner
 WP-01,Federated short-lived credentials and ephemeral runners,P1 Paths under control,2024-Q1,2024-Q3,,Platform engineering
 WP-02,Branch and workflow protection with break-glass and a responsibility matrix,P1 Paths under control,2024-Q2,2024-Q4,,Platform engineering
-WP-08,Service inventory with owners and risk tiers,P1 Paths under control,2024-Q3,2024-Q3,,Engineering managers
+WP-08,Service inventory with owners and risk tiers,P1 Paths under control,2024-Q3,2024-Q3,,Head of product security
 WP-03,Fifth specialist and champions with a training platform,P1 Paths under control,2024-Q3,2024-Q4,,Head of product security
 WP-04,Findings in one place and remediation targets,P1 Paths under control,2024-Q3,2025-Q1,,Product security
 WP-05,Threat assessment and security requirements by risk tier,P2 Practices in teams,2025-Q1,2025-Q4,WP-03;WP-08,Product security

@@ -16,7 +16,7 @@ Kicker: Leadership team review
 What the programme changed, what it cost and what our measures missed
 
 Note:
-Leadership asked for results, costs, remaining gaps and a proposal for the third year. Two years count from July 2024, when the roadmap started. We show each baseline weakness with its value today, then the gap we found while preparing this review.
+Leadership asked for results, costs, remaining gaps and a proposal for the third year. Two years count from the baseline of February 2024; the review was held in October 2026, after the reassessment and the attestation. We show each baseline weakness with its value today, then the gap we found while preparing this review.
 
 ---
 
@@ -131,7 +131,7 @@ Kicker: SAMM reassessment
 Source: [@base-handbook, Section 2.6]
 
 Note:
-Threat assessment is the one target we missed. Champions run it, and it is the practice that slips first when teams are busy. It stays a target for the third year. The nine target streams gained 12 points and the other streams 9, mostly from platform defaults and training; 21 points over 30 streams is the 0.7. The attestation came four months after the plan ended. Root-cause reviews and build tool settings closed in January. The December review of the build path had also found three practices open again on the platform loyalty shares: repository exclusions from the branch rules, laptops that could push images, and no retention rule for attestations. They closed on 31 March, and the chief technology officer signed on 17 April. The SSDF asks for provenance and a way to verify a release, not for a SLSA level, so level 2 for loyalty is no exception.
+Threat assessment is the one target we missed. Champions run it, and it is the practice that slips first when teams are busy. It stays a target for the third year. The nine target streams gained 12 points and the other streams 9, mostly from platform defaults and training; 21 points over 30 streams is the 0.7. The attestation came three and a half months after the plan ended. Root-cause reviews and build tool settings closed in January. The December review of the build path had also found three practices open again on the platform loyalty shares: repository exclusions from the branch rules, laptops that could push images, and no retention rule for attestations. They closed on 31 March, and the chief technology officer signed on 17 April. The SSDF asks for provenance and a way to verify a release, not for a SLSA level, so level 2 for loyalty is no exception. The attestation is against the current SSDF; the mapping will be updated when its next version, which NIST published as a draft last December, is final.
 
 ---
 
@@ -144,13 +144,13 @@ Kicker: What it cost
 | :--- | :--- | :--- |
 | Plan of 2024 | About 0.6 | 12 months of platform work |
 | Testing and bug bounty | About 0.4 | Never in the plan |
-| Second year of work | About 0.4 | Not foreseen in the plan |
+| Second year of work | About 0.4 | Not in the 2024 plan; the supply chain plan had estimated 0.8 for it |
 | Spent in two years {.highlight} | About 1.4 | All of the above |
 
-Source: [@base-assumptions]
+Source: [@base-handbook, Sections 11.6 and 23.6]
 
 Note:
-The 0.6 and the 1.4 million come from the budget and the accounts; the split of the difference is product security's estimate. We planned the build and forgot the running: a second year of platform and product security time, and the external testing that shows whether the controls hold. The 1.1 million plan for the whole product line contained the 0.6, not the 1.4; the rest came from the platform and testing budgets. From the third year, testing and running costs are in the plan from the start.
+The 0.6 and the 1.4 million come from the budget and the accounts. The first plan covered a year of building; the second year cost half of what the supply chain plan had estimated for it. External testing, which shows whether the controls hold, was in neither plan. The 1.1 million plan for the whole product line contained the 0.6, not the 1.4; the rest came from the platform and testing budgets. From the third year, testing and running costs are in the plan from the start.
 
 ---
 
@@ -189,7 +189,7 @@ type: coverage-matrix
 id: fig-deck-coverage
 title: "Delivery controls by repository group"
 legend: none
-alt: "Coverage matrix. Checkout's 40 repositories in the service catalogue have full coverage of federated credentials, branch and workflow protection and SBOMs, and partial coverage of provenance at Build Level 3, which covers order, payments and checkout. The acquired chain's e-commerce systems, about 15 repositories with their own pipelines, were never added to the catalogue; their coverage is close to the original baseline: partial branch protection and none of the other controls."
+alt: "Coverage matrix. Checkout's 40 repositories in the service catalogue have full coverage of federated credentials, branch and workflow protection and SBOMs, and partial coverage of provenance at Build Level 3, which covers order, payments and checkout. The acquired chain's remaining systems (supplier portal, SaaS and store integrations), about 15 repositories with their own pipelines, were never added to the catalogue; their coverage is close to the original baseline: partial branch protection and none of the other controls."
 columns:
   - {id: checkout, label: "Checkout, 40 repositories", items: [{label: Federation, coverage: full}, {label: Branch protection, coverage: full}, {label: SBOM, coverage: full}, {label: Provenance, coverage: partial}]}
   - {id: acquired, label: "Acquired, about 15", items: [{label: Federation, coverage: none}, {label: Branch protection, coverage: partial}, {label: SBOM, coverage: none}, {label: Provenance, coverage: none}]}
@@ -198,7 +198,7 @@ columns:
 Source: [@base-handbook, Section 23.6]
 
 Note:
-Every coverage measure was computed over the 40 checkout repositories in the service catalogue. The acquired chain joined after the acquisition, and its systems were never added. Their coverage is close to the original baseline, so the matrix shows what that baseline had: partial branch protection and nothing else. We will replace it with measured values.
+Every coverage measure was computed over the 40 checkout repositories in the service catalogue. The acquired chain's remaining systems, about fifteen repositories with their own pipelines, were never added to the catalogue. They are the supplier portal, two SaaS integrations and store integration services; the web shop had already gone in January. Their coverage is close to the original baseline, so the matrix shows what that baseline had: partial branch protection and nothing else. We will replace it with measured values.
 
 ---
 

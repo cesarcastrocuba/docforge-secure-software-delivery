@@ -25,7 +25,7 @@ document_control:
     - version: "1.1.0"
       date: "2024-05-10"
       author: "Product security"
-      changes: "Quick wins closed (console, scheduled job key); T-01 kept open after the credentials moved to the secrets manager but stayed long-lived; measure redefined; T-15 and T-16 from the platform team's session in March; acceptance tied to the roadmap"
+      changes: "Quick wins closed (console, scheduled job key); T-01 kept open after the credentials moved to the secrets manager but stayed long-lived; measure redefined; T-15 and T-16 from the platform team's session in March; T-17 on the deployment tool's cluster access; acceptance tied to the roadmap"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -59,7 +59,7 @@ The chief information security officer asked for the baseline after a competitor
 
 @fig-dfd shows every route by which a change reached checkout production at the baseline. Four of them were not on any list before: the manual deployment script still used in incidents, a scheduled job with a long-lived cloud key, the deployment tool's administrator console and the workflow files any engineer could edit [@base-handbook-1-2]. Two routes reach production without the deployment tool: the incident script, and the pipelines and the scheduled job calling the cloud control plane with stored keys.
 
-The diagram draws three zones: source control, the build platform and production with its cloud account. Each boundary in @tbl-boundaries is a crossing into one of them. The first two cross into source control and the build platform. Public registry to build and one job to the next are crossings at or inside the build platform. Build to production and pipeline to cloud cross into production.
+The diagram draws four zones: source control, the build platform, the delivery services and production with its cloud account. The delivery services hold the pipeline secrets, the registries and the deployment tool. Each boundary in @tbl-boundaries is a crossing into one of them. The first two cross into source control and the build platform. Public registry to build and one job to the next are crossings at or inside the build platform. Build to production crosses into the delivery services, where a registry key can push an image (T-06, T-11), and then into production. Pipeline to cloud crosses into production.
 
 ```diagram
 type: dataflow
@@ -70,10 +70,10 @@ elements:
   - {id: engineers, kind: external, label: Engineers with write access, at: [0, 0]}
   - {id: source, kind: process, label: 1. Source control, at: [0, 1]}
   - {id: public, kind: external, label: Public registries, at: [0, 2]}
-  - {id: secrets, kind: store, label: D1 Pipeline secrets, at: [1, 0]}
+  - {id: operators, kind: external, label: Operators, at: [1, 0]}
   - {id: pipeline, kind: process, label: 2. Pipelines, at: [1, 1]}
   - {id: runners, kind: process, label: 3. Shared runners, at: [1, 2]}
-  - {id: operators, kind: external, label: Operators, at: [2, 0]}
+  - {id: secrets, kind: store, label: D1 Pipeline secrets, at: [2, 0]}
   - {id: deploy, kind: process, label: 4. Deployment tool, at: [2, 1]}
   - {id: registry, kind: store, label: D2 Package and image registries, at: [2, 2]}
   - {id: script, kind: process, label: 5. Incident script, at: [3, 0]}
@@ -84,6 +84,7 @@ elements:
 boundaries:
   - {id: scm, label: Source control, contains: [source]}
   - {id: build, label: Build platform, contains: [pipeline, runners]}
+  - {id: delivery, label: Delivery services, contains: [secrets, deploy, registry]}
   - {id: prod, label: "Production and cloud account", contains: [production, cloud]}
 relations:
   - {from: engineers, to: source, label: "code, workflow files"}
@@ -178,7 +179,7 @@ nodes:
 | Break-glass for the incident script | T-09 | Platform engineering | Second |
 | Responsibility matrix and key rotation | T-11 | Head of platform engineering | Second |
 | Curated registry and dependency policy as code | T-05 | Platform engineering | Third |
-| SBOM and provenance, verified at admission | T-06, T-07 | Platform engineering | Third |
+| SBOM and provenance, verified at admission in every production namespace, with exemptions that expire | T-06, T-07, T-17 | Platform engineering | Third |
 
 : Controls, the threats they answer and the order of the plan {#tbl-controls}
 
@@ -203,6 +204,7 @@ Version 1.1 therefore keeps T-01 open and redefines its measure as "pipeline ide
 | T-06 | Medium | Provenance proves where an image was built, not that its source was safe | Platform engineering |
 | T-09 | Medium | A break-glass path must exist for incidents | Head of platform engineering |
 | T-16 | Medium | An administrator can still change every setting; hardware keys and the audit log limit misuse, they do not prevent it | Head of platform engineering |
+| T-17 | Medium | An exemption from admission can still let an image run until it expires or its alert is handled | Platform engineering |
 
 : Residual risk {#tbl-residual}
 

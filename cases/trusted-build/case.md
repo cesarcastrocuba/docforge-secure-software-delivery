@@ -2,8 +2,8 @@
 title: Trusted builds for tier 1 services
 summary: The platform team takes the order service to SLSA build level 3 with a reusable build template that application steps cannot change, signs keylessly, verifies provenance at admission, and learns that a copied admission policy is only as strict as its identity match.
 source:
-  title: Secure Software Delivery Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.0.0/manuscript/chapters/ch13-build-integrity-and-provenance.qmd
+  title: Secure Software Delivery Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-secure-software-delivery/blob/v1.14.0/manuscript/chapters/ch13-build-integrity-and-provenance.qmd
   section: "13.6"
 ---
 # Trusted builds for tier 1 services
@@ -131,4 +131,4 @@ also cleared the way for the loyalty platform's SSDF attestation in April *(assu
 ## Provenance
 
 The figures come from Sections 1.6, 11.6, 12.6, 13.1, 13.2, 13.4, 13.5, 13.6 and 14.6 of the
-*Secure Software Delivery Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+*Secure Software Delivery Handbook* v1.14.0; the rest is listed in `assumptions.yaml`.
