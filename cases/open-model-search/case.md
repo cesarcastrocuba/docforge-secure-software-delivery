@@ -133,3 +133,4 @@ These cases of other handbooks take up a related subject.
 
 - *Enterprise AI governance cases*: [One access to models, and a second provider behind it](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/one-access-second-provider/index.html)
 - *AI systems architecture cases*: [Better on average](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/release-and-model-change/index.html)
+- *Infrastructure engineering cases*: [A sandbox that could read its host's credentials, an agent that removed a deletion protection, and a model that cost less after its first week](https://cesarcastrocuba.github.io/docforge-infrastructure-engineering/site/agents-and-models/index.html)
