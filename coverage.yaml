@@ -5,7 +5,9 @@
 # Each entry leaves this list when a case here uses it.
 # mindmap arrived with DocForge 0.10.0 for the learning pack's study pages; no case of
 # this repository draws one.
+# DiagramForge 0.12.0 (DocForge 0.16.0) added diagram types that no case here draws yet: bars,
+# decision-tree, durations, fishbone, iam-access, pipeline, responsibility.
 pending:
   document_types: []
-  diagram_types: [mindmap]
+  diagram_types: [mindmap, bars, decision-tree, durations, fishbone, iam-access, pipeline, responsibility]
   styles: []
