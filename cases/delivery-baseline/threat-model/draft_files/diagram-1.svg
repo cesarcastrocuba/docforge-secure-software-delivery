@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696.0 758.0" width="696.0pt" height="758.0pt" role="img">
+<title>Diagram</title>
+<desc>Elements: Engineers with write access (external), 1. Source control (process), Public registries (external), Operators (external), 2. Pipelines (process), 3. Shared runners (process), D1 Pipeline secrets (store), 4. Deployment tool (process), D2 Package and image registries (store), 5. Incident script (process), Checkout production (external), Cloud control plane (external), D3 Job host key (store), 6. Scheduled job (process). Boundaries: Source control, Build platform, Delivery services, Production and cloud account. Relations: code, workflow files; code, pipeline definition; long-lived keys; jobs; dependencies; images, registry key; deploy request; image; manifests; cloud API, stored key; admin console; incident changes; direct changes; long-lived key; cloud API.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="250.0" y="20.0" width="196.0" height="136.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="250.0" y="170.0" width="426.0" height="136.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="20.0" y="320.0" width="656.0" height="136.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="250.0" y="470.0" width="426.0" height="136.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="198.0" y1="88.0" x2="288.0" y2="88.0" stroke="#707070" stroke-width="1"/>
+<polygon points="288.0,88.0 280.0,92.0 280.0,84.0" fill="#707070"/>
+<line x1="348.0" y1="138.0" x2="348.0" y2="188.0" stroke="#707070" stroke-width="1"/>
+<polygon points="348.0,188.0 344.0,180.0 352.0,180.0" fill="#707070"/>
+<line x1="144.1" y1="371.0" x2="300.7" y2="268.8" stroke="#707070" stroke-width="1"/>
+<polygon points="300.7,268.8 296.2,276.5 291.9,269.8" fill="#707070"/>
+<line x1="408.0" y1="238.0" x2="518.0" y2="238.0" stroke="#707070" stroke-width="1"/>
+<polygon points="518.0,238.0 510.0,242.0 510.0,234.0" fill="#707070"/>
+<line x1="578.0" y1="105.0" x2="578.0" y2="188.0" stroke="#707070" stroke-width="1"/>
+<polygon points="578.0,188.0 574.0,180.0 582.0,180.0" fill="#707070"/>
+<line x1="578.0" y1="288.0" x2="578.0" y2="366.2" stroke="#707070" stroke-width="1"/>
+<polygon points="578.0,366.2 574.0,358.2 582.0,358.2" fill="#707070"/>
+<line x1="348.0" y1="288.0" x2="348.0" y2="338.0" stroke="#707070" stroke-width="1"/>
+<polygon points="348.0,338.0 344.0,330.0 352.0,330.0" fill="#707070"/>
+<line x1="498.0" y1="388.0" x2="408.0" y2="388.0" stroke="#707070" stroke-width="1"/>
+<polygon points="408.0,388.0 416.0,384.0 416.0,392.0" fill="#707070"/>
+<line x1="348.0" y1="438.0" x2="348.0" y2="521.0" stroke="#707070" stroke-width="1"/>
+<polygon points="348.0,521.0 344.0,513.0 352.0,513.0" fill="#707070"/>
+<line x1="380.3" y1="280.1" x2="565.0" y2="521.0" stroke="#707070" stroke-width="1"/>
+<polygon points="565.0,521.0 556.9,517.1 563.3,512.2" fill="#707070"/>
+<line x1="144.1" y1="255.0" x2="300.7" y2="357.2" stroke="#707070" stroke-width="1"/>
+<polygon points="300.7,357.2 291.9,356.2 296.2,349.5" fill="#707070"/>
+<line x1="118.0" y1="255.0" x2="118.0" y2="488.0" stroke="#707070" stroke-width="1"/>
+<polygon points="118.0,488.0 114.0,480.0 122.0,480.0" fill="#707070"/>
+<line x1="178.0" y1="538.0" x2="268.0" y2="538.0" stroke="#707070" stroke-width="1"/>
+<polygon points="268.0,538.0 260.0,542.0 260.0,534.0" fill="#707070"/>
+<line x1="198.0" y1="688.0" x2="288.0" y2="688.0" stroke="#707070" stroke-width="1"/>
+<polygon points="288.0,688.0 280.0,692.0 280.0,684.0" fill="#707070"/>
+<line x1="395.3" y1="657.2" x2="551.9" y2="555.0" stroke="#707070" stroke-width="1"/>
+<polygon points="551.9,555.0 547.4,562.7 543.0,556.0" fill="#707070"/>
+<rect x="38.0" y="66.2" width="160.0" height="43.5" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="118.0" y="85.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Engineers with write</text>
+<text x="118.0" y="99.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">access</text>
+<ellipse cx="348.0" cy="88.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="85.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1. Source</text>
+<text x="348.0" y="99.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">control</text>
+<rect x="498.0" y="71.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="578.0" y="92.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Public registries</text>
+<rect x="38.0" y="221.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="118.0" y="242.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Operators</text>
+<ellipse cx="348.0" cy="238.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="242.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2. Pipelines</text>
+<ellipse cx="578.0" cy="238.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="578.0" y="235.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3. Shared</text>
+<text x="578.0" y="249.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">runners</text>
+<path d="M 198.0,371.0 L 38.0,371.0 L 38.0,405.0 L 198.0,405.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="118.0" y="392.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D1 Pipeline secrets</text>
+<ellipse cx="348.0" cy="388.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="385.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4. Deployment</text>
+<text x="348.0" y="399.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">tool</text>
+<path d="M 658.0,366.2 L 498.0,366.2 L 498.0,409.8 L 658.0,409.8" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="578.0" y="385.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D2 Package and image</text>
+<text x="578.0" y="399.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">registries</text>
+<ellipse cx="118.0" cy="538.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="118.0" y="535.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">5. Incident</text>
+<text x="118.0" y="549.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">script</text>
+<rect x="268.0" y="521.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="348.0" y="542.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Checkout production</text>
+<rect x="498.0" y="521.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="578.0" y="542.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Cloud control plane</text>
+<path d="M 198.0,671.0 L 38.0,671.0 L 38.0,705.0 L 198.0,705.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="118.0" y="692.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D3 Job host key</text>
+<ellipse cx="348.0" cy="688.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="685.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">6. Scheduled</text>
+<text x="348.0" y="699.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">job</text>
+<text x="221.4" y="62.0" font-size="8.0" text-anchor="middle" fill="#444444">code,</text>
+<text x="221.4" y="72.0" font-size="8.0" text-anchor="middle" fill="#444444">workflow</text>
+<text x="221.4" y="82.0" font-size="8.0" text-anchor="middle" fill="#444444">files</text>
+<rect x="291.0" y="157.0" width="114.0" height="12.0" fill="#FFFFFF"/>
+<text x="348.0" y="166.0" font-size="8.0" text-anchor="middle" fill="#444444">code, pipeline definition</text>
+<text x="217.4" y="351.4" font-size="8.0" text-anchor="middle" fill="#444444">long-lived</text>
+<text x="217.4" y="361.4" font-size="8.0" text-anchor="middle" fill="#444444">keys</text>
+<text x="463.0" y="232.0" font-size="8.0" text-anchor="middle" fill="#444444">jobs</text>
+<text x="609.4" y="139.5" font-size="8.0" text-anchor="middle" fill="#444444">dependencies</text>
+<text x="529.0" y="348.9" font-size="8.0" text-anchor="middle" fill="#444444">images, registry key</text>
+<rect x="315.2" y="307.0" width="65.6" height="12.0" fill="#FFFFFF"/>
+<text x="348.0" y="316.0" font-size="8.0" text-anchor="middle" fill="#444444">deploy request</text>
+<text x="442.2" y="405.0" font-size="8.0" text-anchor="middle" fill="#444444">image</text>
+<text x="372.8" y="502.4" font-size="8.0" text-anchor="middle" fill="#444444">manifests</text>
+<text x="552.6" y="434.1" font-size="8.0" text-anchor="middle" fill="#444444">cloud API, stored key</text>
+<text x="171.3" y="305.3" font-size="8.0" text-anchor="middle" fill="#444444">admin console</text>
+<text x="158.2" y="430.4" font-size="8.0" text-anchor="middle" fill="#444444">incident changes</text>
+<text x="212.2" y="522.0" font-size="8.0" text-anchor="middle" fill="#444444">direct</text>
+<text x="212.2" y="532.0" font-size="8.0" text-anchor="middle" fill="#444444">changes</text>
+<text x="243.0" y="672.0" font-size="8.0" text-anchor="middle" fill="#444444">long-lived</text>
+<text x="243.0" y="682.0" font-size="8.0" text-anchor="middle" fill="#444444">key</text>
+<text x="446.9" y="650.3" font-size="8.0" text-anchor="middle" fill="#444444">cloud API</text>
+<rect x="254.0" y="137.8" width="73.3" height="13.2" fill="none"/>
+<text x="256.0" y="150.0" font-size="9.0" text-anchor="start" fill="#C0392B">Source control</text>
+<rect x="254.0" y="287.8" width="73.3" height="13.2" fill="#FFFFFF"/>
+<text x="256.0" y="300.0" font-size="9.0" text-anchor="start" fill="#C0392B">Build platform</text>
+<rect x="24.0" y="437.8" width="88.2" height="13.2" fill="none"/>
+<text x="26.0" y="450.0" font-size="9.0" text-anchor="start" fill="#C0392B">Delivery services</text>
+<rect x="254.0" y="587.8" width="142.6" height="13.2" fill="none"/>
+<text x="256.0" y="600.0" font-size="9.0" text-anchor="start" fill="#C0392B">Production and cloud account</text>
+<g class="diagram-key">
+<text x="20.0" y="736.0" font-size="8.0" text-anchor="start" fill="#444444">1  long-lived keys</text>
+</g>
+</g>
+</svg>

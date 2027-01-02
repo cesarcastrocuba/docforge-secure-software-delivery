@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912.0 342.0" width="912.0pt" height="342.0pt" role="img">
+<title>Diagram</title>
+<desc>Attack tree. An attacker gets value out of saved carts by reading other customers' personal data or by gaining money or stock. Personal data: guessing a share link, answered by 128-bit tokens and rate limits; changing a cart identifier, answered by ownership checks in the service; reading a leaked link, answered by the POST exchange, no-referrer and review of integrations that carry tokens. Money or stock: converting at an expired price, answered by re-pricing at conversion; holding limited stock, answered by no reservation and 20 carts at most; exceeding quantity limits, answered by the same limits at conversion.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<polyline points="456.0,72.0 456.0,92.0 234.0,92.0 234.0,112.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="456.0,72.0 456.0,92.0 678.0,92.0 678.0,112.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 86.0,184.0 86.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 234.0,184.0 234.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 382.0,184.0 382.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 530.0,184.0 530.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 678.0,184.0 678.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 826.0,184.0 826.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<line x1="86.0" y1="256.0" x2="86.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="234.0" y1="256.0" x2="234.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="382.0" y1="256.0" x2="382.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="530.0" y1="256.0" x2="530.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="678.0" y1="256.0" x2="678.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="826.0" y1="256.0" x2="826.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="390.0" y="20.0" width="132.0" height="52.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="456.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Get value out of saved</text>
+<text x="456.0" y="55.5" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">carts</text>
+<rect x="168.0" y="112.0" width="132.0" height="52.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="234.0" y="135.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Read another customer's</text>
+<text x="234.0" y="147.5" font-size="9.5" text-anchor="middle" fill="#1A202C">data</text>
+<rect x="612.0" y="112.0" width="132.0" height="52.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="678.0" y="141.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Gain money or stock</text>
+<rect x="20.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="86.0" y="228.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Guess a share link</text>
+<text x="86.0" y="238.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: high</text>
+<rect x="28.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="86.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">128-bit tokens; rate</text>
+<text x="86.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">limits</text>
+<rect x="168.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="234.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Change a cart</text>
+<text x="234.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">identifier</text>
+<text x="234.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: medium</text>
+<rect x="176.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="234.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Ownership check in</text>
+<text x="234.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">service</text>
+<rect x="316.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="382.0" y="228.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Read a leaked link</text>
+<text x="382.0" y="238.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: medium</text>
+<rect x="324.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="382.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">POST exchange;</text>
+<text x="382.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">no-referrer; integration</text>
+<rect x="464.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="530.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Convert at an expired</text>
+<text x="530.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">price</text>
+<text x="530.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: high</text>
+<rect x="472.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="530.0" y="288.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Re-price at conversion</text>
+<rect x="612.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="678.0" y="228.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Hold limited stock</text>
+<text x="678.0" y="238.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: medium</text>
+<rect x="620.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="678.0" y="288.0" font-size="8.0" text-anchor="middle" fill="#1A202C">No reservation; 20 carts</text>
+<rect x="760.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="826.0" y="228.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Exceed quantity limits</text>
+<text x="826.0" y="238.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: medium</text>
+<rect x="768.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="826.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Same limits at</text>
+<text x="826.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">conversion</text>
+<rect x="441.0" y="75.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="456.0" y="85.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">OR</text>
+<rect x="219.0" y="167.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="234.0" y="177.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">OR</text>
+<rect x="663.0" y="167.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="678.0" y="177.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">OR</text>
+<g class="diagram-legend">
+<rect x="20.0" y="308.0" width="26.0" height="14.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="51.0" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Feasibility high</text>
+<rect x="137.4" y="308.0" width="26.0" height="14.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="168.4" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Feasibility medium</text>
+<rect x="263.6" y="308.0" width="26.0" height="14.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="294.6" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Mitigation</text>
+</g>
+</g>
+</svg>
